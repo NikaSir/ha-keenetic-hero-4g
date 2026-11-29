@@ -37,7 +37,7 @@ The production shell is mounted directly and does not inherit any earlier scroll
 - title `Keenetic Hero 4G+` geometrically centered against the viewport;
 - no decorative router/brand icon beside the title;
 - the complete central title surface is a button that opens the declared parent `/home/overview`;
-- first line `Keenetic Hero 4G+`, second line `UI v1.0.15 / 1.0.0-beta069` for this candidate, with the integration version read from the loaded HA manifest;
+- first line `Keenetic Hero 4G+`, second line `UI v1.0.15 / 1.0.0-beta070` for this candidate, with the integration version read from the loaded HA manifest;
 - the right Refresh action uses a black arrow on white in the light theme and a white arrow on dark in the dark theme. It starts an immediate RCI poll, shows at least 900 ms of busy feedback, and displays the result for 1400 ms.
 
 ### Bottom navigation
