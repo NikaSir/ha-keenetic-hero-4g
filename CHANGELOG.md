@@ -1,3 +1,7 @@
+## 1.0.0-beta070 / UI 1.0.15 — 2026-11-29
+
+- Update the Home Assistant Marketplace icon for light and dark themes.
+
 ## Repository audit maintenance — 2026-10-17
 
 - Align manifest codeowners with the existing @NikaSir repository owner.

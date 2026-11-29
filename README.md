@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ for Home Assistant
 
-> Beta candidate: **1.0.0-beta069** / UI **1.0.15**. The header shows both complete versions, and Overview uses compact router reachability and freshness icons.
+> Beta candidate: **1.0.0-beta070** / UI **1.0.15**. The header shows both complete versions, and Overview uses compact router reachability and freshness icons.
 
 ![Keenetic Hero 4G+ integration icon](docs/icon.svg)
 
@@ -8,7 +8,7 @@ Custom Home Assistant integration for **Keenetic Hero 4G+ (KN-2311)**. The integ
 
 ## Status
 
-- integration candidate: `1.0.0-beta069`;
+- integration candidate: `1.0.0-beta070`;
 - native panel candidate: `UI v1.0.15`;
 - delivery: reviewed PR and separate manual prerelease publication.
 
