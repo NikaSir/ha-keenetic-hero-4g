@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.19**
+Panel metadata version: **1.0.20**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -33,9 +33,9 @@ The production shell is mounted directly. At 100% its surface remains in normal 
 
 ### Header
 
-- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.19 / 1.0.0-beta074` for this candidate. The integration version comes from the loaded HA manifest.
+- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» in the compact layout and the HA glyph with `Home Assistant NikaS` in the wide layout. The status icons sit next to the name. The second line shows `UI v1.0.20 / 1.0.0-beta075` for this candidate. The integration version comes from the loaded HA manifest.
 - The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
-- The compact header keeps the menu, title and refresh controls in one row. The wide header has the title on the left, the navigation in the middle and the menu and refresh controls on the right. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
+- The compact header keeps the menu, title and refresh controls in one row. The wide header places the Home Assistant wordmark on the left, navigation in the middle, and the menu and refresh group in a fixed 24 px gutter plus any right safe area. Sidebar changes in the wide layout resize the tabs while keeping those two actions anchored. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 
 ### Primary navigation
 
@@ -47,7 +47,7 @@ The five primary sections are available in both layouts.
 4. `Трафик`
 5. `Диагн.`
 
-The compact layout uses the full-width 64 px bottom bar with the iOS safe area. When the Home Assistant panel itself reaches 944 CSS px, the same tabs stretch equally across the header. The header and work area share a centered frame capped at 1280 px. `Система` opens from Diagnostics. [NikaS engineering knowledge base](https://github.com/NikaSir/ha-contract-generated-ui/blob/main/docs/NIKAS_ENGINEERING_KNOWLEDGE_BASE.md).
+The compact layout uses the full-width 64 px bottom bar with the iOS safe area. When the Home Assistant panel itself reaches 944 CSS px, the header spans the panel and the same tabs stretch equally across the available header space. The work area retains a centered frame capped at 1280 px. `Система` opens from Diagnostics. [NikaS engineering knowledge base](https://github.com/NikaSir/ha-contract-generated-ui/blob/main/docs/NIKAS_ENGINEERING_KNOWLEDGE_BASE.md).
 
 ## Overview hierarchy
 

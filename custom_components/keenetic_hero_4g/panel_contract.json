@@ -12,7 +12,7 @@
     "parent_route": "/home/overview",
     "expose_in_generated_ui": true,
     "preferred_view": "overview",
-    "version": "1.0.19"
+    "version": "1.0.20"
   },
   "app_shell": {
     "standard": "Home Assistant NikaS specialized panel",
@@ -42,6 +42,11 @@
         "min_touch_target_px": 44
       },
       "title": "Роутер",
+      "wide_brand": {
+        "label": "Home Assistant NikaS",
+        "icon": "mdi:home-assistant",
+        "text_colors": {"light": "#000000", "dark": "#ffffff"}
+      },
       "title_surface_action": "navigate_to_declared_parent",
       "browser_history_back_allowed": false,
       "return_sources": ["/home/overview"],
@@ -119,7 +124,9 @@
       "min_panel_width_px": 944,
       "placement": "header",
       "order": ["title", "navigation", "menu", "refresh"],
-      "shared_frame_max_width_px": 1280,
+      "content_max_width_px": 1280,
+      "header_spans_panel": true,
+      "right_action_gutter_px": 24,
       "button_height_px": 44,
       "icon_px": 22,
       "equal_width_items": true,

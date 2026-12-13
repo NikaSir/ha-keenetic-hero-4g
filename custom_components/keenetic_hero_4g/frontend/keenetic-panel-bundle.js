@@ -1,5 +1,5 @@
 // GENERATED FILE. DO NOT EDIT DIRECTLY.
-// Keenetic Hero 4G+ autonomous UI 1.0.19 production bundle.
+// Keenetic Hero 4G+ autonomous UI 1.0.20 production bundle.
 // One active shell: keenetic-hero-app-panel-v100.
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/nikas-specialized-shell.js
@@ -1525,7 +1525,7 @@ function openHomeAssistantMenuV045(target) {
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v050.js
 (() => {
 const CORE_COMPONENT_V050 = customElements.get("keenetic-hero-panel");
-const KEENETIC_ROOM_V050 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.19";
+const KEENETIC_ROOM_V050 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.20";
 
 function escV050(value) {
   return String(value ?? "")
@@ -1726,7 +1726,7 @@ if (CORE_COMPONENT_V050 && !CORE_COMPONENT_V050.prototype.__nikaOverviewV050) {
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v051.js
 (() => {
 const CORE_COMPONENT_V051 = customElements.get("keenetic-hero-panel");
-const HERO_ASSET_V051 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.19";
+const HERO_ASSET_V051 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.20";
 
 if (CORE_COMPONENT_V051 && !CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051) {
   CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051 = true;
@@ -1786,7 +1786,7 @@ if (CORE_COMPONENT_V051 && !CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051) 
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v052.js
 (() => {
-const HERO_ASSET_V052 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.19";
+const HERO_ASSET_V052 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.20";
 const CORE_COMPONENT_V052 = customElements.get("keenetic-hero-panel");
 
 if (CORE_COMPONENT_V052 && !CORE_COMPONENT_V052.prototype.__nikaAssetsStandardV052) {
@@ -1814,8 +1814,8 @@ if (CORE_COMPONENT_V052 && !CORE_COMPONENT_V052.prototype.__nikaAssetsStandardV0
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v060.js
 (() => {
 const CORE_COMPONENT_V060 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.19";
-const ROUTER_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.19";
+const ROOM_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.20";
+const ROUTER_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.20";
 
 function _v060CreateMetricCell(label, value, className = "") {
   const span = document.createElement("span");
@@ -2019,8 +2019,8 @@ if (CORE_COMPONENT_V060 && !CORE_COMPONENT_V060.prototype.__nikaLayeredHeroV060)
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v061.js
 (() => {
 const CORE_COMPONENT_V061 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.19";
-const ROUTER_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.19";
+const ROOM_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.20";
+const ROUTER_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.20";
 
 function _v061LabelCard(kind, title, subtitle, icon) {
   const card = document.createElement("div");
@@ -2167,8 +2167,8 @@ if (CORE_COMPONENT_V061 && !CORE_COMPONENT_V061.prototype.__nikaAcceptedTopology
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v062.js
 (() => {
 const CORE_COMPONENT_V062 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v062.svg?v=1.0.19";
-const ROUTER_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.19";
+const ROOM_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v062.svg?v=1.0.20";
+const ROUTER_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.20";
 
 function _v062EnhanceScene(root) {
   const scene = root.querySelector(".v050-scene");
@@ -2299,8 +2299,8 @@ if (CORE_COMPONENT_V062 && !CORE_COMPONENT_V062.prototype.__nikaHeroCompositionV
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v063.js
 (() => {
 const CORE_COMPONENT_V063 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.19";
-const ROUTER_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.19";
+const ROOM_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.20";
+const ROUTER_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.20";
 
 function _v063EnhanceScene(root) {
   const scene = root.querySelector(".v050-scene");
@@ -2484,7 +2484,7 @@ if (CORE_COMPONENT_V063 && !CORE_COMPONENT_V063.prototype.__nikaTargetGeometryV0
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v064.js
 (() => {
 const CORE_COMPONENT_V064 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V064 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.19";
+const ROOM_ASSET_V064 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.20";
 
 function _v064InstallRoom(root) {
   if (!root) return;
@@ -2887,8 +2887,8 @@ function preloadImagesV075(root) {
     image.decode?.().catch(() => {});
   });
   [
-    "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.19",
-    "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.19",
+    "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.20",
+    "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.20",
   ].forEach((url) => {
     const image = new Image();
     image.src = url;
@@ -3053,7 +3053,7 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js
 (() => {
-const K100_VERSION = "1.0.19";
+const K100_VERSION = "1.0.20";
 const K100_ROUTER_ASSET = `/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=${K100_VERSION}`;
 const K100_RATE_FORMAT = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 const K100_RATE_TO_MBPS = new Map([
@@ -3620,6 +3620,8 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 }
 .k100-title strong{font-size:22px;font-weight:700;text-overflow:clip}
 .k100-title small{font-size:clamp(11px,calc(2.7273cqi + 2.2727px),14px);font-weight:500;white-space:nowrap;color:var(--k100-muted)}
+.k100-title-copy{min-inline-size:0}
+.k100-title .k100-brand-label,.k100-brand-icon{display:none}
 .k100-title-line,.k100-status-icons{display:flex;align-items:center;justify-content:center}
 .k100-title-line{gap:6px;min-inline-size:0}
 .k100-status-icons{gap:4px;flex:none}
@@ -3647,8 +3649,23 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 .k100-tabs .nikas-shell__tab.active{color:var(--k100-text);background:var(--k100-selection)}
 .k100-tabs ha-icon{--mdc-icon-size:20px;flex-basis:20px}
 .k100-shell--wide{grid-template-areas:"header" "viewport";grid-template-rows:calc(60px + env(safe-area-inset-top,0px)) minmax(0,1fr)}
-.k100-shell--wide .k100-header-frame{grid-template-columns:232px minmax(0,1fr) 44px 44px;gap:12px}
-.k100-shell--wide .k100-title{grid-column:1;inline-size:100%}
+.k100-shell--wide .k100-header-frame{
+  max-inline-size:none;padding-inline-end:calc(24px + env(safe-area-inset-right,0px));
+  grid-template-columns:280px minmax(0,1fr) 44px 44px;gap:12px
+}
+.k100-shell--wide .k100-title{
+  grid-column:1;inline-size:100%;grid-template-columns:34px minmax(0,1fr);
+  align-items:center;gap:9px;padding-inline:0;border:0;background:transparent;box-shadow:none;text-align:start
+}
+.k100-shell--wide .k100-title:active{background:var(--k100-selection)}
+.k100-shell--wide .k100-title-line{justify-content:flex-start}
+.k100-shell--wide .k100-title small{font-size:12px}
+.k100-shell--wide .k100-mobile-title{display:none}
+.k100-shell--wide .k100-brand-label{display:block;color:light-dark(#000,#fff);font-size:16px;font-weight:750}
+.k100-shell--wide .k100-brand-icon{
+  display:grid;place-items:center;inline-size:34px;block-size:34px;border-radius:8px;
+  background:#4e606e;color:#fff;--mdc-icon-size:24px
+}
 .k100-shell--wide #k100-menu{grid-column:3}
 .k100-shell--wide #k100-refresh{grid-column:4}
 .k100-shell--wide .k100-header-frame>*{grid-row:1}
@@ -3689,14 +3706,18 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     <div id="k100-header-frame" class="k100-header-frame">
       <button id="k100-menu" class="k100-side nikas-shell__side-action" type="button" aria-label="Открыть меню Home Assistant"><ha-icon icon="mdi:menu" aria-hidden="true"></ha-icon></button>
       <button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Роутер · вернуться на главную панель" aria-describedby="k100-status-connection k100-status-freshness k100-version">
-        <span class="k100-title-line">
-          <strong>Роутер</strong>
-          <span class="k100-status-icons">
-            ${k100StatusIcon("connection", K100_CONNECTION_ICONS.unknown, "Связь с роутером неизвестна")}
-            ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS.unknown, "Нет данных")}
+        <span class="k100-brand-icon" aria-hidden="true"><ha-icon icon="mdi:home-assistant"></ha-icon></span>
+        <span class="k100-title-copy">
+          <span class="k100-title-line">
+            <strong class="k100-mobile-title">Роутер</strong>
+            <strong class="k100-brand-label">Home Assistant NikaS</strong>
+            <span class="k100-status-icons">
+              ${k100StatusIcon("connection", K100_CONNECTION_ICONS.unknown, "Связь с роутером неизвестна")}
+              ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS.unknown, "Нет данных")}
+            </span>
           </span>
+          <small id="k100-version">UI v${K100_VERSION} / —</small>
         </span>
-        <small id="k100-version">UI v${K100_VERSION} / —</small>
       </button>
       <button id="k100-refresh" class="k100-side k100-refresh nikas-shell__side-action nikas-shell__side-action--right" type="button" data-state="idle" aria-label="Обновить"><ha-icon icon="mdi:refresh" aria-hidden="true"></ha-icon></button>
     </div>
@@ -3756,6 +3777,7 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     if (shell.classList.contains("k100-shell--wide") === wide) return;
     const focused = root.activeElement;
     shell.classList.toggle("k100-shell--wide", wide);
+    title.setAttribute("aria-label", wide ? "Home Assistant NikaS · вернуться на главную панель" : "Роутер · вернуться на главную панель");
     if (wide) {
       frame.insertBefore(title, menu);
       frame.insertBefore(nav, menu);

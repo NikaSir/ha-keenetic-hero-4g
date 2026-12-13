@@ -136,7 +136,9 @@ const plaque = app.shadowRoot.innerHTML.match(/<button id="k100-title"[\s\S]*?<\
 assert.match(plaque, /aria-describedby="k100-status-connection k100-status-freshness k100-version"/);
 const titleLine = findByClass(parseMarkup(plaque), "k100-title-line");
 assert.equal(titleLine.children[0].tag, "strong");
-assert.match(plaque, /<strong>Роутер<\/strong>/);
+assert.match(plaque, /<strong class="k100-mobile-title">Роутер<\/strong>/);
+assert.match(plaque, /<strong class="k100-brand-label">Home Assistant NikaS<\/strong>/);
+assert.match(plaque, /<ha-icon icon="mdi:home-assistant">/);
 const icons = findByClass(titleLine, "k100-status-icons");
 assert.deepEqual(icons.children.map((child) => child.classes[1]), ["k100-status-connection", "k100-status-freshness"]);
 
