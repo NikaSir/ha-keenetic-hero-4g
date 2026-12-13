@@ -35,7 +35,7 @@
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v075.js",
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js"
   ],
-  "ui_version": "1.0.15",
+  "ui_version": "1.0.16",
   "web_component": "keenetic-hero-app-panel-v100",
   "bundle_contract": {
     "autonomous": true,
@@ -112,6 +112,17 @@
     "primary_border_mix_percent": 12,
     "shadow": "0 5px 16px rgba(23,45,76,.06)"
   },
+  "responsive_navigation": {
+    "implementation_reference": "NikaSir/ha-zont#74",
+    "wide_min_panel_width_px": 944,
+    "wide_tab_height_px": 44,
+    "wide_tab_icon_px": 22,
+    "compact_tab_height_px": 52,
+    "compact_tab_icon_px": 20,
+    "placement": {"compact": "bottom", "wide": "header"},
+    "shared_max_frame_width_px": 1280,
+    "preserves_tab_node_selection_and_focus": true
+  },
   "panel_identity": {
     "title": "Keenetic Hero 4G+"
   },
@@ -163,7 +174,7 @@
       "dark": "#ffffff"
     },
     "peer_selector_position": "between_work_viewport_and_bottom_navigation_when_present",
-    "hero_reference": "S8 OMNI / Keenetic",
+    "hero_reference": "NikaS House / Keenetic",
     "update_mode": "point-patch"
   }
 }

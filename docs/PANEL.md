@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.15**
+Panel metadata version: **1.0.16**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -23,26 +23,23 @@ The first screen must answer, without opening Keenetic Web UI:
 
 The current panel follows **NikaS Specialized Panel UI Standard v2.2**, **Navigation Contract v1.3**, **Refresh Action Contract v1.3** and host-bound **Shell v2.1** from the canonical `ha-contract-generated-ui` repository.
 
-The shell and first work view are mounted once. Other views are created on first visit and retained in a stable DOM cache. Home Assistant state cycles are coalesced through `requestAnimationFrame` and patch only changed text, classes and attributes. Header, Bottom Tab Bar, zoom viewport and visited tab containers keep their identity; tab selection uses `hidden` and `inert` without a blank frame.
+The shell and first work view are mounted once. Other views are created on first visit and retained in a stable DOM cache. Home Assistant state cycles are coalesced through `requestAnimationFrame` and patch only changed text, classes and attributes. The header, primary navigation, zoom viewport and visited tab containers keep their identity. View selection uses `hidden` and `inert`.
 
 Overview shows local router reachability first and data freshness second. Reachability uses a green filled cloud, an orange crossed-out cloud, or a gray cloud with a question mark. Freshness uses a green circled check, an orange clock with an alert mark, or a gray clock with a question mark. The same text statuses are available in Diagnostics. The RCI coordinator timestamps receipt of the core sample from the system, firmware and Ethernet responses. The age limit is 90 seconds or three polling intervals, whichever is longer. A confirmed failed poll marks retained data stale. A missing receipt gives the gray freshness icon.
 
-The integration owns a height-locked three-row application shell bound to the actual Home Assistant panel host on phone, tablet and desktop. Only `#k100-work` scrolls and only `#k100-stage` scales; the outer Home Assistant page, Header and Bottom Tab Bar do not participate in content movement. The runtime uses no viewport units or fixed-position host override. Meaningful panel text uses a semantic hierarchy within 12–25 px rather than flattening labels and values to one size.
+The height-locked shell is bound to the Home Assistant panel host. Only `#k100-work` scrolls and only `#k100-stage` scales. The header and navigation stay outside this area. The runtime uses no viewport units or fixed-position host override. Panel labels and values use a semantic hierarchy within 12–25 px.
 
 The production shell is mounted directly and does not inherit any earlier scroll/zoom shell. At 100% its surface remains in normal document flow, so the browser owns vertical scrolling. A transform surface and custom one-finger pan exist only after scale moves away from 100% and above 100% respectively. Cable, LTE and LAN status plaques are positioned around the router and sized for the mandatory 12 px minimum text.
 
 ### Header
 
-- permanent `mdi:menu` Home Assistant menu on the left; it dispatches `hass-toggle-menu`;
-- title `Keenetic Hero 4G+` geometrically centered against the viewport;
-- no decorative router/brand icon beside the title;
-- the complete central title surface is a button that opens the declared parent `/home/overview`;
-- first line `Keenetic Hero 4G+`, second line `UI v1.0.15 / 1.0.0-beta070` for this candidate, with the integration version read from the loaded HA manifest;
-- the right Refresh action uses a black arrow on white in the light theme and a white arrow on dark in the dark theme. It starts an immediate RCI poll, shows at least 900 ms of busy feedback, and displays the result for 1400 ms.
+- The title is a button that opens the declared parent `/home/overview`. It shows `Keenetic Hero 4G+` and `UI v1.0.16 / 1.0.0-beta071` for this candidate. The integration version comes from the loaded HA manifest.
+- The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
+- The compact header keeps the menu, title and refresh controls in one row. The wide header has the title on the left, the navigation in the middle and the menu and refresh controls on the right. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 
-### Bottom navigation
+### Primary navigation
 
-The bottom Tab Bar is a dedicated app-shell row outside the vertical scroll region and is the only primary section switcher:
+The five primary sections are available in both layouts.
 
 1. `Обзор`
 2. `Каналы`
@@ -50,13 +47,13 @@ The bottom Tab Bar is a dedicated app-shell row outside the vertical scroll regi
 4. `Трафик`
 5. `Диагн.`
 
-It is full-width, edge-attached, non-floating and respects iOS safe area. `Система` remains a secondary drill-down from Diagnostics.
+The compact layout uses the full-width 64 px bottom bar with the iOS safe area. When the Home Assistant panel itself reaches 944 CSS px, the same tabs stretch equally across the header. The header and work area share a centered frame capped at 1280 px. `Система` opens from Diagnostics. [NikaS engineering knowledge base](https://github.com/NikaSir/ha-contract-generated-ui/blob/main/docs/NIKAS_ENGINEERING_KNOWLEDGE_BASE.md).
 
 ## Overview hierarchy
 
-`Header -> network topology/status -> reserve readiness -> active-channel metrics -> compact reserve channel -> Bottom Tab Bar`
+The Overview starts with the router heading, status and active uplink. The two independent icons sit beside «Роутер». Next are the router topology, reserve readiness and active channel metrics.
 
-Following the S8 OMNI composition, the phone hero places the network state and compact icons on a dedicated themed header surface with a translucent cyan accent. The room artwork is a separate rounded inset scene containing the router and Cable/LTE/LAN status plaques. Active metrics never overlap the artwork.
+The room and router artwork are local WebP assets. Ethernet, LTE and LAN have textual states alongside their colors. The Overview uses the same warm title surface and muted card palette as the House panel. [House panel reference](https://github.com/NikaSir/ha-nikas-house/pull/26).
 
 ### Overview channel composition
 

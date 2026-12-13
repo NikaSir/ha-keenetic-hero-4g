@@ -12,7 +12,7 @@
     "parent_route": "/home/overview",
     "expose_in_generated_ui": true,
     "preferred_view": "overview",
-    "version": "1.0.15"
+    "version": "1.0.16"
   },
   "app_shell": {
     "standard": "Home Assistant NikaS specialized panel",
@@ -50,7 +50,7 @@
         "history.pushState",
         "location-changed"
       ],
-      "title_alignment": "viewport_center",
+      "title_alignment": {"compact": "viewport_center", "wide": "frame_start"},
       "minimum_height_px": 60,
       "minimum_height_px_narrow": 60,
       "title_width": "min(360px,100%)",
@@ -67,7 +67,7 @@
       "version_line_format": "UI v{ui_version} / {integration_version}",
       "integration_version_source": "loaded_ha_manifest",
       "control_shadow": "0 7px 20px rgba(23,45,76,.08)",
-      "reference_implementation": "S8 OMNI",
+      "reference_implementation": "S8 OMNI geometry with NikaS House colors",
       "surface_background_primary_mix_percent": 97,
       "surface_divider_mix_percent": 70,
       "surface_blur_px": 18,
@@ -81,6 +81,7 @@
       "safe_area_top": true
     },
     "bottom_navigation": {
+      "placement": "compact_only",
       "fixed": true,
       "edge_attached": true,
       "full_width_mobile": true,
@@ -90,17 +91,17 @@
       "overlaps_content": false,
       "equal_width_items": true,
       "standard_geometry": "specialized_panel_compact",
-      "active_state": "compact_tint",
+      "active_state": "warm_gold_tint",
       "active_full_cell_fill": true,
       "min_touch_target_px": 52,
       "preferred_button_height_px": 52,
-      "icon_px": 26,
+      "icon_px": 20,
       "label_px": 12,
       "label_weight": 700,
-      "active_primary_percent": 11,
+      "active_gold_percent": 24,
       "padding_top_px": 6,
       "padding_bottom_px_before_safe_area": 6,
-      "item_radius_px": 16,
+      "item_radius_px": 12,
       "icon_label_gap_px": 1,
       "max_primary_items": 5,
       "body_height_px": 64,
@@ -112,6 +113,18 @@
         "diagnostics"
       ]
     },
+    "wide_navigation": {
+      "reference_implementation": "NikaSir/ha-zont#74",
+      "min_panel_width_px": 944,
+      "placement": "header",
+      "order": ["title", "navigation", "menu", "refresh"],
+      "shared_frame_max_width_px": 1280,
+      "button_height_px": 44,
+      "icon_px": 22,
+      "equal_width_items": true,
+      "preserve_focus_on_relayout": true,
+      "shared_compact_navigation_node": true
+    },
     "viewport_fit": {
       "acceptance_viewports": [
         "430x932",
@@ -122,7 +135,7 @@
       ],
       "horizontal_scroll_allowed": false,
       "content_overflow_x_hidden": true,
-      "header_title_must_remain_geometrically_centered": true,
+      "compact_header_title_must_remain_geometrically_centered": true,
       "tab_labels_must_fit_or_ellipsis_inside_equal_tracks": true,
       "safe_area_owner": "specialized_panel_shell",
       "safe_area_applied_once": true,
@@ -297,28 +310,29 @@
   "view_patterns": {
     "overview": {
       "hero_style": "status_header_with_inset_room_scene",
-      "hero_background": "theme_surface_with_cyan_accent",
+      "hero_background": "warm_nikas_surface",
       "photo_scene_background": "local_static_webp",
       "hero_router_layer": "local_static_webp",
       "connection_layer": "status_tinted_channel_cards",
-      "hero_mobile_min_height_px": 350,
-      "photo_scene_mobile_height_px": 240,
-      "hero_fills_available_work_row": true,
+      "compact_scene_max_width_px": 499,
+      "compact_scene_height_range_px": [162, 220],
+      "channel_layout": {"compact": "grid_below_photo", "wide": "room_overlay"},
+      "hero_fills_available_work_row": false,
       "dynamic_overlays_from_hass_states": true,
       "preserve_network_topology": true,
       "line_free_channel_composition": true,
       "channel_surface_states": {
-        "active_or_healthy": "light_green",
-        "ready_reserve": "light_blue",
-        "down": "light_orange",
+        "active_or_healthy": "theme_green",
+        "ready_reserve": "theme_blue",
+        "down": "theme_orange",
         "unknown": "neutral_grey"
       },
       "reserve_readiness_surface_states": {
-        "ready_or_active": "light_blue",
-        "down": "light_orange",
+        "ready_or_active": "theme_blue",
+        "down": "theme_orange",
         "unknown": "neutral_grey"
       },
-      "reserve_channel_separate": true,
+      "reserve_channel_separate": false,
       "reserve_badge_separate": true,
       "topology": {
         "upper_center": "lte_reserve",
@@ -333,20 +347,19 @@
       "composition": {
         "room_asset": "keenetic-hero-room-v064.webp",
         "router_asset": "keenetic-hero-router-v086.webp",
-        "router_scale_mobile_percent": 40,
-        "router_vertical_percent": 68,
-        "lte_card_top_percent": 25,
+        "router_scale_mobile_percent": 48,
+        "router_bottom_px": 8,
+        "router_height_percent": {"compact": 76, "wide": 69},
+        "lte_card_top_px_wide": 12,
         "hero_title_font_px": 25,
         "hero_subtitle_font_px": 14,
-        "cable_card_top_percent": 62,
-        "lan_card_top_percent": 62,
+        "wide_cable_and_lan_bottom_px": 14,
         "status_copy_surface": "hero_background",
         "connection_indicator_surface": "hero_background",
-        "decorative_accent": "translucent_cyan_circle",
         "status_primary_label_ethernet": "Ethernet",
-        "active_ethernet_surface_style": "light_green",
-        "reserve_lte_surface_style": "light_blue",
-        "unavailable_surface_style": "light_orange",
+        "active_ethernet_surface_style": "theme_green",
+        "reserve_lte_surface_style": "theme_blue",
+        "unavailable_surface_style": "theme_orange",
         "unknown_surface_style": "neutral_grey",
         "lte_failover_title": "Работа через резерв",
         "lte_failover_detail": "Основной канал Ethernet недоступен"
@@ -356,7 +369,7 @@
         "hero",
         "reserve_state",
         "active_channel",
-        "reserve_channel"
+        "telemetry_alert"
       ],
       "items": [
         "ethernet",
@@ -372,7 +385,7 @@
       "active_branch_indicator": true,
       "single_channel_detail_visible": true,
       "unknown_active_wan_has_no_fabricated_default": true,
-      "mobile_channel_grid": "3_columns_8_metrics",
+      "mobile_channel_grid": "2_or_3_columns_8_metrics",
       "active_metric_more_info": true,
       "device_selector": false,
       "device_control": false

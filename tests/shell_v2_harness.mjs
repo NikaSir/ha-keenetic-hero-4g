@@ -5,13 +5,8 @@ import { runInNewContext } from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const source = readFileSync(join(
-  root,
-  "custom_components",
-  "keenetic_hero_4g",
-  "frontend",
-  "nikas-specialized-shell.js",
-), "utf8");
+const frontend = join(root, "custom_components", "keenetic_hero_4g", "frontend");
+const source = readFileSync(join(frontend, "nikas-specialized-shell.js"), "utf8");
 const context = {};
 runInNewContext(`${source}\n;globalThis.shellApi = {
   shouldBlockNikasShellBoundaryMove,
@@ -82,4 +77,98 @@ assert.equal(prevented, true, "top-edge touchmove must be canceled before Home A
 cleanup();
 assert.equal(listeners.size, 0, "cleanup must remove every capture listener");
 
-console.log("Keenetic Shell v2.1 scroll-boundary harness passed");
+const elements = new Map();
+const shadowRoot = {
+  activeElement: null,
+  getElementById: (id) => elements.get(id),
+  querySelectorAll: (selector) => {
+    assert.equal(selector, "#k100-tabs button");
+    return elements.get("k100-tabs").children;
+  },
+};
+
+function createElement(id, parent = null) {
+  const classes = new Set();
+  const attributes = new Map();
+  const element = {
+    parent,
+    children: [],
+    dataset: {},
+    classList: {
+      contains: (name) => classes.has(name),
+      toggle(name, enabled) {
+        if (enabled) classes.add(name);
+        else classes.delete(name);
+      },
+    },
+    setAttribute: (name, value) => attributes.set(name, value),
+    getAttribute: (name) => attributes.get(name),
+    removeAttribute: (name) => attributes.delete(name),
+    focus(options) {
+      assert.equal(options.preventScroll, true, "restoring keyboard focus must not scroll the panel");
+      shadowRoot.activeElement = element;
+    },
+    insertBefore(child, reference) {
+      for (let focused = shadowRoot.activeElement; focused; focused = focused.parent) {
+        if (focused === child) shadowRoot.activeElement = null;
+      }
+      const previous = child.parent.children;
+      previous.splice(previous.indexOf(child), 1);
+      element.children.splice(element.children.indexOf(reference), 0, child);
+      child.parent = element;
+    },
+  };
+  elements.set(id, element);
+  parent?.children.push(element);
+  return element;
+}
+
+const shell = createElement("k100-shell");
+const frame = createElement("k100-header-frame", shell);
+const menu = createElement("k100-menu", frame);
+const title = createElement("k100-title", frame);
+const refresh = createElement("k100-refresh", frame);
+const nav = createElement("k100-tabs", shell);
+createElement("k100-scale-status", shell);
+const overview = createElement("overview", nav);
+overview.dataset.view = "overview";
+const traffic = createElement("traffic", nav);
+traffic.dataset.view = "traffic";
+
+let appClass;
+let observed;
+let onResize;
+runInNewContext(readFileSync(join(frontend, "keenetic-app-v100.js"), "utf8"), {
+  HTMLElement: class {},
+  customElements: {
+    get() {},
+    define(name, constructor) {
+      assert.equal(name, "keenetic-hero-app-panel-v100");
+      appClass = constructor;
+    },
+  },
+  ResizeObserver: class {
+    constructor(callback) { onResize = callback; }
+    observe(target) { observed = target; }
+  },
+});
+const app = Object.assign(Object.create(appClass.prototype), {
+  shadowRoot,
+  _view: "traffic",
+  getBoundingClientRect: () => ({ width: 943 }),
+});
+app._updateTabs();
+shadowRoot.activeElement = traffic;
+app._bindHeaderLayout();
+assert.equal(observed, app, "layout responds to the Home Assistant panel width");
+for (const [width, wide] of [[943, false], [944, true], [1440, true], [943, false]]) {
+  onResize([{ contentRect: { width } }]);
+  assert.equal(nav.parent, wide ? frame : shell);
+  assert.equal(shell.classList.contains("k100-shell--wide"), wide);
+  assert.deepEqual(frame.children, wide ? [title, nav, menu, refresh] : [menu, title, refresh]);
+  assert.deepEqual(nav.children, [overview, traffic], "moving tabs preserves their nodes");
+  assert.equal(traffic.getAttribute("aria-current"), "page", "the selected destination is preserved");
+  assert.equal(shadowRoot.activeElement, traffic, "keyboard focus stays on the same tab");
+}
+
+console.log("Keenetic shell scroll-boundary and adaptive navigation checks passed");

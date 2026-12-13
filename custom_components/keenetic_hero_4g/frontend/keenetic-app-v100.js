@@ -1,4 +1,4 @@
-const K100_VERSION = "1.0.15";
+const K100_VERSION = "1.0.16";
 const K100_SCALE_MIN = 0.75;
 const K100_SCALE_MAX = 2;
 const K100_SCALE_SNAP_MIN = 0.97;
@@ -75,24 +75,30 @@ function k100Overview(panel){
   const linkValue=active==="lte"?panel._display("lte_rsrp","—"):active==="ethernet"?panel._display("ethernet_link_speed","—"):"—";
   return `<section class="k100-overview">
     <article class="k100-hero">
-      <div class="k100-hero-decoration" aria-hidden="true"><div class="k100-hero-accent"></div></div>
       <div class="k100-copy">
-        <div><h1>${k100Esc(heroTitle)}</h1><p>${active?`Основной канал · ${k100Esc(activeName)}`:"Канал не определён"}</p></div>
-        <div class="k100-status-icons">
-          ${k100StatusIcon("connection", K100_CONNECTION_ICONS[telemetry.reachability], telemetry.connectionLabel)}
-          ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS[telemetry.freshness], telemetry.freshnessLabel)}
+        <div class="k100-heading">
+          <h1>Роутер</h1>
+          <div class="k100-status-icons">
+            ${k100StatusIcon("connection", K100_CONNECTION_ICONS[telemetry.reachability], telemetry.connectionLabel)}
+            ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS[telemetry.freshness], telemetry.freshnessLabel)}
+          </div>
         </div>
+        <p>${k100Esc(heroTitle)} · ${k100Esc(activeName)}</p>
       </div>
       <div class="k100-scene">
-        <div class="k100-channel k100-lte ${channelState("lte",lte)}"><ha-icon icon="mdi:radio-tower"></ha-icon><div><strong>4G LTE</strong><span>${channelCaption("lte",lte)}</span></div></div>
-        <div class="k100-channel k100-eth ${channelState("ethernet",eth)}"><ha-icon icon="mdi:ethernet"></ha-icon><div><strong>Кабель</strong><span>${channelCaption("ethernet",eth)}</span></div></div>
-        <div class="k100-channel k100-lan active"><ha-icon icon="mdi:lan"></ha-icon><div><strong>LAN</strong><span>Локальная сеть</span></div></div>
-        <img class="k100-router" src="/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.15" alt="Keenetic Hero 4G+">
+        <div class="k100-scene-room">
+          <img class="k100-router" src="/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.16" alt="Keenetic Hero 4G+">
+        </div>
+        <div class="k100-scene-channels">
+          <div class="k100-channel k100-eth ${channelState("ethernet",eth)}"><ha-icon icon="mdi:ethernet" aria-hidden="true"></ha-icon><div><strong>Кабель</strong><span>${channelCaption("ethernet",eth)}</span></div></div>
+          <div class="k100-channel k100-lte ${channelState("lte",lte)}"><ha-icon icon="mdi:radio-tower" aria-hidden="true"></ha-icon><div><strong>4G LTE</strong><span>${channelCaption("lte",lte)}</span></div></div>
+          <div class="k100-channel k100-lan active"><ha-icon icon="mdi:lan" aria-hidden="true"></ha-icon><div><strong>LAN</strong><span>Локальная сеть</span></div></div>
+        </div>
       </div>
     </article>
     <div class="k100-reserve ${reserve[0]}"><ha-icon icon="${reserve[1]}"></ha-icon><div><strong>${reserve[2]}</strong><span>${reserve[3]}</span></div></div>
     <article class="k100-active-card">
-      <div class="k100-active-head"><ha-icon icon="${active==="lte"?"mdi:radio-tower":active==="ethernet"?"mdi:ethernet":"mdi:lan-disconnect"}"></ha-icon><strong>${k100Esc(activeName)}</strong><span class="${active?"ok":"unknown"}"><i></i>${active?"Активен":"Нет данных"}</span><button data-view="wan"><ha-icon icon="mdi:chevron-right"></ha-icon></button></div>
+      <div class="k100-active-head"><ha-icon icon="${active==="lte"?"mdi:radio-tower":active==="ethernet"?"mdi:ethernet":"mdi:lan-disconnect"}" aria-hidden="true"></ha-icon><strong>${k100Esc(activeName)}</strong><span class="${active?"ok":"unknown"}"><i></i>${active?"Активен":"Нет данных"}</span><button type="button" data-view="wan" aria-label="Открыть каналы"><ha-icon icon="mdi:chevron-right" aria-hidden="true"></ha-icon></button></div>
       <div class="k100-grid">
         ${k100Metric(panel,ping,"mdi:earth","Ping",active?panel._display(ping,"—"):"—")}
         ${k100Metric(panel,loss,"mdi:shield-check-outline","Потеря пакетов",active?panel._display(loss,"—"):"—")}
@@ -122,32 +128,110 @@ function k100InstallCore(){
   const oldRender=K100_CORE.prototype._render;
   K100_CORE.prototype._render=function(...args){const r=oldRender.apply(this,args);k100InstallStyles(this.shadowRoot);return r;};
 }
-function k100InstallStyles(root){if(!root||root.querySelector("style[data-k100]"))return;const s=document.createElement("style");s.dataset.k100="1";s.textContent=`
-:host{height:100%!important;min-height:100%!important}.shell{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important}.shell>main{display:flex!important;flex:1 1 auto;min-height:0!important}.v075-view-slot{width:100%;min-height:100%!important;flex:1 0 auto}
-.k100-overview{display:grid;grid-template-rows:minmax(430px,1fr) auto auto auto;gap:8px;padding:0;min-height:100%}.k100-hero{position:relative;min-height:430px;border:1px solid var(--divider-color);border-radius:24px;isolation:isolate;container:k100-hero / inline-size;background:color-mix(in srgb,var(--card-background-color) 95%,var(--primary-color) 5%);box-shadow:0 8px 26px rgba(23,45,76,.08)}
-.k100-hero-decoration{position:absolute;inset:0;z-index:0;border-radius:inherit;overflow:hidden;pointer-events:none}.k100-hero-accent{position:absolute;right:-70px;top:-92px;width:205px;height:205px;border:0;border-radius:50%;background:color-mix(in srgb,var(--primary-color,#03a9d9) 12%,var(--card-background-color,#fff));opacity:1;box-shadow:none;filter:none;transform:none;animation:none}.k100-copy{position:absolute;z-index:1;left:16px;right:16px;top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px}
-.k100-copy h1{margin:0 0 3px;font-size:25px;line-height:1.04}.k100-copy p{margin:0;font-size:14px;font-weight:650;color:var(--secondary-text-color)}
-.k100-status-icons{display:flex;gap:6px;align-items:center}
+function k100InstallStyles(root) {
+  if (!root || root.querySelector("style[data-k100]")) return;
+  const style = document.createElement("style");
+  style.dataset.k100 = "1";
+  style.textContent = `
+:host{height:100%!important;min-height:100%!important}
+.shell{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important}
+.shell>main{display:flex!important;flex:1 1 auto;min-height:0!important}
+.v075-view-slot{width:100%;min-height:100%!important;flex:1 0 auto}
+.v075-view-slot[data-view-v075="overview"]{container:k100-overview / inline-size}
+
+.k100-overview{display:grid;align-content:start;gap:12px;min-height:100%;color:var(--primary-text-color)}
+.k100-hero,.k100-active-card,.k100-reserve,.k100-alert{min-width:0;border:1px solid var(--divider-color);border-radius:16px;background:var(--card-background-color)}
+.k100-hero{grid-area:hero;padding:12px;background:var(--k100-warm);border-color:var(--k100-warm-border)}
+.k100-copy{padding:2px 4px 12px}
+.k100-heading{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.k100-copy h1{margin:0;font-size:25px;line-height:1.15}
+.k100-copy p{margin:3px 0 0;font-size:14px;line-height:1.3;font-weight:600;color:var(--secondary-text-color)}
+.k100-status-icons{display:flex;gap:6px;align-items:center;flex:none}
 .k100-status-icon{position:relative;display:grid;place-items:center;inline-size:26px;block-size:26px}
 .k100-status-icon>ha-icon{--mdc-icon-size:24px}
 .k100-status-icon[data-tone="good"]{color:light-dark(#23763f,#66c78b)}
 .k100-status-icon[data-tone="warning"]{color:light-dark(#a55308,#f5ae53)}
 .k100-status-icon[data-tone="unknown"]{color:light-dark(#5b6874,#a6afb7)}
-.k100-status-icon>.k100-status-question{display:none;position:absolute;inset-inline-end:-2px;inset-block-end:0;--mdc-icon-size:12px;border-radius:50%;background:var(--card-background-color,#fff)}
+.k100-status-icon>.k100-status-question{display:none;position:absolute;inset-inline-end:-2px;inset-block-end:0;--mdc-icon-size:12px;border-radius:50%;background:var(--k100-warm)}
 .k100-status-icon[data-tone="unknown"]>.k100-status-question{display:block}
-.k100-active-head i{display:inline-block;width:10px;height:10px;border-radius:50%;background:currentColor;margin-right:8px}
-.k100-scene{position:absolute;left:12px;right:12px;bottom:12px;height:310px;z-index:2;border:1px solid color-mix(in srgb,var(--divider-color) 82%,transparent);border-radius:20px;overflow:hidden;background:url('/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.15') center/cover no-repeat}.k100-router{position:absolute;z-index:6;left:50%;top:68%;transform:translate(-50%,-50%);width:42%;max-width:290px;filter:drop-shadow(0 10px 9px rgba(65,45,30,.18));pointer-events:none}.k100-channel{position:absolute;z-index:8;display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid transparent;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px rgba(23,45,76,.08);min-width:145px}.k100-channel ha-icon{--mdc-icon-size:28px}.k100-channel strong,.k100-channel span{display:block}.k100-channel strong{font-size:15px}.k100-channel span{font-size:12px;margin-top:3px;color:var(--secondary-text-color)}.k100-channel.active{color:#279f69;border-color:#9fe4c8;background:rgba(232,249,241,.95)}.k100-channel.standby{color:#168fbd;border-color:#a7dced;background:rgba(235,247,252,.95)}.k100-channel.down{color:#c58419;border-color:#efcf95;background:rgba(255,248,235,.95)}.k100-channel.unknown{color:#69757f;border-color:#cdd3d8;background:rgba(248,249,250,.95)}.k100-lte{left:50%;top:25%;transform:translate(-50%,-50%)}.k100-eth{left:3%;top:62%}.k100-lan{right:3%;top:62%}
-.k100-reserve,.k100-alert{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid;border-radius:20px}.k100-reserve ha-icon,.k100-alert ha-icon{--mdc-icon-size:30px}.k100-reserve strong,.k100-reserve span,.k100-alert strong,.k100-alert span{display:block}.k100-reserve strong,.k100-alert strong{font-size:16px}.k100-reserve span,.k100-alert span{font-size:13px;margin-top:2px;color:var(--secondary-text-color)}.k100-reserve.reserve{color:var(--primary-color,#03a9d9);border-color:color-mix(in srgb,var(--divider-color) 70%,var(--primary-color,#03a9d9) 30%);background:color-mix(in srgb,var(--card-background-color) 90%,var(--primary-color,#03a9d9) 10%)}.k100-reserve.unavailable{color:var(--warning-color,#f6a623);border-color:color-mix(in srgb,var(--divider-color) 70%,var(--warning-color,#f6a623) 30%);background:color-mix(in srgb,var(--card-background-color) 90%,var(--warning-color,#f6a623) 10%)}.k100-reserve.unknown{color:var(--secondary-text-color);border-color:color-mix(in srgb,var(--divider-color) 72%,var(--secondary-text-color) 28%);background:color-mix(in srgb,var(--card-background-color) 92%,var(--secondary-text-color) 8%)}.k100-alert.warn{color:#c58419;border-color:#efcf95;background:rgba(255,248,235,.94)}.k100-alert.bad{color:#d95d63;border-color:#efb8ba;background:rgba(255,238,239,.94)}.k100-alert.unknown{color:var(--secondary-text-color);border-color:var(--divider-color);background:var(--card-background-color)}.k100-alert.hidden{display:none}
-.k100-active-card{border:1px solid color-mix(in srgb,var(--primary-color) 45%,var(--divider-color));border-radius:22px;background:var(--card-background-color);overflow:hidden}.k100-active-head{min-height:58px;display:flex;align-items:center;gap:9px;padding:10px 14px}.k100-active-head>ha-icon{color:var(--primary-color);--mdc-icon-size:28px}.k100-active-head>strong{font-size:20px}.k100-active-head>span{font-size:14px;font-weight:700;color:#2fb878}.k100-active-head button{margin-left:auto;border:0;background:none;color:var(--primary-color);padding:7px}.k100-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--divider-color)}.k100-metric{min-height:72px;padding:12px;display:flex;align-items:center;gap:9px;border-right:1px solid var(--divider-color);border-bottom:1px solid var(--divider-color)}.k100-metric:nth-child(3n){border-right:0}.k100-metric ha-icon{color:var(--primary-color);--mdc-icon-size:25px}.k100-metric span,.k100-metric strong{display:block}.k100-metric span{font-size:12px;color:var(--secondary-text-color);font-weight:650}.k100-metric strong{font-size:15px;margin-top:2px}.k100-metric.wide{grid-column:span 2}.k100-alert{margin-bottom:2px}
-@media(max-width:430px){.k100-overview{grid-template-rows:minmax(350px,1fr) auto auto auto;gap:5px;padding:0}.k100-hero{min-height:350px}.k100-scene{left:10px;right:10px;top:100px;bottom:10px;height:auto}.k100-copy{left:13px;right:13px;top:16px}.k100-copy h1{font-size:24px}.k100-router{top:68%;width:40%;max-width:245px}.k100-channel{min-width:132px;padding:9px 10px}.k100-lte{top:25%}.k100-eth,.k100-lan{top:62%}.k100-reserve{padding:9px 14px}.k100-active-head{min-height:50px;padding:7px 12px}.k100-grid{grid-template-columns:repeat(3,1fr)}.k100-metric{min-height:62px;padding:7px 8px}.k100-metric strong{font-size:14px}}
-@media(max-width:390px){.k100-overview{grid-template-rows:minmax(342px,1fr) auto auto auto}.k100-hero{min-height:342px}.k100-copy h1{font-size:22px}.k100-router{max-width:232px}}
-`;root.append(s);}
+
+.k100-scene{position:relative;container:k100-scene / inline-size;border:1px solid var(--divider-color);border-radius:12px;overflow:hidden;background:var(--card-background-color)}
+.k100-scene-room{position:relative;block-size:300px;background:url('/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.16') center/cover no-repeat}
+.k100-router{position:absolute;inset-inline-start:50%;inset-block-end:8px;transform:translateX(-50%);inline-size:min(42%,270px);block-size:69%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 6px rgba(65,45,30,.18));pointer-events:none}
+.k100-scene-channels{display:contents}
+.k100-channel{position:absolute;display:flex;align-items:center;gap:8px;box-sizing:border-box;inline-size:132px;padding:8px 10px;border:1px solid var(--divider-color);border-radius:12px;background:var(--card-background-color);box-shadow:0 3px 12px rgba(23,45,76,.12)}
+.k100-channel>ha-icon{--mdc-icon-size:22px;flex:none}
+.k100-channel strong,.k100-channel span{display:block}
+.k100-channel strong{font-size:14px}
+.k100-channel span{font-size:12px;line-height:1.25;margin-top:3px;color:var(--secondary-text-color)}
+.k100-channel.active,.k100-active-head .ok{color:light-dark(#236340,#8bd1a6)}
+.k100-channel.active{background:light-dark(#eaf6ed,#213a2d);border-color:light-dark(#a3cbb0,#3e674d)}
+.k100-channel.standby,.k100-reserve.reserve{color:light-dark(#1d617a,#92cbe0);background:light-dark(#eaf4f8,#203743);border-color:light-dark(#a4c7d6,#3d6477)}
+.k100-channel.down,.k100-reserve.unavailable,.k100-alert.warn{color:light-dark(#85520c,#f4c178);background:light-dark(#fff3de,#3d3021);border-color:light-dark(#dbbd89,#795d35)}
+.k100-channel.unknown,.k100-reserve.unknown,.k100-alert.unknown,.k100-active-head .unknown{color:var(--secondary-text-color)}
+.k100-alert.bad{color:light-dark(#9e3239,#ffadb0);background:light-dark(#fff0f0,#43292e);border-color:light-dark(#e5b3b5,#865155)}
+.k100-lte{inset-inline-start:50%;inset-block-start:12px;transform:translateX(-50%)}
+.k100-eth,.k100-lan{inset-block-end:14px}
+.k100-eth{inset-inline-start:12px}
+.k100-lan{inset-inline-end:12px}
+
+.k100-reserve,.k100-alert{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.k100-reserve{grid-area:reserve}
+.k100-alert{grid-area:alert}
+.k100-reserve>ha-icon,.k100-alert>ha-icon{--mdc-icon-size:25px;flex:none}
+.k100-reserve strong,.k100-reserve span,.k100-alert strong,.k100-alert span{display:block}
+.k100-reserve strong,.k100-alert strong{font-size:15px}
+.k100-reserve span,.k100-alert span{font-size:13px;line-height:1.25;margin-top:2px;color:var(--secondary-text-color)}
+.k100-alert.hidden{display:none}
+
+.k100-active-card{grid-area:active;overflow:hidden}
+.k100-active-head{min-height:54px;display:flex;align-items:center;gap:8px;padding:5px 10px}
+.k100-active-head>ha-icon,.k100-metric>ha-icon{color:var(--secondary-text-color);--mdc-icon-size:22px;flex:none}
+.k100-active-head>strong{font-size:17px;overflow-wrap:anywhere}
+.k100-active-head>span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.k100-active-head i{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.k100-active-head button{display:grid;place-items:center;margin-inline-start:auto;inline-size:44px;block-size:44px;flex:none;border:1px solid var(--k100-warm-border);border-radius:12px;background:var(--k100-warm);color:var(--primary-text-color);cursor:pointer}
+.k100-active-head button:focus-visible,.k100-metric[tabindex]:focus-visible{outline:2px solid var(--k100-focus);outline-offset:-3px}
+.k100-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;padding-block-start:1px;background:var(--divider-color)}
+.k100-metric{box-sizing:border-box;min-height:65px;min-width:0;padding:8px;display:flex;align-items:center;gap:7px;background:var(--card-background-color)}
+.k100-metric>div{min-width:0;overflow-wrap:anywhere}
+.k100-metric span,.k100-metric strong{display:block}
+.k100-metric span{font-size:12px;color:var(--secondary-text-color);font-weight:600}
+.k100-metric strong{font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
+.k100-metric.wide{grid-column:span 2}
+
+.k100-overview{grid-template-areas:"hero" "reserve" "active" "alert"}
+@container k100-overview (min-width:850px){
+  .k100-overview{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"hero reserve" "hero active" "alert alert";grid-template-rows:auto 1fr}
+  .k100-active-card{align-self:start}
+}
+@container k100-overview (max-width:380px){
+  .k100-overview{gap:8px}
+  .k100-hero{padding:9px}
+  .k100-copy{padding-block-end:9px}
+  .k100-copy h1{font-size:23px}
+  .k100-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k100-metric.wide{grid-column:auto}
+}
+@container k100-scene (max-width:499px){
+  .k100-scene-room{block-size:clamp(162px,54cqi,220px);background-position:center 55%}
+  .k100-router{inline-size:min(48%,235px);block-size:76%}
+  .k100-scene-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border-top:1px solid var(--divider-color)}
+  .k100-channel{position:static;transform:none;inline-size:auto;min-width:0;box-shadow:none;padding:6px;align-items:flex-start;flex-direction:column;gap:3px}
+  .k100-channel div{min-width:0;overflow-wrap:anywhere}
+  .k100-channel>ha-icon{--mdc-icon-size:19px}
+}
+`;
+  root.append(style);
+}
 
 class KeeneticHeroAppPanelV100 extends HTMLElement{
   constructor(){super();this.attachShadow({mode:"open"});this._hass=null;this._panel=null;this._route=null;this._child=null;this._view=k100ViewFromLocation();this._zoom={scale:1,x:0,y:0};this._zoomSession=null;this._lastTwoFingerTap=0;this._suppressClicksUntil=0;this._returnRoute=null;this._sentPanel=null;this._sentRoute=null;this._sentHass=null;this._refreshRequest=null;this._hashHandler=()=>{const view=k100ViewFromLocation();if(view!==this._view)this._setView(view,false);};}
   set hass(v){this._hass=v;this._mount();this._syncChild();} set panel(v){this._panel=v;if(!this._returnRoute)this._returnRoute=captureNikasShellReturnRoute({panelId:"keenetic",parentRoute:v?.config?.parent_route,safeReturnRoute:"/home/overview"});this._mount();this._syncChild();} set route(v){this._route=v;this._mount();this._syncChild();}
-  connectedCallback(){this._mount();this._bind();this._bindScrollBoundaryGuard();window.addEventListener("hashchange",this._hashHandler);}
+  connectedCallback(){this._mount();this._bindHeaderLayout();this._bind();this._bindScrollBoundaryGuard();window.addEventListener("hashchange",this._hashHandler);}
   disconnectedCallback() {
+    this._headerLayoutObserver?.disconnect();
+    this._headerLayoutObserver = null;
     this._unbind();
     this._unbindScrollBoundaryGuard();
     window.removeEventListener("hashchange", this._hashHandler);
@@ -270,10 +354,92 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 
   _mount(){if(!this.shadowRoot.getElementById("k100-shell")){this.shadowRoot.innerHTML=`<style data-k100-shell-v106>${nikasShellV2Styles()}
 :host{color-scheme:light dark}
-.k100-title{border-color:color-mix(in srgb,var(--primary-color,#03a9d9) 12%,var(--divider-color,#dfe3e8));background:color-mix(in srgb,var(--primary-color,#03a9d9) 3%,var(--card-background-color,#fff))}
+#k100-shell{
+  --k100-background:light-dark(#f5f5f5,var(--primary-background-color,#171717));
+  --k100-surface:light-dark(#fbfbfb,var(--card-background-color,#242424));
+  --k100-border:light-dark(#d9d8d6,var(--divider-color,#444));
+  --k100-text:light-dark(#161616,var(--primary-text-color,#f3f3f3));
+  --k100-muted:light-dark(#575757,var(--secondary-text-color,#bdbdbd));
+  --k100-warm:light-dark(#f4f1ee,color-mix(in srgb,#8a7969 14%,var(--card-background-color,#242424)));
+  --k100-warm-border:light-dark(#d8d3cd,color-mix(in srgb,#8a7969 30%,var(--divider-color,#444)));
+  --k100-selection:color-mix(in srgb,#f5c443 24%,var(--k100-surface));
+  --k100-focus:light-dark(#886418,#efc35a);
+  --k100-frame-inset:12px;
+  background:var(--k100-background);
+  color:var(--k100-text)
+}
+.k100-header{
+  display:block;
+  padding:env(safe-area-inset-top,0px) 0 0;
+  background:color-mix(in srgb,var(--k100-background) 97%,transparent);
+  border-color:color-mix(in srgb,var(--k100-border) 70%,transparent)
+}
+.k100-header-frame{
+  inline-size:100%;
+  max-inline-size:1280px;
+  block-size:100%;
+  min-inline-size:0;
+  margin-inline:auto;
+  padding-inline:calc(var(--k100-frame-inset) + env(safe-area-inset-left,0px))
+    calc(var(--k100-frame-inset) + env(safe-area-inset-right,0px));
+  display:grid;
+  grid-template-columns:52px minmax(0,1fr) 52px;
+  align-items:center
+}
+.k100-title{
+  min-inline-size:0;
+  color:var(--k100-text);
+  border-color:var(--k100-warm-border);
+  background:var(--k100-warm)
+}
 .k100-title strong{font-size:22px;font-weight:700;text-overflow:clip}
-.k100-title small{font-size:clamp(11px,calc(2.7273cqi + 2.2727px),14px);font-weight:500;white-space:nowrap}
-@container nikas-panel (max-width:359px){.k100-title strong{font-size:20px}}
+.k100-title small{font-size:clamp(11px,calc(2.7273cqi + 2.2727px),14px);font-weight:500;white-space:nowrap;color:var(--k100-muted)}
+.k100-title:active{border-color:var(--k100-focus);background:var(--k100-selection)}
+.k100-side{color:var(--k100-text);background:var(--k100-surface);border-color:var(--k100-border)}
+.k100-title:focus-visible,.k100-side:focus-visible,.k100-tabs button:focus-visible{outline:2px solid var(--k100-focus);outline-offset:2px}
+.k100-work{background:var(--k100-background)}
+.k100-stage>keenetic-hero-panel{
+  --primary-background-color:var(--k100-background);
+  --ha-card-background:var(--k100-surface);
+  --card-background-color:var(--k100-surface);
+  --divider-color:var(--k100-border);
+  --primary-text-color:var(--k100-text);
+  --secondary-text-color:var(--k100-muted)
+}
+.k100-tabs{background:var(--k100-surface);border-color:var(--k100-border)}
+.k100-tabs .nikas-shell__tab{color:var(--k100-muted);border-radius:12px}
+.k100-tabs .nikas-shell__tab.active{color:var(--k100-text);background:var(--k100-selection)}
+.k100-tabs ha-icon{--mdc-icon-size:20px;flex-basis:20px}
+.k100-shell--wide{grid-template-areas:"header" "viewport";grid-template-rows:calc(60px + env(safe-area-inset-top,0px)) minmax(0,1fr)}
+.k100-shell--wide .k100-header-frame{grid-template-columns:232px minmax(0,1fr) 44px 44px;gap:12px}
+.k100-shell--wide .k100-title{grid-column:1;inline-size:100%}
+.k100-shell--wide #k100-menu{grid-column:3}
+.k100-shell--wide #k100-refresh{grid-column:4}
+.k100-shell--wide .k100-header-frame>*{grid-row:1}
+.k100-shell--wide .k100-tabs{
+  grid-area:1 / 2 / 2 / 3;
+  min-inline-size:0;
+  gap:4px;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none
+}
+.k100-shell--wide .k100-tabs .nikas-shell__tab{block-size:44px;flex-direction:row;gap:6px;padding:4px 6px}
+.k100-shell--wide .k100-tabs ha-icon{--mdc-icon-size:22px;flex-basis:22px}
+.k100-shell--wide .k100-tabs small{flex:0 1 auto;font-size:clamp(12px,1.3cqw,13px)}
+.k100-shell--wide .k100-stage{
+  padding-inline:calc(var(--k100-frame-inset) + env(safe-area-inset-left,0px))
+    calc(var(--k100-frame-inset) + env(safe-area-inset-right,0px));
+  padding-block-end:calc(20px + env(safe-area-inset-bottom,0px))
+}
+.k100-shell--wide .k100-scale-status{inset-block-end:calc(12px + env(safe-area-inset-bottom,0px))}
+@container nikas-panel (min-width:600px){.k100-header-frame,.k100-stage{--k100-frame-inset:16px}}
+@container nikas-panel (min-width:1024px){.k100-header-frame,.k100-stage{--k100-frame-inset:24px}}
+@container nikas-panel (max-width:359px){
+  .k100-header-frame{grid-template-columns:48px minmax(0,1fr) 48px}
+  .k100-title strong{font-size:20px}
+}
 .k100-stage{position:relative;display:flex;will-change:transform}.k100-work.zoomed .k100-stage{position:absolute;inset-inline-start:0;inset-block-start:0}.k100-stage>keenetic-hero-panel{display:block;inline-size:100%;block-size:100%;min-block-size:100%;flex:1 0 100%}
 .k100-scale-status{position:absolute;z-index:90;inset-inline-start:50%;inset-block-end:calc(76px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);opacity:0;pointer-events:none;padding:9px 14px;border-radius:999px;background:rgba(20,27,34,.88);color:#fff;font-size:13px;font-weight:720;white-space:nowrap;transition:opacity .14s ease,transform .14s ease}.k100-scale-status.visible{opacity:1;transform:translate(-50%,0)}
 .k100-refresh{color:light-dark(#000,#fff);background:light-dark(#fff,color-mix(in srgb,#1c1c1c 92%,var(--card-background-color,#1c1c1c) 8%))}
@@ -282,7 +448,19 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 .k100-refresh[data-state="success"]{color:#43a047}.k100-refresh[data-state="error"]{color:#e53935}
 @keyframes k100-refresh-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.k100-scale-status{transition:none}.k100-refresh[data-state="busy"]{outline:2px solid var(--primary-color,#03a9d9);outline-offset:2px}.k100-refresh[data-state="busy"] ha-icon{animation:none}}
-</style><div id="k100-shell" class="nikas-shell"><header class="k100-header nikas-shell__header"><button id="k100-menu" class="k100-side nikas-shell__side-action" type="button" aria-label="Открыть меню Home Assistant"><ha-icon icon="mdi:menu"></ha-icon></button><button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Вернуться на главную панель" aria-describedby="k100-version"><strong>Keenetic Hero 4G+</strong><small id="k100-version">UI v${K100_VERSION} / —</small></button><button id="k100-refresh" class="k100-side k100-refresh nikas-shell__side-action nikas-shell__side-action--right" type="button" data-state="idle" aria-label="Обновить"><ha-icon icon="mdi:refresh" aria-hidden="true"></ha-icon></button></header><main id="k100-work" class="k100-work nikas-shell__viewport" aria-label="Рабочая область панели Keenetic"><div id="k100-stage" class="k100-stage nikas-shell__canvas nikas-shell__content"></div></main><nav id="k100-tabs" class="k100-tabs nikas-shell__tabs" style="--nikas-shell-tab-count:5" aria-label="Основные разделы"></nav><div id="k100-scale-status" class="k100-scale-status" role="status" aria-live="polite">Масштаб 100%</div></div>`;
+</style>
+<div id="k100-shell" class="nikas-shell">
+  <header class="k100-header nikas-shell__header">
+    <div id="k100-header-frame" class="k100-header-frame">
+      <button id="k100-menu" class="k100-side nikas-shell__side-action" type="button" aria-label="Открыть меню Home Assistant"><ha-icon icon="mdi:menu" aria-hidden="true"></ha-icon></button>
+      <button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Вернуться на главную панель" aria-describedby="k100-version"><strong>Keenetic Hero 4G+</strong><small id="k100-version">UI v${K100_VERSION} / —</small></button>
+      <button id="k100-refresh" class="k100-side k100-refresh nikas-shell__side-action nikas-shell__side-action--right" type="button" data-state="idle" aria-label="Обновить"><ha-icon icon="mdi:refresh" aria-hidden="true"></ha-icon></button>
+    </div>
+  </header>
+  <main id="k100-work" class="k100-work nikas-shell__viewport" aria-label="Рабочая область панели Keenetic"><div id="k100-stage" class="k100-stage nikas-shell__canvas nikas-shell__content"></div></main>
+  <nav id="k100-tabs" class="k100-tabs nikas-shell__tabs" style="--nikas-shell-tab-count:5" aria-label="Основные разделы"></nav>
+  <div id="k100-scale-status" class="k100-scale-status" role="status" aria-live="polite">Масштаб 100%</div>
+</div>`;
       this.shadowRoot.getElementById("k100-menu").onclick=e=>e.currentTarget.dispatchEvent(new CustomEvent("hass-toggle-menu",{bubbles:true,composed:true}));
       this.shadowRoot.getElementById("k100-title").onclick=()=>navigateNikasShell(this._returnRoute||"/home/overview");
       this.shadowRoot.getElementById("k100-refresh").onclick=()=>this._runManualRefresh();
@@ -301,6 +479,33 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     const installed = this._panel?.config?.integration_version || "—";
     const label = `UI v${K100_VERSION} / ${installed}`;
     if (version.textContent !== label) version.textContent = label;
+  }
+  _bindHeaderLayout() {
+    this._placeTabs(this.getBoundingClientRect().width);
+    if (this._headerLayoutObserver || typeof ResizeObserver !== "function") return;
+    this._headerLayoutObserver = new ResizeObserver(([entry]) => this._placeTabs(entry.contentRect.width));
+    this._headerLayoutObserver.observe(this);
+  }
+  _placeTabs(width) {
+    const root = this.shadowRoot;
+    const shell = root.getElementById("k100-shell");
+    const frame = root.getElementById("k100-header-frame");
+    const menu = root.getElementById("k100-menu");
+    const title = root.getElementById("k100-title");
+    const nav = root.getElementById("k100-tabs");
+    const status = root.getElementById("k100-scale-status");
+    const wide = width >= 944;
+    if (shell.classList.contains("k100-shell--wide") === wide) return;
+    const focused = root.activeElement;
+    shell.classList.toggle("k100-shell--wide", wide);
+    if (wide) {
+      frame.insertBefore(title, menu);
+      frame.insertBefore(nav, menu);
+    } else {
+      frame.insertBefore(menu, title);
+      shell.insertBefore(nav, status);
+    }
+    if (focused && focused !== root.activeElement) focused.focus({preventScroll: true});
   }
   _mountChild(){const stage=this.shadowRoot.getElementById("k100-stage");if(!this.isConnected||!stage)return;if(!this._child){this._child=document.createElement("keenetic-hero-panel");this._child.addEventListener("keenetic-view-request",event=>{const view=event.detail?.view;if(!K100_VIEW_IDS.has(view))return;event.preventDefault();this._setView(view);});stage.append(this._child);}this._syncChild();}
   _syncChild(){if(!this._child)return;if(this._panel&&this._sentPanel!==this._panel){this._child.panel=this._panel;this._sentPanel=this._panel;}if(this._route&&this._sentRoute!==this._route){this._child.route=this._route;this._sentRoute=this._route;}if(this._child._view!==this._view)this._child._view=this._view;if(this._hass&&this._sentHass!==this._hass){this._child.hass=this._hass;this._sentHass=this._hass;}}

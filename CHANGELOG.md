@@ -1,3 +1,8 @@
+## 1.0.0-beta071 / UI 1.0.16 — 2026-12-13
+
+- Adopts the NikaS light and dark palette and places the primary tabs in the header when the Home Assistant panel is wide enough.
+- Updates the Overview heading, router topology and active channel metrics for wide and narrow panels.
+
 ## 1.0.0-beta070 / UI 1.0.15 — 2026-11-29
 
 - Update the Home Assistant Marketplace icon for light and dark themes.

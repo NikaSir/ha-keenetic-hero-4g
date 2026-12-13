@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ for Home Assistant
 
-> Beta candidate: **1.0.0-beta070** / UI **1.0.15**. The header shows both complete versions, and Overview uses compact router reachability and freshness icons.
+> Beta candidate: **1.0.0-beta071** / UI **1.0.16**. The panel adopts the NikaS palette and responsive navigation used in the Heating panel. The Overview keeps the router image and independent reachability and freshness indicators.
 
 ![Keenetic Hero 4G+ integration icon](docs/icon.svg)
 
@@ -8,8 +8,8 @@ Custom Home Assistant integration for **Keenetic Hero 4G+ (KN-2311)**. The integ
 
 ## Status
 
-- integration candidate: `1.0.0-beta070`;
-- native panel candidate: `UI v1.0.15`;
+- integration candidate: `1.0.0-beta071`;
+- native panel candidate: `UI v1.0.16`;
 - delivery: reviewed PR and separate manual prerelease publication.
 
 The panel uses NikaS UI Standard v2.2, Navigation Contract v1.3, and Refresh Action Contract v1.3. Final acceptance covers the host-bound layout, title navigation to `/home/overview`, scroll boundaries, pinch, two-finger reset, more-info holds and repeated tab switching on the target KN-2311 panel.
