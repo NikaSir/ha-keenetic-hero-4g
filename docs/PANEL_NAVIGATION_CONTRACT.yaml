@@ -76,12 +76,17 @@ frontend_delivery:
 view_patterns:
   overview:
     preserve_network_topology: true
-    channel_selector: contextual_segmented
+    primary_action: traffic
+    layout_preferences:
+      - phone
+      - desktop
     items:
       - id: ethernet
-        label: Провод
+        label: Ethernet
       - id: lte
-        label: LTE
+        label: 4G LTE
+      - id: lan
+        label: LAN
     default_selected_from_role: active_wan
     active_branch_indicator: true
     single_channel_detail_visible: true

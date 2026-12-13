@@ -1,5 +1,5 @@
 // GENERATED FILE. DO NOT EDIT DIRECTLY.
-// Keenetic Hero 4G+ autonomous UI 1.0.17 production bundle.
+// Keenetic Hero 4G+ autonomous UI 1.0.18 production bundle.
 // One active shell: keenetic-hero-app-panel-v100.
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/nikas-specialized-shell.js
@@ -1525,7 +1525,7 @@ function openHomeAssistantMenuV045(target) {
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v050.js
 (() => {
 const CORE_COMPONENT_V050 = customElements.get("keenetic-hero-panel");
-const KEENETIC_ROOM_V050 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.17";
+const KEENETIC_ROOM_V050 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.18";
 
 function escV050(value) {
   return String(value ?? "")
@@ -1726,7 +1726,7 @@ if (CORE_COMPONENT_V050 && !CORE_COMPONENT_V050.prototype.__nikaOverviewV050) {
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v051.js
 (() => {
 const CORE_COMPONENT_V051 = customElements.get("keenetic-hero-panel");
-const HERO_ASSET_V051 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.17";
+const HERO_ASSET_V051 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.18";
 
 if (CORE_COMPONENT_V051 && !CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051) {
   CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051 = true;
@@ -1786,7 +1786,7 @@ if (CORE_COMPONENT_V051 && !CORE_COMPONENT_V051.prototype.__nikaStaticHeroV051) 
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v052.js
 (() => {
-const HERO_ASSET_V052 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.17";
+const HERO_ASSET_V052 = "/keenetic_hero_4g_static/assets/keenetic-room-v052.webp?v=1.0.18";
 const CORE_COMPONENT_V052 = customElements.get("keenetic-hero-panel");
 
 if (CORE_COMPONENT_V052 && !CORE_COMPONENT_V052.prototype.__nikaAssetsStandardV052) {
@@ -1814,8 +1814,8 @@ if (CORE_COMPONENT_V052 && !CORE_COMPONENT_V052.prototype.__nikaAssetsStandardV0
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v060.js
 (() => {
 const CORE_COMPONENT_V060 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.17";
-const ROUTER_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.17";
+const ROOM_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.18";
+const ROUTER_ASSET_V060 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.18";
 
 function _v060CreateMetricCell(label, value, className = "") {
   const span = document.createElement("span");
@@ -2019,8 +2019,8 @@ if (CORE_COMPONENT_V060 && !CORE_COMPONENT_V060.prototype.__nikaLayeredHeroV060)
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v061.js
 (() => {
 const CORE_COMPONENT_V061 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.17";
-const ROUTER_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.17";
+const ROOM_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.18";
+const ROUTER_ASSET_V061 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.18";
 
 function _v061LabelCard(kind, title, subtitle, icon) {
   const card = document.createElement("div");
@@ -2167,8 +2167,8 @@ if (CORE_COMPONENT_V061 && !CORE_COMPONENT_V061.prototype.__nikaAcceptedTopology
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v062.js
 (() => {
 const CORE_COMPONENT_V062 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v062.svg?v=1.0.17";
-const ROUTER_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.17";
+const ROOM_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v062.svg?v=1.0.18";
+const ROUTER_ASSET_V062 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v060.svg?v=1.0.18";
 
 function _v062EnhanceScene(root) {
   const scene = root.querySelector(".v050-scene");
@@ -2299,8 +2299,8 @@ if (CORE_COMPONENT_V062 && !CORE_COMPONENT_V062.prototype.__nikaHeroCompositionV
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v063.js
 (() => {
 const CORE_COMPONENT_V063 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.17";
-const ROUTER_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.17";
+const ROOM_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v060.svg?v=1.0.18";
+const ROUTER_ASSET_V063 = "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.18";
 
 function _v063EnhanceScene(root) {
   const scene = root.querySelector(".v050-scene");
@@ -2484,7 +2484,7 @@ if (CORE_COMPONENT_V063 && !CORE_COMPONENT_V063.prototype.__nikaTargetGeometryV0
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v064.js
 (() => {
 const CORE_COMPONENT_V064 = customElements.get("keenetic-hero-panel");
-const ROOM_ASSET_V064 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.17";
+const ROOM_ASSET_V064 = "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.18";
 
 function _v064InstallRoom(root) {
   if (!root) return;
@@ -2887,8 +2887,8 @@ function preloadImagesV075(root) {
     image.decode?.().catch(() => {});
   });
   [
-    "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.17",
-    "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.17",
+    "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.18",
+    "/keenetic_hero_4g_static/assets/keenetic-hero-router-v063.webp?v=1.0.18",
   ].forEach((url) => {
     const image = new Image();
     image.src = url;
@@ -3053,7 +3053,15 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
 
 // BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js
 (() => {
-const K100_VERSION = "1.0.17";
+const K100_VERSION = "1.0.18";
+const K100_ROUTER_ASSET = `/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=${K100_VERSION}`;
+const K100_RATE_FORMAT = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+const K100_RATE_TO_MBPS = new Map([
+  ["bit/s", 1e-6], ["kbit/s", 1e-3], ["Mbit/s", 1], ["Gbit/s", 1e3],
+  ["B/s", 8e-6], ["kB/s", 8e-3], ["MB/s", 8], ["GB/s", 8e3],
+  ["KiB/s", 8 * 1024 / 1e6], ["MiB/s", 8 * 1024 ** 2 / 1e6], ["GiB/s", 8 * 1024 ** 3 / 1e6],
+  ["Мбит/с", 1],
+]);
 const K100_SCALE_MIN = 0.75;
 const K100_SCALE_MAX = 2;
 const K100_SCALE_SNAP_MIN = 0.97;
@@ -3092,7 +3100,20 @@ const K100_TABS = [
   ["diagnostics","mdi:stethoscope","Диагн."],
 ];
 const K100_VIEW_IDS = new Set([...K100_TABS.map(([view])=>view),"system"]);
+const K100_OVERVIEW_LAYOUT_KEY = "nikas:keenetic:overview-layout";
+const K100_OVERVIEW_AUTO_DESKTOP_WIDTH = 850;
+const K100_OVERVIEW_MIN_DESKTOP_WIDTH = 760;
 function k100ViewFromLocation(){const value=(location.hash||"").slice(1).toLowerCase();return K100_VIEW_IDS.has(value)?value:"overview";}
+
+function k100RestoreOverviewLayout() {
+  try {
+    const stored = localStorage.getItem(K100_OVERVIEW_LAYOUT_KEY);
+    if (stored === "phone" || stored === "desktop") return stored;
+  } catch (_error) {
+    // The automatic layout still works if browser storage is unavailable.
+  }
+  return "auto";
+}
 
 function k100Esc(v){return String(v??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");}
 function k100StatusIcon(kind, [tone, icon], label) {
@@ -3104,30 +3125,121 @@ function k100StatusIcon(kind, [tone, icon], label) {
 function k100DispatchTelemetry(panel) {
   const { reachability, connectionLabel, freshness, freshnessLabel } = panel._telemetry();
   const key = `${reachability}:${freshness}`;
-  if (key === panel._k100TelemetryKey) return;
+  if (key === panel._k100TelemetryKey) return false;
   panel._k100TelemetryKey = key;
   panel.dispatchEvent(new CustomEvent("keenetic-telemetry-status", {
     detail: { reachability, connectionLabel, freshness, freshnessLabel },
   }));
+  return true;
 }
-function k100Reserve(panel,active){
-  if(active==="lte")return ["reserve","mdi:check-circle","Работа через резерв","Основной Ethernet недоступен."];
-  const role=active==="ethernet"?"lte":null;
-  const c=role?panel._connection(`${role}_connected`):{state:"unknown"};
-  const name=role==="lte"?"4G LTE":role==="ethernet"?"Ethernet":"Резерв";
-  if(c.state==="up")return ["reserve","mdi:check-circle","Резерв готов",`${name} подключён и готов к работе.`];
-  if(c.state==="down")return ["unavailable","mdi:alert-circle-outline","Резерв недоступен",`${name} сейчас недоступен.`];
-  return ["unknown","mdi:help-circle-outline","Нет данных о резерве","Готовность резервного канала не подтверждена."];
+
+function k100FlowRate(panel, role, trusted) {
+  if (!trusted) return null;
+  const value = panel._numeric(role);
+  const unit = panel._stateObj(role)?.attributes?.unit_of_measurement;
+  const rate = value * (unit ? K100_RATE_TO_MBPS.get(unit) : 1);
+  return Number.isFinite(value) && Number.isFinite(rate) && rate >= 0 ? rate : null;
+}
+
+function k100FlowChannel(panel, channel, name, active, trusted) {
+  const connection = panel._connection(`${channel}_connected`).state;
+  const rx = k100FlowRate(panel, `${channel}_rx_mbps`, trusted);
+  const tx = k100FlowRate(panel, `${channel}_tx_mbps`, trusted);
+  if (active === channel) return { channel, name, state: "active", label: "Активный канал", rx, tx };
+  if (connection === "up") {
+    const label = channel === "lte" && active === "ethernet" ? "Резерв готов" : "Канал доступен";
+    return { channel, name, state: "standby", label, rx, tx };
+  }
+  const down = connection === "down";
+  return { channel, name, state: down ? "down" : "unknown", label: down ? "Недоступен" : "Нет данных", rx, tx };
+}
+
+function k100FlowRateLabel(direction, rate) {
+  const incoming = direction === "rx";
+  const label = incoming ? "Приём роутером" : "Передача роутером";
+  const value = rate === null ? "—" : rate > 0 && rate < 0.001 ? "< 0,001" : K100_RATE_FORMAT.format(rate);
+  const description = rate === null ? `${label} · нет данных` : `${label} · ${value} Мбит/с`;
+  return `<span class="k100-flow-rate" data-direction="${direction}" aria-label="${k100Esc(description)}"><span aria-hidden="true">${incoming ? "↓" : "↑"}</span> <strong>${k100Esc(value)}</strong></span>`;
+}
+
+function k100FlowCard({ channel, name, state, label, rx, tx }) {
+  return `<div class="k100-flow-channel" data-channel="${channel}" data-state="${state}">
+    <strong>${name}</strong><span>${label}</span>
+    <div class="k100-flow-rates">${k100FlowRateLabel("rx", rx)}${k100FlowRateLabel("tx", tx)}</div>
+  </div>`;
+}
+
+function k100FlowLink({ channel, state, rx, tx }) {
+  const available = state === "active" || state === "standby";
+  return `<div class="k100-flow-link" data-channel="${channel}" data-state="${state}">
+    ${[["rx", rx], ["tx", tx]].map(([direction, rate]) => `<span class="k100-flow-lane" data-direction="${direction}" data-flow="${available && rate > 0 ? "on" : "off"}"><span class="k100-flow-end"><i class="k100-flow-arrow"></i><i class="k100-flow-pulse"></i></span></span>`).join("")}
+  </div>`;
+}
+
+function k100FlowMap(panel, active, telemetry) {
+  const channels = [
+    k100FlowChannel(panel, "ethernet", "Ethernet", active, telemetry.trusted),
+    k100FlowChannel(panel, "lte", "4G LTE", active, telemetry.trusted),
+  ];
+  return `<article class="k100-flow" aria-labelledby="k100-flow-title">
+    <div class="k100-flow-heading"><h2 id="k100-flow-title">Поток данных</h2><span>Мбит/с</span></div>
+    <div class="k100-flow-map">
+      ${channels.map(k100FlowCard).join("")}
+      <div class="k100-flow-links" aria-hidden="true">${channels.map(k100FlowLink).join("")}</div>
+      <div class="k100-flow-router"><img src="${K100_ROUTER_ASSET}" alt=""><strong>Роутер</strong></div>
+      <div class="k100-flow-lan-link" aria-hidden="true"></div>
+      <div class="k100-flow-lan"><strong>LAN</strong><span>Локальная сеть</span></div>
+    </div>
+    <div class="k100-flow-legend"><span>↓ Приём роутером</span><span>↑ Передача роутером</span></div>
+    <p class="k100-flow-caption">Скорость WAN за последний опрос</p>
+  </article>`;
+}
+
+function k100PulseFlow(panel) {
+  const sample = panel._bootstrap?.telemetry?.rci_telemetry_received_at;
+  if (panel._view !== "overview" || !sample || sample === panel._k100FlowSample) return;
+  const flow = panel.shadowRoot.querySelector(".k100-flow");
+  if (!flow) return;
+  panel._k100FlowSample = sample;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (const lane of flow.querySelectorAll('.k100-flow-lane[data-flow="on"]')) {
+    const pulse = lane.querySelector(".k100-flow-pulse");
+    const distance = Math.max(0, pulse.parentElement.clientWidth - pulse.offsetWidth);
+    const receiving = lane.dataset.direction === "rx";
+    pulse.animate([
+      { transform: `translateX(${receiving ? 0 : distance}px)`, opacity: 0 },
+      { opacity: 1, offset: 0.25 },
+      { transform: `translateX(${receiving ? distance : 0}px)`, opacity: 0 },
+    ], { duration: 650, easing: "ease-out" });
+  }
+}
+function k100OverviewHero(panel, title, activeName, active, online) {
+  const selected = panel._k100SelectedLayout || "phone";
+  const onlineTone = active && online === true ? "is-online" : "";
+  const route = active ? (online === true ? `Через ${activeName}` : `Маршрут · ${activeName}`) : activeName;
+  return `<article class="k100-hero">
+    <div class="k100-copy">
+      <h1>${k100Esc(title)}</h1>
+      <p>Keenetic Hero 4G+</p>
+      <span class="k100-hero-route ${onlineTone}">${k100Esc(route)}</span>
+    </div>
+    <div class="k100-hero-thumbnail">
+      <img src="${K100_ROUTER_ASSET}" alt="">
+    </div>
+    <div class="k100-hero-actions">
+      <button type="button" class="k100-hero-traffic" data-view="traffic">Трафик</button>
+      <div class="k100-hero-layouts" role="group" aria-label="Вид обзора">
+        <button type="button" data-k100-layout="phone" aria-pressed="${selected === "phone"}"><ha-icon icon="mdi:cellphone" aria-hidden="true"></ha-icon><span>Телефон</span></button>
+        <button type="button" data-k100-layout="desktop" aria-pressed="${selected === "desktop"}"><ha-icon icon="mdi:monitor" aria-hidden="true"></ha-icon><span>ПК</span></button>
+      </div>
+    </div>
+  </article>`;
 }
 function k100Metric(panel,role,icon,label,value,wide=""){const id=role?panel._entityId?.(role):null;return `<div class="k100-metric ${wide}"${id?` data-entity="${k100Esc(id)}" tabindex="0"`:""}><ha-icon icon="${icon}"></ha-icon><div><span>${k100Esc(label)}</span><strong>${k100Esc(value)}</strong></div></div>`;}
 function k100Overview(panel){
   const internet=panel._internet();const telemetry=panel._telemetry();const active=panel._activeWan();
   const activeName=active==="ethernet"?"Ethernet":active==="lte"?"4G LTE":"Канал не определён";
   const heroTitle=internet.online===true?"Интернет работает":internet.online===false?"Нет подключения":"Состояние неизвестно";
-  const reserve=k100Reserve(panel,active);
-  const eth=panel._connection("ethernet_connected");const lte=panel._connection("lte_connected");
-  const channelState=(role,c)=>active===role?"active":c.state==="up"?"standby":c.state==="down"?"down":"unknown";
-  const channelCaption=(role,c)=>active===role?(role==="ethernet"?"Основной канал":"Активный канал"):c.state==="up"?(role==="lte"?"Резерв готов":"Канал доступен"):c.state==="down"?"Недоступен":"Нет данных";
   const ping=active==="lte"?"lte_ping":active==="ethernet"?"ethernet_ping":null;
   const loss=active==="lte"?"lte_packet_loss":active==="ethernet"?"ethernet_packet_loss":null;
   const rx=active==="lte"?"lte_rx_mbps":active==="ethernet"?"ethernet_rx_mbps":null;
@@ -3138,23 +3250,8 @@ function k100Overview(panel){
   const linkLabel=active==="lte"?"Сигнал":"Link";
   const linkValue=active==="lte"?panel._display("lte_rsrp","—"):active==="ethernet"?panel._display("ethernet_link_speed","—"):"—";
   return `<section class="k100-overview">
-    <article class="k100-hero">
-      <div class="k100-copy">
-        <h1>${k100Esc(heroTitle)}</h1>
-        <p>Keenetic Hero 4G+ · ${k100Esc(activeName)}</p>
-      </div>
-      <div class="k100-scene">
-        <div class="k100-scene-room">
-          <img class="k100-router" src="/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.17" alt="Keenetic Hero 4G+">
-        </div>
-        <div class="k100-scene-channels">
-          <div class="k100-channel k100-eth ${channelState("ethernet",eth)}"><ha-icon icon="mdi:ethernet" aria-hidden="true"></ha-icon><div><strong>Кабель</strong><span>${channelCaption("ethernet",eth)}</span></div></div>
-          <div class="k100-channel k100-lte ${channelState("lte",lte)}"><ha-icon icon="mdi:radio-tower" aria-hidden="true"></ha-icon><div><strong>4G LTE</strong><span>${channelCaption("lte",lte)}</span></div></div>
-          <div class="k100-channel k100-lan active"><ha-icon icon="mdi:lan" aria-hidden="true"></ha-icon><div><strong>LAN</strong><span>Локальная сеть</span></div></div>
-        </div>
-      </div>
-    </article>
-    <div class="k100-reserve ${reserve[0]}"><ha-icon icon="${reserve[1]}"></ha-icon><div><strong>${reserve[2]}</strong><span>${reserve[3]}</span></div></div>
+    ${k100OverviewHero(panel, heroTitle, activeName, active, internet.online)}
+    ${k100FlowMap(panel, active, telemetry)}
     <article class="k100-active-card">
       <div class="k100-active-head"><ha-icon icon="${active==="lte"?"mdi:radio-tower":active==="ethernet"?"mdi:ethernet":"mdi:lan-disconnect"}" aria-hidden="true"></ha-icon><strong>${k100Esc(activeName)}</strong><span class="${active?"ok":"unknown"}"><i></i>${active?"Активен":"Нет данных"}</span><button type="button" data-view="wan" aria-label="Открыть каналы"><ha-icon icon="mdi:chevron-right" aria-hidden="true"></ha-icon></button></div>
       <div class="k100-grid">
@@ -3180,7 +3277,7 @@ function k100InstallCore(){
     connect.apply(this, args);
     this._refreshTimer = window.setInterval(() => {
       // Freshness can expire even if Home Assistant sends no new state.
-      k100DispatchTelemetry(this);
+      if (k100DispatchTelemetry(this)) this._scheduleRender();
       this._maybeRefreshIndicatorV075();
     }, K100_STATUS_TICK_MS);
   };
@@ -3191,6 +3288,7 @@ function k100InstallCore(){
     const result = oldRender.apply(this, args);
     k100InstallStyles(this.shadowRoot);
     k100DispatchTelemetry(this);
+    k100PulseFlow(this);
     return result;
   };
 }
@@ -3206,39 +3304,119 @@ function k100InstallStyles(root) {
 .v075-view-slot[data-view-v075="overview"]{container:k100-overview / inline-size}
 
 .k100-overview{display:grid;align-content:start;gap:12px;min-height:100%;color:var(--primary-text-color)}
-.k100-hero,.k100-active-card,.k100-reserve,.k100-alert{min-width:0;border:1px solid var(--divider-color);border-radius:16px;background:var(--card-background-color)}
-.k100-hero{grid-area:hero;padding:12px;background:var(--k100-warm);border-color:var(--k100-warm-border)}
-.k100-copy{padding:2px 4px 12px}
+.k100-hero,.k100-flow,.k100-active-card,.k100-alert{min-width:0;border:1px solid var(--divider-color);border-radius:16px;background:var(--card-background-color)}
+.k100-hero{--k100-hero-thumb:94px;grid-area:hero;display:grid;grid-template-columns:minmax(0,1fr) var(--k100-hero-thumb) 94px;align-items:center;gap:8px;padding:12px}
+.k100-copy{min-width:0;overflow-wrap:anywhere}
 .k100-copy h1{margin:0;font-size:25px;line-height:1.15}
-.k100-copy p{margin:3px 0 0;font-size:14px;line-height:1.3;font-weight:600;color:var(--secondary-text-color)}
+.k100-copy p{margin:5px 0 0;font-size:13px;line-height:1.3;color:var(--secondary-text-color)}
+.k100-hero-route{display:flex;align-items:baseline;gap:5px;margin-block-start:5px;font-size:12px;font-weight:700;color:var(--secondary-text-color)}
+.k100-hero-route::before{content:"";inline-size:6px;block-size:6px;flex:none;border-radius:50%;background:currentColor}
+.k100-hero-route.is-online{color:light-dark(#236340,#8bd1a6)}
+.k100-hero-thumbnail{display:grid;place-items:center;box-sizing:border-box;inline-size:var(--k100-hero-thumb);block-size:var(--k100-hero-thumb);padding:6px;border:1px solid var(--k100-warm-border);border-radius:12px;background:var(--k100-warm)}
+.k100-hero-thumbnail img{inline-size:100%;block-size:100%;min-block-size:0;object-fit:contain}
+.k100-hero-actions,.k100-hero-layouts{display:grid;gap:6px}
+.k100-hero-layouts{grid-template-columns:repeat(2,44px)}
+.k100-hero-actions button{box-sizing:border-box;min-block-size:44px;padding:0;border:1px solid var(--divider-color);border-radius:8px;font:inherit;color:var(--primary-text-color);background:var(--card-background-color);cursor:pointer}
+.k100-hero-actions .k100-hero-traffic{background:#f5c443;border-color:transparent;color:#201604;font-size:14px;font-weight:700}
+.k100-hero-layouts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;inline-size:44px;block-size:44px;font-size:9px;font-weight:700;line-height:1.1}
+.k100-hero-layouts button[aria-pressed="true"]{border-color:var(--primary-text-color);background:var(--k100-selection)}
+.k100-hero-layouts ha-icon{--mdc-icon-size:20px}
+.k100-hero-actions button:focus-visible{outline:2px solid var(--k100-focus);outline-offset:2px}
+@container k100-overview (max-width:335px){
+  .k100-hero{--k100-hero-thumb:68px;gap:6px;padding:9px}
+  .k100-hero .k100-copy h1{font-size:20px}
+  .k100-copy p{font-size:12px}
+}
 
-.k100-scene{position:relative;container:k100-scene / inline-size;border:1px solid var(--divider-color);border-radius:12px;overflow:hidden;background:var(--card-background-color)}
-.k100-scene-room{position:relative;block-size:300px;background:url('/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.17') center/cover no-repeat}
-.k100-router{position:absolute;inset-inline-start:50%;inset-block-end:8px;transform:translateX(-50%);inline-size:min(42%,270px);block-size:69%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 6px rgba(65,45,30,.18));pointer-events:none}
-.k100-scene-channels{display:contents}
-.k100-channel{position:absolute;display:flex;align-items:center;gap:8px;box-sizing:border-box;inline-size:132px;padding:8px 10px;border:1px solid var(--divider-color);border-radius:12px;background:var(--card-background-color);box-shadow:0 3px 12px rgba(23,45,76,.12)}
-.k100-channel>ha-icon{--mdc-icon-size:22px;flex:none}
-.k100-channel strong,.k100-channel span{display:block}
-.k100-channel strong{font-size:14px}
-.k100-channel span{font-size:12px;line-height:1.25;margin-top:3px;color:var(--secondary-text-color)}
-.k100-channel.active,.k100-active-head .ok{color:light-dark(#236340,#8bd1a6)}
-.k100-channel.active{background:light-dark(#eaf6ed,#213a2d);border-color:light-dark(#a3cbb0,#3e674d)}
-.k100-channel.standby,.k100-reserve.reserve{color:light-dark(#1d617a,#92cbe0);background:light-dark(#eaf4f8,#203743);border-color:light-dark(#a4c7d6,#3d6477)}
-.k100-channel.down,.k100-reserve.unavailable,.k100-alert.warn{color:light-dark(#85520c,#f4c178);background:light-dark(#fff3de,#3d3021);border-color:light-dark(#dbbd89,#795d35)}
-.k100-channel.unknown,.k100-reserve.unknown,.k100-alert.unknown,.k100-active-head .unknown{color:var(--secondary-text-color)}
+.k100-flow{grid-area:flow;padding:12px}
+.k100-flow-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-block-end:12px}
+.k100-flow-heading h2{margin:0;font-size:21px;line-height:1.2}
+.k100-flow-heading>span,.k100-flow-caption{color:var(--secondary-text-color);font-size:12px}
+.k100-flow-map{
+  display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(17px,.75fr) minmax(58px,1.55fr) minmax(12px,.68fr) minmax(56px,1.55fr);
+  grid-template-areas:"ethernet wan-link router lan-link lan" "lte wan-link router lan-link lan";
+  grid-template-rows:repeat(2,minmax(76px,1fr));row-gap:12px;align-items:center
+}
+.k100-flow-channel{
+  display:grid;align-content:center;gap:4px;box-sizing:border-box;min-width:0;align-self:stretch;
+  padding:8px 10px;border:1px solid var(--flow-border,var(--divider-color));border-radius:12px;
+  color:var(--flow-ink,var(--secondary-text-color));background:var(--flow-fill,var(--card-background-color))
+}
+.k100-flow-channel[data-channel="ethernet"]{grid-area:ethernet}
+.k100-flow-channel[data-channel="lte"]{grid-area:lte}
+.k100-flow-channel>strong{font-size:15px}
+.k100-flow-channel>span,.k100-flow-lan>span{font-size:12px;line-height:1.2;overflow-wrap:anywhere}
+.k100-flow-rates{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;margin-block-start:2px}
+.k100-flow-rate{display:inline-flex;align-items:baseline;gap:3px;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.k100-flow-channel[data-state="active"],.k100-flow-link[data-state="active"]{
+  --flow-ink:light-dark(#236340,#8bd1a6);--flow-fill:light-dark(#eaf6ed,#213a2d);--flow-border:light-dark(#a3cbb0,#3e674d)
+}
+.k100-flow-channel[data-state="standby"],.k100-flow-link[data-state="standby"]{
+  --flow-ink:light-dark(#1d617a,#92cbe0);--flow-fill:light-dark(#eaf4f8,#203743);--flow-border:light-dark(#a4c7d6,#3d6477)
+}
+.k100-flow-channel[data-state="down"],.k100-flow-link[data-state="down"]{
+  --flow-ink:light-dark(#85520c,#f4c178);--flow-fill:light-dark(#fff3de,#3d3021);--flow-border:light-dark(#dbbd89,#795d35)
+}
+.k100-flow-router,.k100-flow-lan{
+  display:grid;justify-items:center;gap:5px;min-width:0;box-sizing:border-box;
+  padding:8px 4px;border:1px solid var(--divider-color);border-radius:12px;text-align:center
+}
+.k100-flow-router{grid-area:router;background:var(--k100-warm);border-color:var(--k100-warm-border)}
+.k100-flow-router img{display:block;width:min(100%,52px);height:44px;object-fit:contain}
+.k100-flow-router strong{font-size:12px}
+.k100-flow-lan{grid-area:lan;background:var(--k100-background)}
+.k100-flow-lan strong{font-size:14px}
+.k100-flow-lan>span{color:var(--secondary-text-color)}
+.k100-flow-lan-link{grid-area:lan-link;border-block-start:2px solid var(--secondary-text-color);opacity:.65}
+
+.k100-flow-links{grid-area:wan-link;position:relative;align-self:stretch}
+.k100-flow-link{position:absolute;inset:0;color:var(--flow-ink,var(--secondary-text-color));--flow-stroke:dashed}
+.k100-flow-link[data-state="active"]{--flow-stroke:solid}
+.k100-flow-link:not([data-state="active"]):not(:has([data-flow="on"])) [data-direction="tx"]{display:none}
+.k100-flow-lane{
+  position:absolute;inset-inline:0;inset-block-start:var(--lane-top);
+  block-size:calc(var(--lane-bottom) - var(--lane-top));pointer-events:none
+}
+.k100-flow-link[data-channel="ethernet"] [data-direction="rx"]{--lane-top:21%;--lane-bottom:39%;--lane-turn:62%}
+.k100-flow-link[data-channel="ethernet"] [data-direction="tx"]{--lane-top:30%;--lane-bottom:48%;--lane-turn:38%}
+.k100-flow-link[data-channel="lte"] [data-direction="rx"]{--lane-top:53%;--lane-bottom:71%;--lane-turn:38%}
+.k100-flow-link[data-channel="lte"] [data-direction="tx"]{--lane-top:62%;--lane-bottom:80%;--lane-turn:62%}
+.k100-flow-lane::before,.k100-flow-end{position:absolute;box-sizing:border-box;block-size:100%}
+.k100-flow-lane::before{
+  content:"";inset-inline:0 auto;inline-size:var(--lane-turn);
+  border-inline-end:2px var(--flow-stroke) currentColor;border-block-start:2px var(--flow-stroke) currentColor
+}
+.k100-flow-end{
+  inset-inline:var(--lane-turn) 0;border-block-end:2px var(--flow-stroke) currentColor;
+  --lane-tip:100%;
+}
+.k100-flow-link[data-channel="lte"] .k100-flow-lane::before{border-block-start:0;border-block-end:2px var(--flow-stroke) currentColor}
+.k100-flow-link[data-channel="lte"] .k100-flow-end{border-block-end:0;border-block-start:2px var(--flow-stroke) currentColor;--lane-tip:0%}
+.k100-flow-arrow,.k100-flow-pulse{display:none;position:absolute;inset-block-start:var(--lane-tip)}
+.k100-flow-lane[data-flow="on"] .k100-flow-arrow,.k100-flow-lane[data-flow="on"] .k100-flow-pulse{display:block}
+.k100-flow-arrow{
+  inline-size:5px;block-size:5px;border-block-start:2px solid currentColor;border-inline-end:2px solid currentColor;
+  inset-inline-end:3px;transform:translateY(-50%) rotate(45deg)
+}
+.k100-flow-lane[data-direction="tx"] .k100-flow-arrow{inset-inline:3px auto;transform:translateY(-50%) rotate(225deg)}
+.k100-flow-pulse{inset-inline-start:0;margin-block-start:-2px;inline-size:5px;block-size:5px;border-radius:50%;background:currentColor;opacity:0}
+@media (prefers-reduced-motion: reduce){.k100-flow-pulse{display:none!important}}
+
+.k100-flow-legend{
+  display:flex;flex-wrap:wrap;gap:3px 14px;padding-block-start:8px;margin-block-start:12px;
+  border-block-start:1px solid var(--divider-color);font-size:12px;color:var(--secondary-text-color)
+}
+.k100-flow-caption{margin:5px 0 0}
+.k100-active-head .ok{color:light-dark(#236340,#8bd1a6)}
+.k100-active-head .unknown,.k100-alert.unknown{color:var(--secondary-text-color)}
+.k100-alert.warn{color:light-dark(#85520c,#f4c178);background:light-dark(#fff3de,#3d3021);border-color:light-dark(#dbbd89,#795d35)}
 .k100-alert.bad{color:light-dark(#9e3239,#ffadb0);background:light-dark(#fff0f0,#43292e);border-color:light-dark(#e5b3b5,#865155)}
-.k100-lte{inset-inline-start:50%;inset-block-start:12px;transform:translateX(-50%)}
-.k100-eth,.k100-lan{inset-block-end:14px}
-.k100-eth{inset-inline-start:12px}
-.k100-lan{inset-inline-end:12px}
-
-.k100-reserve,.k100-alert{display:flex;align-items:center;gap:10px;padding:10px 12px}
-.k100-reserve{grid-area:reserve}
-.k100-alert{grid-area:alert}
-.k100-reserve>ha-icon,.k100-alert>ha-icon{--mdc-icon-size:25px;flex:none}
-.k100-reserve strong,.k100-reserve span,.k100-alert strong,.k100-alert span{display:block}
-.k100-reserve strong,.k100-alert strong{font-size:15px}
-.k100-reserve span,.k100-alert span{font-size:13px;line-height:1.25;margin-top:2px;color:var(--secondary-text-color)}
+.k100-alert{grid-area:alert;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.k100-alert>ha-icon{--mdc-icon-size:25px;flex:none}
+.k100-alert strong,.k100-alert span{display:block}
+.k100-alert strong{font-size:15px}
+.k100-alert span{font-size:13px;line-height:1.25;margin-top:2px;color:var(--secondary-text-color)}
 .k100-alert.hidden{display:none}
 
 .k100-active-card{grid-area:active;overflow:hidden}
@@ -3257,33 +3435,24 @@ function k100InstallStyles(root) {
 .k100-metric strong{font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
 .k100-metric.wide{grid-column:span 2}
 
-.k100-overview{grid-template-areas:"hero" "reserve" "active" "alert"}
-@container k100-overview (min-width:850px){
-  .k100-overview{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"hero reserve" "hero active" "alert alert";grid-template-rows:auto 1fr}
-  .k100-active-card{align-self:start}
+.k100-overview{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "flow" "active" "alert"}
+:host([data-k100-overview-mode="desktop"]) .k100-overview{
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"hero hero" "flow active" "alert alert";align-items:start
 }
 @container k100-overview (max-width:380px){
   .k100-overview{gap:8px}
-  .k100-hero{padding:9px}
-  .k100-copy{padding-block-end:9px}
-  .k100-copy h1{font-size:23px}
+  .k100-flow{padding:9px}
+  .k100-flow-channel{padding-inline:6px}
+  .k100-flow-rate{font-size:13px}
   .k100-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .k100-metric.wide{grid-column:auto}
-}
-@container k100-scene (max-width:499px){
-  .k100-scene-room{block-size:clamp(162px,54cqi,220px);background-position:center 55%}
-  .k100-router{inline-size:min(48%,235px);block-size:76%}
-  .k100-scene-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border-top:1px solid var(--divider-color)}
-  .k100-channel{position:static;transform:none;inline-size:auto;min-width:0;box-shadow:none;padding:6px;align-items:flex-start;flex-direction:column;gap:3px}
-  .k100-channel div{min-width:0;overflow-wrap:anywhere}
-  .k100-channel>ha-icon{--mdc-icon-size:19px}
 }
 `;
   root.append(style);
 }
 
 class KeeneticHeroAppPanelV100 extends HTMLElement{
-  constructor(){super();this.attachShadow({mode:"open"});this._hass=null;this._panel=null;this._route=null;this._child=null;this._view=k100ViewFromLocation();this._zoom={scale:1,x:0,y:0};this._zoomSession=null;this._lastTwoFingerTap=0;this._suppressClicksUntil=0;this._returnRoute=null;this._sentPanel=null;this._sentRoute=null;this._sentHass=null;this._refreshRequest=null;this._hashHandler=()=>{const view=k100ViewFromLocation();if(view!==this._view)this._setView(view,false);};}
+  constructor(){super();this.attachShadow({mode:"open"});this._hass=null;this._panel=null;this._route=null;this._child=null;this._view=k100ViewFromLocation();this._preferredOverviewLayout=k100RestoreOverviewLayout();this._zoom={scale:1,x:0,y:0};this._zoomSession=null;this._lastTwoFingerTap=0;this._suppressClicksUntil=0;this._returnRoute=null;this._sentPanel=null;this._sentRoute=null;this._sentHass=null;this._refreshRequest=null;this._hashHandler=()=>{const view=k100ViewFromLocation();if(view!==this._view)this._setView(view,false);};}
   set hass(v){this._hass=v;this._mount();this._syncChild();} set panel(v){this._panel=v;if(!this._returnRoute)this._returnRoute=captureNikasShellReturnRoute({panelId:"keenetic",parentRoute:v?.config?.parent_route,safeReturnRoute:"/home/overview"});this._mount();this._syncChild();} set route(v){this._route=v;this._mount();this._syncChild();}
   connectedCallback(){this._mount();this._bindHeaderLayout();this._bind();this._bindScrollBoundaryGuard();window.addEventListener("hashchange",this._hashHandler);}
   disconnectedCallback() {
@@ -3596,6 +3765,28 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     }
     if (focused && focused !== root.activeElement) focused.focus({preventScroll: true});
   }
+  _applyOverviewLayout(width) {
+    const child = this._child;
+    this._overviewWidth = width;
+    const selected = this._preferredOverviewLayout === "auto"
+      ? (width >= K100_OVERVIEW_AUTO_DESKTOP_WIDTH ? "desktop" : "phone")
+      : this._preferredOverviewLayout;
+    const effective = selected === "desktop" && width >= K100_OVERVIEW_MIN_DESKTOP_WIDTH ? "desktop" : "phone";
+    if (child.dataset.k100OverviewMode !== effective) child.dataset.k100OverviewMode = effective;
+    if (child._k100SelectedLayout !== selected) {
+      child._k100SelectedLayout = selected;
+      child._scheduleRender();
+    }
+  }
+  _selectOverviewLayout(layout) {
+    if (layout !== "phone" && layout !== "desktop") return;
+    this._preferredOverviewLayout = layout;
+    try { localStorage.setItem(K100_OVERVIEW_LAYOUT_KEY, layout); } catch (_error) {}
+    this._applyOverviewLayout(this._overviewWidth);
+    if (layout === "desktop" && this._overviewWidth < K100_OVERVIEW_MIN_DESKTOP_WIDTH) {
+      this._showShellStatus("Вид ПК включится в широкой панели");
+    }
+  }
   _mountChild() {
     const stage = this.shadowRoot.getElementById("k100-stage");
     if (!this.isConnected || !stage) return;
@@ -3608,7 +3799,12 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
         this._setView(view);
       });
       this._child.addEventListener("keenetic-telemetry-status", event => this._patchHeaderTelemetry(event.detail));
+      this._child.shadowRoot.addEventListener("click", event => {
+        const layout = event.target.closest("button[data-k100-layout]")?.dataset.k100Layout;
+        if (layout) this._selectOverviewLayout(layout);
+      });
       stage.append(this._child);
+      this._applyOverviewLayout(this._child.clientWidth);
     }
     this._syncChild();
   }
@@ -3680,7 +3876,22 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     viewport.addEventListener("touchcancel",this._touchCancel,{capture:true,passive:false});
     viewport.addEventListener("click",this._clickGuard,true);
     viewport.addEventListener("contextmenu",this._clickGuard,true);
-    if(typeof ResizeObserver==="function"){this._zoomResizeObserver=new ResizeObserver(()=>{if(this._zoomSession){this._zoomResizePending=true;return;}this._clampAndApplyZoom(true);});this._zoomResizeObserver.observe(viewport);this._zoomResizeObserver.observe(stage);}
+    if (typeof ResizeObserver === "function") {
+      this._zoomResizeObserver = new ResizeObserver(entries => {
+        const overview = entries.find(entry => entry.target === this._child);
+        if (overview && overview.contentRect.width !== this._overviewWidth) {
+          this._applyOverviewLayout(overview.contentRect.width);
+        }
+        if (this._zoomSession) {
+          this._zoomResizePending = true;
+          return;
+        }
+        this._clampAndApplyZoom(true);
+      });
+      this._zoomResizeObserver.observe(viewport);
+      this._zoomResizeObserver.observe(stage);
+      this._zoomResizeObserver.observe(this._child);
+    }
     if(normalizeStoredZoom)this._resetZoom(false);else this._clampAndApplyZoom(true);
   }
   _unbind(){

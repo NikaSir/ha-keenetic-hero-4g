@@ -21,16 +21,24 @@ vm.runInContext(
   context,
 );
 vm.runInContext(
-  `${source}\nglobalThis.renderOverview = k100Overview;globalThis.dispatchTelemetry = k100DispatchTelemetry;`,
+  `${source}\nglobalThis.renderOverview = k100Overview;globalThis.dispatchTelemetry = k100DispatchTelemetry;globalThis.pulseFlow = k100PulseFlow;`,
   context,
 );
 
+const wanRates = {
+  ethernet_rx_mbps: [1.864, "Mbit/s"],
+  ethernet_tx_mbps: [288, "kbit/s"],
+  lte_rx_mbps: [0, "Мбит/с"],
+  lte_tx_mbps: [null, "Mbit/s"],
+};
 const panel = {
   _bootstrap: { telemetry: { connection_available: true, rci_telemetry_received_at: new Date().toISOString() } },
   _internet: () => ({ online: true }),
   _telemetry: context.getTelemetry,
   _activeWan: () => "ethernet",
   _connection: () => ({ state: "up" }),
+  _numeric: role => wanRates[role]?.[0] ?? null,
+  _stateObj: role => ({ attributes: { unit_of_measurement: wanRates[role]?.[1] } }),
   _entityId: () => null,
   _display: (_role, fallback) => fallback,
 };
@@ -54,6 +62,7 @@ function parseMarkup(html) {
     const classValue = token.match(/\bclass="([^"]*)"/i)?.[1] ?? "";
     const node = {
       tag,
+      opening: token,
       classes: classValue.split(/\s+/).filter(Boolean),
       children: [],
     };
@@ -84,19 +93,26 @@ assert.ok(directHeroClasses.includes("k100-copy"), "Status copy belongs on the h
 const copy = findByClass(hero, "k100-copy");
 assert.equal(copy.children[0].tag, "h1");
 assert.match(markup, /<h1>Интернет работает<\/h1>/);
-assert.match(markup, /Keenetic Hero 4G\+ · Ethernet/);
+assert.match(markup, /<p>Keenetic Hero 4G\+<\/p>/);
+assert.match(markup, /Через Ethernet/);
 assert.equal(findByClass(hero, "k100-status-icons"), null);
-assert.ok(directHeroClasses.includes("k100-scene"), "Photo must be an inset scene");
-assert.ok(!directHeroClasses.includes("k100-channel"), "Channel plaques must not sit on the hero background");
-assert.ok(!directHeroClasses.includes("k100-router"), "Router must stay inside the photo scene");
-
-const scene = findByClass(hero, "k100-scene");
-const channels = findByClass(scene, "k100-scene-channels");
-assert.deepEqual(channels.children.map((child) => child.classes.slice(1)), [
-  ["k100-eth", "active"], ["k100-lte", "standby"], ["k100-lan", "active"],
-]);
-assert.ok(findByClass(findByClass(scene, "k100-scene-room"), "k100-router"), "Router must stay inside the photo scene");
+assert.equal(findByClass(hero, "k100-hero-thumbnail").children[0].tag, "img");
+assert.match(markup, /<button[^>]*data-view="traffic">Трафик<\/button>/);
+assert.match(markup, /data-k100-layout="phone" aria-pressed="true"/);
+assert.match(markup, /data-k100-layout="desktop" aria-pressed="false"/);
 assert.match(markup, /<button[^>]*data-view="wan" aria-label="Открыть каналы"/);
+
+const wanCards = (html) => findByClass(parseMarkup(html), "k100-flow-map").children
+  .filter(node => node.classes.includes("k100-flow-channel"));
+const [ethernet, lte] = wanCards(markup);
+assert.match(ethernet.opening, /data-channel="ethernet" data-state="active"/);
+assert.match(lte.opening, /data-channel="lte" data-state="standby"/);
+const rateDescriptions = (card) => findByClass(card, "k100-flow-rates").children.map(node => node.opening);
+assert.match(rateDescriptions(ethernet)[0], /Приём роутером · 1,864 Мбит\/с/);
+assert.match(rateDescriptions(ethernet)[1], /Передача роутером · 0,288 Мбит\/с/);
+assert.match(rateDescriptions(lte)[0], /Приём роутером · 0,00 Мбит\/с/);
+assert.match(rateDescriptions(lte)[1], /Передача роутером · нет данных/);
+assert.equal(findByClass(findByClass(tree, "k100-flow-lan"), "k100-flow-rates"), null);
 
 function indicatorNode() {
   const attributes = new Map();
@@ -156,16 +172,41 @@ assert.equal(events, states.length, "An unchanged status should not notify the p
 
 panel._activeWan = () => "lte";
 panel._connection = (role) => ({ state: role === "ethernet_connected" ? "down" : "up" });
+panel._bootstrap.telemetry = { connection_available: true, rci_telemetry_received_at: new Date().toISOString() };
+wanRates.lte_rx_mbps = [0.025, "Mbit/s"];
 const failover = context.renderOverview(panel);
-assert.match(failover, /Keenetic Hero 4G\+ · 4G LTE/);
-assert.match(failover, /class="k100-channel k100-lte active"/);
-assert.match(failover, /class="k100-channel k100-eth down"/);
-assert.match(failover, /Работа через резерв/);
+assert.match(failover, /Через 4G LTE/);
+const [down, activeLte] = wanCards(failover);
+assert.match(down.opening, /data-channel="ethernet" data-state="down"/);
+assert.match(activeLte.opening, /data-channel="lte" data-state="active"/);
+assert.match(rateDescriptions(activeLte)[0], /Приём роутером · 0,025 Мбит\/с/);
 
 panel._activeWan = () => null;
 panel._internet = () => ({ online: null });
+panel._connection = () => ({ state: "unknown" });
+panel._bootstrap.telemetry.rci_telemetry_received_at = new Date(Date.now() - 91_000).toISOString();
 const unknown = context.renderOverview(panel);
 assert.match(unknown, /<h1>Состояние неизвестно<\/h1>/);
-assert.match(unknown, /Keenetic Hero 4G\+ · Канал не определён/);
-assert.match(unknown, /Нет данных о резерве/);
-assert.doesNotMatch(unknown, /class="k100-channel k100-(?:eth|lte) active"/);
+assert.match(unknown, /Канал не определён/);
+for (const card of wanCards(unknown)) {
+  assert.match(card.opening, /data-state="unknown"/);
+  for (const rate of rateDescriptions(card)) assert.match(rate, /нет данных/);
+}
+assert.doesNotMatch(unknown, /data-flow="on"/);
+
+const pulses = [];
+const lane = { dataset: { direction: "rx" }, querySelector: () => ({
+  parentElement: { clientWidth: 18 }, offsetWidth: 5,
+  animate: frames => pulses.push([frames[0].transform, frames.at(-1).transform]),
+}) };
+panel._view = "overview";
+panel.shadowRoot = { querySelector: () => ({ querySelectorAll: () => [lane] }) };
+let reducedMotion = false;
+context.window = { matchMedia: () => ({ matches: reducedMotion }) };
+context.pulseFlow(panel);
+context.pulseFlow(panel);
+assert.deepEqual(pulses, [["translateX(0px)", "translateX(13px)"]]);
+reducedMotion = true;
+panel._bootstrap.telemetry.rci_telemetry_received_at = new Date().toISOString();
+context.pulseFlow(panel);
+assert.equal(pulses.length, 1);

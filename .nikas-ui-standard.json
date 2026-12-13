@@ -35,7 +35,7 @@
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v075.js",
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js"
   ],
-  "ui_version": "1.0.17",
+  "ui_version": "1.0.18",
   "web_component": "keenetic-hero-app-panel-v100",
   "bundle_contract": {
     "autonomous": true,
@@ -174,7 +174,7 @@
       "dark": "#ffffff"
     },
     "peer_selector_position": "between_work_viewport_and_bottom_navigation_when_present",
-    "hero_reference": "NikaS House / Keenetic",
+    "hero_reference": "LIDER overview / Keenetic",
     "update_mode": "point-patch"
   }
 }

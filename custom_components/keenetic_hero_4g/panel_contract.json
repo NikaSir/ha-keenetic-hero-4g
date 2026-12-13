@@ -12,7 +12,7 @@
     "parent_route": "/home/overview",
     "expose_in_generated_ui": true,
     "preferred_view": "overview",
-    "version": "1.0.17"
+    "version": "1.0.18"
   },
   "app_shell": {
     "standard": "Home Assistant NikaS specialized panel",
@@ -151,7 +151,7 @@
       "canonical_gutter_owner": "specialized_panel_shell",
       "nested_page_padding": false,
       "overview_scroll_at_primary_viewport": false,
-      "overview_artwork_anchor": "inset_scene_local_static",
+      "overview_artwork_anchor": "compact_router_thumbnail",
       "content_max_width_px": 1280,
       "content_gutters_px": {
         "phone": 12,
@@ -285,14 +285,8 @@
     "includes_hero_artwork": true,
     "assets_directory": "frontend/assets",
     "assets_manifest": "panel_manifest.json",
-    "hero_artwork_format": "layered_local_assets",
-    "hero_artwork_path": "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp",
-    "hero_layers": {
-      "room": "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp",
-      "router": "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp",
-      "connections": "none_status_on_plaques",
-      "telemetry": "live_hass_html"
-    },
+    "hero_artwork_format": "local_webp",
+    "hero_artwork_path": "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp",
     "external_image_dependency": false,
     "inline_base64_assets_allowed": false,
     "cache_busting": "query_panel_version",
@@ -312,64 +306,58 @@
   },
   "view_patterns": {
     "overview": {
-      "hero_style": "internet_status_with_inset_room_scene",
-      "hero_background": "warm_nikas_surface",
-      "photo_scene_background": "local_static_webp",
-      "hero_router_layer": "local_static_webp",
-      "connection_layer": "status_tinted_channel_cards",
-      "compact_scene_max_width_px": 499,
-      "compact_scene_height_range_px": [162, 220],
-      "channel_layout": {"compact": "grid_below_photo", "wide": "room_overlay"},
+      "hero_style": "compact_internet_status_thumbnail_and_actions",
+      "hero_background": "theme_card_surface",
+      "hero_actions": {
+        "traffic": "existing_traffic_view",
+        "overview_view_modes": {
+          "items": ["phone", "desktop"],
+          "default": "automatic_container_width",
+          "persistence": "browser",
+          "automatic_desktop_min_width_px": 850,
+          "desktop_preference_min_width_px": 760,
+          "min_touch_target_px": 44
+        }
+      },
       "hero_fills_available_work_row": false,
-      "dynamic_overlays_from_hass_states": true,
       "preserve_network_topology": true,
-      "line_free_channel_composition": true,
       "channel_surface_states": {
-        "active_or_healthy": "theme_green",
+        "active": "theme_green",
         "ready_reserve": "theme_blue",
         "down": "theme_orange",
         "unknown": "neutral_grey"
       },
-      "reserve_readiness_surface_states": {
-        "ready_or_active": "theme_blue",
-        "down": "theme_orange",
-        "unknown": "neutral_grey"
-      },
       "reserve_channel_separate": false,
-      "reserve_badge_separate": true,
+      "reserve_badge_separate": false,
       "topology": {
-        "upper_center": "lte_reserve",
-        "lower_left": "ethernet_cable",
-        "right": "lan",
-        "center_internet_cloud": false,
-        "outlet_artwork": false,
-        "cable_label": "Кабель",
+        "uplinks": ["ethernet", "lte"],
+        "center": "router",
+        "local_network": "lan",
+        "visual_connectors": true,
+        "cable_label": "Ethernet",
         "lan_label": "LAN",
-        "visual_connectors": false
+        "lan_payload": "topology_only"
+      },
+      "traffic_flow": {
+        "directions": ["rx", "tx"],
+        "rate_source": "channel_entity_roles",
+        "rate_unit": "Mbit/s",
+        "active_route_source": "active_wan",
+        "show_measured_zero": true,
+        "missing_or_stale_rate": "unavailable",
+        "pulse_on_new_nonzero_sample": true,
+        "honors_reduced_motion": true
       },
       "composition": {
-        "room_asset": "keenetic-hero-room-v064.webp",
         "router_asset": "keenetic-hero-router-v086.webp",
-        "router_scale_mobile_percent": 48,
-        "router_bottom_px": 8,
-        "router_height_percent": {"compact": 76, "wide": 69},
-        "lte_card_top_px_wide": 12,
+        "thumbnail_size_px": 94,
+        "thumbnail_size_narrow_px": 68,
         "hero_title_font_px": 25,
-        "hero_subtitle_font_px": 14,
-        "wide_cable_and_lan_bottom_px": 14,
-        "status_copy_surface": "hero_background",
-        "status_primary_label_ethernet": "Ethernet",
-        "active_ethernet_surface_style": "theme_green",
-        "reserve_lte_surface_style": "theme_blue",
-        "unavailable_surface_style": "theme_orange",
-        "unknown_surface_style": "neutral_grey",
-        "lte_failover_title": "Работа через резерв",
-        "lte_failover_detail": "Основной канал Ethernet недоступен"
+        "hero_subtitle_font_px": 13
       },
-      "kpi_overlay": [],
       "overview_sections": [
         "hero",
-        "reserve_state",
+        "traffic_flow",
         "active_channel",
         "telemetry_alert"
       ],
@@ -379,7 +367,7 @@
         "lan"
       ],
       "labels": [
-        "Кабель",
+        "Ethernet",
         "4G LTE",
         "LAN"
       ],

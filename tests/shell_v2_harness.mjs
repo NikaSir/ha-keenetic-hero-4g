@@ -138,8 +138,14 @@ traffic.dataset.view = "traffic";
 let appClass;
 let observed;
 let onResize;
+const layoutStorage = new Map();
 runInNewContext(readFileSync(join(frontend, "keenetic-app-v100.js"), "utf8"), {
-  HTMLElement: class {},
+  HTMLElement: class { attachShadow() {} },
+  location: { hash: "" },
+  localStorage: {
+    getItem: key => layoutStorage.get(key) ?? null,
+    setItem: (key, value) => layoutStorage.set(key, value),
+  },
   customElements: {
     get() {},
     define(name, constructor) {
@@ -171,4 +177,30 @@ for (const [width, wide] of [[943, false], [944, true], [1440, true], [943, fals
   assert.equal(shadowRoot.activeElement, traffic, "keyboard focus stays on the same tab");
 }
 
-console.log("Keenetic shell scroll-boundary and adaptive navigation checks passed");
+const layout = new appClass();
+let layoutRenders = 0;
+let layoutMessage;
+layout._child = { dataset: {}, _scheduleRender: () => { layoutRenders++; } };
+layout._showShellStatus = message => { layoutMessage = message; };
+
+function expectLayout(width, selected, effective) {
+  layout._applyOverviewLayout(width);
+  assert.equal(layout._child._k100SelectedLayout, selected);
+  assert.equal(layout._child.dataset.k100OverviewMode, effective);
+}
+
+expectLayout(430, "phone", "phone");
+expectLayout(849, "phone", "phone");
+expectLayout(850, "desktop", "desktop");
+assert.equal(layoutRenders, 2, "resize only rerenders the selected mode when it changes");
+layout._selectOverviewLayout("phone");
+expectLayout(1440, "phone", "phone");
+assert.equal(new appClass()._preferredOverviewLayout, "phone", "new instances retain the user's choice");
+expectLayout(759, "phone", "phone");
+layout._selectOverviewLayout("desktop");
+expectLayout(759, "desktop", "phone");
+assert.match(layoutMessage, /Вид ПК/);
+expectLayout(760, "desktop", "desktop");
+assert.equal(new appClass()._preferredOverviewLayout, "desktop", "narrow fallback retains the user's choice");
+
+console.log("Keenetic shell scroll-boundary, adaptive navigation and overview mode checks passed");
