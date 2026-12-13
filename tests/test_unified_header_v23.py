@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 
@@ -12,9 +13,8 @@ HERO_SOURCE = (ROOT / "custom_components/keenetic_hero_4g/frontend/keenetic-app-
 BUNDLE = (ROOT / "custom_components/keenetic_hero_4g/frontend/keenetic-panel-bundle.js").read_text(encoding="utf-8")
 
 
-def test_hero_uses_the_same_warm_surface_as_the_title():
+def test_router_thumbnail_uses_the_same_warm_surface_as_the_title():
     for artifact in (HERO_SOURCE, BUNDLE):
-        assert ".k100-hero{grid-area:hero;padding:12px;background:var(--k100-warm)" in artifact
-        assert ".k100-title{" in artifact
-        assert "background:var(--k100-warm)" in artifact
+        for selector in (".k100-hero-thumbnail", ".k100-title"):
+            assert re.search(rf"{re.escape(selector)}\s*\{{[^}}]*background:var\(--k100-warm\)", artifact)
 

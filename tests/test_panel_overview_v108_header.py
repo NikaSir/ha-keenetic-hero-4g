@@ -16,7 +16,7 @@ class PanelOverviewV108HeaderTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
 
-    def test_status_header_and_photo_scene_have_separate_ownership(self) -> None:
+    def test_overview_controls_and_flow_use_the_persistent_header(self) -> None:
         result = subprocess.run(
             ["node", str(HARNESS)],
             cwd=ROOT,
@@ -26,14 +26,15 @@ class PanelOverviewV108HeaderTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
-    def test_compact_scene_places_channel_states_below_artwork(self) -> None:
+    def test_overview_declares_traffic_action_and_view_preferences(self) -> None:
         overview = self.contract["view_patterns"]["overview"]
-        self.assertEqual(overview["hero_style"], "internet_status_with_inset_room_scene")
-        self.assertEqual(overview["compact_scene_max_width_px"], 499)
-        self.assertEqual(overview["compact_scene_height_range_px"], [162, 220])
-        self.assertEqual(
-            overview["channel_layout"], {"compact": "grid_below_photo", "wide": "room_overlay"}
-        )
+        self.assertEqual(overview["overview_sections"][:2], ["hero", "traffic_flow"])
+        actions = overview["hero_actions"]
+        self.assertEqual(actions["traffic"], "existing_traffic_view")
+        modes = actions["overview_view_modes"]
+        self.assertEqual(modes["items"], ["phone", "desktop"])
+        self.assertEqual(modes["default"], "automatic_container_width")
+        self.assertEqual(modes["min_touch_target_px"], 44)
 
 
 if __name__ == "__main__":

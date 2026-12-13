@@ -26,11 +26,11 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
         cls.shell = SHELL.read_text(encoding="utf-8")
 
     def test_release_metadata_is_coherent(self) -> None:
-        self.assertEqual(self.standard["ui_version"], "1.0.17")
-        self.assertEqual(self.contract["panel"]["version"], "1.0.17")
-        self.assertEqual(self.panel_manifest["panel_version"], "1.0.17")
-        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta072")
-        self.assertIn('const K100_VERSION = "1.0.17";', self.source)
+        self.assertEqual(self.standard["ui_version"], "1.0.18")
+        self.assertEqual(self.contract["panel"]["version"], "1.0.18")
+        self.assertEqual(self.panel_manifest["panel_version"], "1.0.18")
+        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta073")
+        self.assertIn('const K100_VERSION = "1.0.18";', self.source)
         self.assertIn('<small id="k100-version">UI v${K100_VERSION} / —</small>', self.source)
 
     def test_overview_uses_the_canonical_work_row_and_gutters(self) -> None:
@@ -59,7 +59,7 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
         )
         self.assertEqual(
             self.contract["app_shell"]["viewport_fit"]["overview_artwork_anchor"],
-            "inset_scene_local_static",
+            "compact_router_thumbnail",
         )
         self.assertEqual(self.source.count('id="k100-work"'), 1)
         self.assertEqual(self.source.count('id="k100-stage"'), 1)
@@ -128,11 +128,14 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
             'addEventListener("touchstart",this._touchStart,{capture:true,passive:false})',
             'addEventListener("touchcancel",this._touchCancel,{capture:true,passive:false})',
             "const twoFingerTap=!cancelled&&session.multi",
-            "if(this._zoomSession){this._zoomResizePending=true;return;}",
             "if(this._zoomResizePending){this._zoomResizePending=false;this._clampAndApplyZoom(true);}",
             "nikas:panel-transform:v2:",
         ):
             self.assertIn(marker, self.source)
+        self.assertRegex(
+            self.source,
+            r"if\s*\(this\._zoomSession\)\s*\{\s*this\._zoomResizePending\s*=\s*true;\s*return;\s*\}",
+        )
         zoom = self.contract["app_shell"]["content_zoom"]
         self.assertEqual(zoom["gesture_click_guard_ms"], 460)
         self.assertEqual(zoom["viewport_binding_requires_nodes"], ["k100-work", "k100-stage"])

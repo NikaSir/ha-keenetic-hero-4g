@@ -1,3 +1,8 @@
+## 1.0.0-beta073 / UI 1.0.18 — 2026-12-13
+
+- Adds a compact router overview with a local thumbnail, direct Traffic access, and Phone and Desktop layout controls.
+- Shows independent receive and transmit rates for Ethernet and 4G LTE alongside the active-route and reserve states. LAN is shown as a topology connection.
+
 ## 1.0.0-beta072 / UI 1.0.17 — 2026-12-13
 
 - Places the reachability and data freshness icons beside «Роутер» in the persistent header. The version line sits underneath.

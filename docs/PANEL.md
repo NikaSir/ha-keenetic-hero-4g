@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.17**
+Panel metadata version: **1.0.18**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -27,13 +27,13 @@ The shell and first work view are mounted once. Other views are created on first
 
 The fixed header shows local router reachability and data freshness on every tab. Reachability uses a green filled cloud, an orange crossed-out cloud, or a gray cloud with a question mark. Freshness uses a green circled check, an orange clock with an alert mark, or a gray clock with a question mark. The icons have accessible names and tooltips. Diagnostics shows the same states as text. The RCI coordinator timestamps receipt of the core sample from the system, firmware and Ethernet responses. The age limit is 90 seconds or three polling intervals, whichever is longer. A confirmed failed poll marks retained data stale. A missing receipt gives the gray freshness icon.
 
-The height-locked shell is bound to the Home Assistant panel host. Only `#k100-work` scrolls and only `#k100-stage` scales. The header and navigation stay outside this area. The runtime uses no viewport units or fixed-position host override. Panel labels and values use a semantic hierarchy within 12–25 px.
+The height-locked shell is bound to the Home Assistant panel host. Only `#k100-work` scrolls and only `#k100-stage` scales. The header and navigation stay outside this area. The runtime uses no viewport units or fixed-position host override. Panel readings and their labels use a semantic hierarchy within 12–25 px. Each compact layout control pairs its icon with a text label and a 44 px touch target.
 
-The production shell is mounted directly and does not inherit any earlier scroll/zoom shell. At 100% its surface remains in normal document flow, so the browser owns vertical scrolling. A transform surface and custom one-finger pan exist only after scale moves away from 100% and above 100% respectively. Cable, LTE and LAN status plaques are positioned around the router and sized for the mandatory 12 px minimum text.
+The production shell is mounted directly. At 100% its surface remains in normal document flow, so the browser owns vertical scrolling. A transform surface and custom one-finger pan exist only after scale moves away from 100% and above 100% respectively.
 
 ### Header
 
-- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.17 / 1.0.0-beta072` for this candidate. The integration version comes from the loaded HA manifest.
+- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.18 / 1.0.0-beta073` for this candidate. The integration version comes from the loaded HA manifest.
 - The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
 - The compact header keeps the menu, title and refresh controls in one row. The wide header has the title on the left, the navigation in the middle and the menu and refresh controls on the right. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 
@@ -51,23 +51,17 @@ The compact layout uses the full-width 64 px bottom bar with the iOS safe area. 
 
 ## Overview hierarchy
 
-The Overview starts with the Internet status. The subheading shows the router model and the active uplink. Next are the router topology, reserve readiness and active channel metrics.
+The compact Overview card shows the Internet status, model and active uplink beside the router thumbnail. «Трафик» opens the Traffic tab. «Телефон» and «ПК» select the Overview layout and save the preference in the browser. The default uses the desktop layout when the inner panel reaches 850 CSS px. With «ПК» selected, the desktop layout appears at 760 CSS px and the compact layout fits narrower panels.
 
-The room and router artwork are local WebP assets. Ethernet, LTE and LAN have textual states alongside their colors. The Overview uses the same warm title surface and muted card palette as the House panel. [House panel reference](https://github.com/NikaSir/ha-nikas-house/pull/26).
+The network diagram follows the summary card. Ethernet and 4G LTE show their own receive and transmit values in Mbit/s. The neutral LAN connection represents local topology. Detailed metrics for the active channel remain available below or alongside the diagram, according to the Overview layout.
 
 ### Overview channel composition
 
-- connector lines are not drawn;
-- an active or healthy channel plaque uses a light green fill;
-- a connected ready reserve uses a light blue fill;
-- a confirmed unavailable channel uses a light orange fill;
-- unknown or missing channel data uses a neutral grey fill;
-- red is reserved for the overall critical loss of Internet or router telemetry;
-- `Резерв готов` is a separate light-blue compact surface below the photo; its confirmed unavailable state is light orange;
-- one active-channel card contains Ping, loss, telemetry age, Link/signal, RX, TX, WAN IP and uptime;
-- factual entity-backed metrics retain native Home Assistant more-info on hold;
-- the reserve channel is one compact row without a repeated readiness badge;
-- if Active WAN is unknown, no channel is silently invented as active.
+- The active WAN is identified by the router's active route. The standby link has its own state and independent readings.
+- Green marks the active WAN, blue marks a ready reserve, orange marks a confirmed outage, and gray marks unknown status.
+- A measured zero is displayed as zero. Missing or stale rates show `—`. LAN has no rate because the panel has no separate LAN throughput source.
+- Each newly received nonzero rate may briefly animate its direction. The diagram honors the browser's reduced-motion preference.
+- One active-channel card contains Ping, loss, telemetry age, Link/signal, RX, TX, WAN IP and uptime. Entity-backed metrics retain native Home Assistant more-info on hold.
 
 ## WAN / LTE
 
