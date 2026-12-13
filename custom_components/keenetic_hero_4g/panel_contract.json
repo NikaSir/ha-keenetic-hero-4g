@@ -12,7 +12,7 @@
     "parent_route": "/home/overview",
     "expose_in_generated_ui": true,
     "preferred_view": "overview",
-    "version": "1.0.18"
+    "version": "1.0.19"
   },
   "app_shell": {
     "standard": "Home Assistant NikaS specialized panel",
@@ -314,6 +314,8 @@
           "items": ["phone", "desktop"],
           "default": "automatic_container_width",
           "persistence": "browser",
+          "presentation": "centered_icons",
+          "accessible_names": {"phone": "Телефон", "desktop": "ПК"},
           "automatic_desktop_min_width_px": 850,
           "desktop_preference_min_width_px": 760,
           "min_touch_target_px": 44

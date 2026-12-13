@@ -1,4 +1,4 @@
-const K100_VERSION = "1.0.18";
+const K100_VERSION = "1.0.19";
 const K100_ROUTER_ASSET = `/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=${K100_VERSION}`;
 const K100_RATE_FORMAT = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 const K100_RATE_TO_MBPS = new Map([
@@ -174,8 +174,8 @@ function k100OverviewHero(panel, title, activeName, active, online) {
     <div class="k100-hero-actions">
       <button type="button" class="k100-hero-traffic" data-view="traffic">Трафик</button>
       <div class="k100-hero-layouts" role="group" aria-label="Вид обзора">
-        <button type="button" data-k100-layout="phone" aria-pressed="${selected === "phone"}"><ha-icon icon="mdi:cellphone" aria-hidden="true"></ha-icon><span>Телефон</span></button>
-        <button type="button" data-k100-layout="desktop" aria-pressed="${selected === "desktop"}"><ha-icon icon="mdi:monitor" aria-hidden="true"></ha-icon><span>ПК</span></button>
+        <button type="button" data-k100-layout="phone" aria-pressed="${selected === "phone"}" aria-label="Телефон" title="Телефон"><ha-icon icon="mdi:cellphone" aria-hidden="true"></ha-icon></button>
+        <button type="button" data-k100-layout="desktop" aria-pressed="${selected === "desktop"}" aria-label="ПК" title="ПК"><ha-icon icon="mdi:monitor" aria-hidden="true"></ha-icon></button>
       </div>
     </div>
   </article>`;
@@ -263,7 +263,7 @@ function k100InstallStyles(root) {
 .k100-hero-layouts{grid-template-columns:repeat(2,44px)}
 .k100-hero-actions button{box-sizing:border-box;min-block-size:44px;padding:0;border:1px solid var(--divider-color);border-radius:8px;font:inherit;color:var(--primary-text-color);background:var(--card-background-color);cursor:pointer}
 .k100-hero-actions .k100-hero-traffic{background:#f5c443;border-color:transparent;color:#201604;font-size:14px;font-weight:700}
-.k100-hero-layouts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;inline-size:44px;block-size:44px;font-size:9px;font-weight:700;line-height:1.1}
+.k100-hero-layouts button{display:grid;place-items:center;inline-size:44px;block-size:44px}
 .k100-hero-layouts button[aria-pressed="true"]{border-color:var(--primary-text-color);background:var(--k100-selection)}
 .k100-hero-layouts ha-icon{--mdc-icon-size:20px}
 .k100-hero-actions button:focus-visible{outline:2px solid var(--k100-focus);outline-offset:2px}
