@@ -1,3 +1,7 @@
+## 1.0.0-beta074 / UI 1.0.19 — 2026-12-13
+
+- Centers the Phone and Desktop icons in the Overview controls. Accessible names and tooltips identify both views.
+
 ## 1.0.0-beta073 / UI 1.0.18 — 2026-12-13
 
 - Adds a compact router overview with a local thumbnail, direct Traffic access, and Phone and Desktop layout controls.

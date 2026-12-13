@@ -98,8 +98,12 @@ assert.match(markup, /Через Ethernet/);
 assert.equal(findByClass(hero, "k100-status-icons"), null);
 assert.equal(findByClass(hero, "k100-hero-thumbnail").children[0].tag, "img");
 assert.match(markup, /<button[^>]*data-view="traffic">Трафик<\/button>/);
-assert.match(markup, /data-k100-layout="phone" aria-pressed="true"/);
-assert.match(markup, /data-k100-layout="desktop" aria-pressed="false"/);
+const modeButtons = findByClass(hero, "k100-hero-layouts").children;
+assert.deepEqual(modeButtons.map(button => button.tag), ["button", "button"]);
+assert.match(modeButtons[0].opening, /data-k100-layout="phone" aria-pressed="true" aria-label="Телефон" title="Телефон"/);
+assert.match(modeButtons[1].opening, /data-k100-layout="desktop" aria-pressed="false" aria-label="ПК" title="ПК"/);
+for (const button of modeButtons) assert.deepEqual(button.children.map(node => node.tag), ["ha-icon"]);
+assert.doesNotMatch(markup, />(?:Телефон|ПК)<\/button>/);
 assert.match(markup, /<button[^>]*data-view="wan" aria-label="Открыть каналы"/);
 
 const wanCards = (html) => findByClass(parseMarkup(html), "k100-flow-map").children

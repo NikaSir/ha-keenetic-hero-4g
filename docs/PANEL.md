@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.18**
+Panel metadata version: **1.0.19**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -33,7 +33,7 @@ The production shell is mounted directly. At 100% its surface remains in normal 
 
 ### Header
 
-- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.18 / 1.0.0-beta073` for this candidate. The integration version comes from the loaded HA manifest.
+- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.19 / 1.0.0-beta074` for this candidate. The integration version comes from the loaded HA manifest.
 - The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
 - The compact header keeps the menu, title and refresh controls in one row. The wide header has the title on the left, the navigation in the middle and the menu and refresh controls on the right. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 
@@ -51,7 +51,7 @@ The compact layout uses the full-width 64 px bottom bar with the iOS safe area. 
 
 ## Overview hierarchy
 
-The compact Overview card shows the Internet status, model and active uplink beside the router thumbnail. «Трафик» opens the Traffic tab. «Телефон» and «ПК» select the Overview layout and save the preference in the browser. The default uses the desktop layout when the inner panel reaches 850 CSS px. With «ПК» selected, the desktop layout appears at 760 CSS px and the compact layout fits narrower panels.
+The compact Overview card shows the Internet status, model and active uplink beside the router thumbnail. «Трафик» opens the Traffic tab. The centered phone and monitor icons select the Overview layout and save the preference in the browser. Their accessible names and tooltips are «Телефон» and «ПК». The default uses the desktop layout when the inner panel reaches 850 CSS px. With «ПК» selected, the desktop layout appears at 760 CSS px and the compact layout fits narrower panels.
 
 The network diagram follows the summary card. Ethernet and 4G LTE show their own receive and transmit values in Mbit/s. The neutral LAN connection represents local topology. Detailed metrics for the active channel remain available below or alongside the diagram, according to the Overview layout.
 
