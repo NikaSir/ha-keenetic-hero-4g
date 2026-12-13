@@ -74,16 +74,19 @@ class PanelUiStandardV22Tests(unittest.TestCase):
         self.assertIn("bubbles:true", self.current_source)
         self.assertIn("composed:true", self.current_source)
 
-    def test_bottom_bar_uses_v16_geometry_outside_canvas(self) -> None:
+    def test_compact_navigation_preserves_targets_and_safe_area(self) -> None:
         navigation = self.contract["app_shell"]["bottom_navigation"]
+        self.assertEqual(navigation["placement"], "compact_only")
+        self.assertEqual(navigation["body_height_px"], 64)
+        self.assertEqual(navigation["min_touch_target_px"], 52)
         self.assertEqual(navigation["padding_top_px"], 6)
         self.assertEqual(navigation["padding_bottom_px_before_safe_area"], 6)
-        self.assertEqual(navigation["item_radius_px"], 16)
+        self.assertEqual(navigation["item_radius_px"], 12)
         self.assertEqual(navigation["icon_label_gap_px"], 1)
-        self.assertEqual(navigation["icon_px"], 26)
+        self.assertEqual(navigation["icon_px"], 20)
         self.assertTrue(navigation["active_full_cell_fill"])
         self.assertIn("calc(6px + env(safe-area-inset-bottom,0px))", self.shell_source)
-        self.assertIn(".nikas-shell__tab ha-icon{--mdc-icon-size:26px", self.shell_source)
+        self.assertIn(".k100-tabs ha-icon{--mdc-icon-size:20px", self.current_source)
         self.assertIn("line-height:14px", self.shell_source)
 
     def test_overview_has_compact_connection_and_freshness_icons(self) -> None:
@@ -100,9 +103,9 @@ class PanelUiStandardV22Tests(unittest.TestCase):
         self.assertIn("font-size:23px", self.shell_source)
         self.assertIn("font-size:12px", self.shell_source)
         self.assertIsNone(re.search(r"font-size:(?:[0-9]|1[01])px", self.shell_source))
-        self.assertEqual(self.manifest["panel_version"], "1.0.15")
+        self.assertEqual(self.manifest["panel_version"], "1.0.16")
         self.assertEqual(self.manifest["web_component"], "keenetic-hero-app-panel-v100")
-        self.assertIn('const K100_VERSION = "1.0.15";', self.current_source)
+        self.assertIn('const K100_VERSION = "1.0.16";', self.current_source)
         self.assertIn('customElements.define("keenetic-hero-app-panel-v100"', self.current_source)
         self.assertIn('<small id="k100-version">UI v${K100_VERSION} / —</small>', self.current_source)
 

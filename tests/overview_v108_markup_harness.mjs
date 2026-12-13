@@ -46,7 +46,7 @@ assert.ok(installedStyle, "Overview styles must be installed");
 
 function declarations(selector, css = installedStyle) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = css.match(new RegExp(`${escaped}\\{([^}]+)\\}`));
+  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));
   assert.ok(match, `Missing CSS rule: ${selector}`);
   return Object.fromEntries(match[1].split(";").filter(Boolean).map((entry) => {
     const separator = entry.indexOf(":");
@@ -99,22 +99,24 @@ assert.ok(hero, "Overview must render the hero surface");
 const directHeroClasses = hero.children.flatMap((node) => node.classes);
 assert.ok(directHeroClasses.includes("k100-copy"), "Status copy belongs on the hero background");
 const copy = findByClass(hero, "k100-copy");
-const icons = findByClass(copy, "k100-status-icons");
+const heading = findByClass(copy, "k100-heading");
+assert.equal(heading.children[0].tag, "h1");
+assert.match(markup, /<h1>Роутер<\/h1>/);
+assert.match(markup, /Интернет работает · Ethernet/);
+const icons = findByClass(heading, "k100-status-icons");
 assert.ok(icons, "Compact indicators belong beside the hero heading");
 assert.deepEqual(icons.children.map((child) => child.classes[1]), ["k100-status-connection", "k100-status-freshness"]);
-assert.ok(directHeroClasses.includes("k100-hero-decoration"), "Hero background needs a clipped decoration layer");
 assert.ok(directHeroClasses.includes("k100-scene"), "Photo must be an inset scene");
 assert.ok(!directHeroClasses.includes("k100-channel"), "Channel plaques must not sit on the hero background");
 assert.ok(!directHeroClasses.includes("k100-router"), "Router must stay inside the photo scene");
 
 const scene = findByClass(hero, "k100-scene");
-assert.ok(findByClass(scene, "k100-lte"), "LTE plaque must stay inside the photo scene");
-assert.ok(findByClass(scene, "k100-eth"), "Ethernet plaque must stay inside the photo scene");
-assert.ok(findByClass(scene, "k100-lan"), "LAN plaque must stay inside the photo scene");
-assert.ok(findByClass(scene, "k100-router"), "Router must stay inside the photo scene");
-
-const decoration = findByClass(hero, "k100-hero-decoration");
-assert.ok(findByClass(decoration, "k100-hero-accent"), "Cyan accent belongs inside the clipped layer");
+const channels = findByClass(scene, "k100-scene-channels");
+assert.deepEqual(channels.children.map((child) => child.classes.slice(1)), [
+  ["k100-eth", "active"], ["k100-lte", "standby"], ["k100-lan", "active"],
+]);
+assert.ok(findByClass(findByClass(scene, "k100-scene-room"), "k100-router"), "Router must stay inside the photo scene");
+assert.match(markup, /<button[^>]*data-view="wan" aria-label="Открыть каналы"/);
 
 const indicator = declarations(".k100-status-icon");
 assert.equal(indicator["inline-size"], "26px");
@@ -141,25 +143,17 @@ for (const [available, age, connectionTone, cloud, connectionLabel, freshnessTon
   assert.ok(statuses.includes(expected("freshness", freshnessTone, clock, freshnessLabel)));
 }
 
-const accent = declarations(".k100-hero-accent");
-assert.equal(accent.width, "205px");
-assert.equal(accent.height, "205px");
-assert.equal(accent.top, "-92px");
-assert.equal(accent.right, "-70px");
-assert.equal(accent.background, "color-mix(in srgb,var(--primary-color,#03a9d9) 12%,var(--card-background-color,#fff))");
+panel._activeWan = () => "lte";
+panel._connection = (role) => ({ state: role === "ethernet_connected" ? "down" : "up" });
+const failover = context.renderOverview(panel);
+assert.match(failover, /Интернет работает · 4G LTE/);
+assert.match(failover, /class="k100-channel k100-lte active"/);
+assert.match(failover, /class="k100-channel k100-eth down"/);
+assert.match(failover, /Работа через резерв/);
 
-const readyReserve = declarations(".k100-reserve.reserve");
-assert.equal(readyReserve.color, "var(--primary-color,#03a9d9)");
-assert.equal(
-  readyReserve.background,
-  "color-mix(in srgb,var(--card-background-color) 90%,var(--primary-color,#03a9d9) 10%)",
-  "Ready-reserve surface must inherit the active light or dark card background",
-);
-assert.equal(
-  declarations(".k100-reserve.unavailable").background,
-  "color-mix(in srgb,var(--card-background-color) 90%,var(--warning-color,#f6a623) 10%)",
-);
-assert.equal(
-  declarations(".k100-reserve.unknown").background,
-  "color-mix(in srgb,var(--card-background-color) 92%,var(--secondary-text-color) 8%)",
-);
+panel._activeWan = () => null;
+panel._internet = () => ({ online: null });
+const unknown = context.renderOverview(panel);
+assert.match(unknown, /Состояние неизвестно · Канал не определён/);
+assert.match(unknown, /Нет данных о резерве/);
+assert.doesNotMatch(unknown, /class="k100-channel k100-(?:eth|lte) active"/);

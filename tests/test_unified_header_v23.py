@@ -12,9 +12,9 @@ HERO_SOURCE = (ROOT / "custom_components/keenetic_hero_4g/frontend/keenetic-app-
 BUNDLE = (ROOT / "custom_components/keenetic_hero_4g/frontend/keenetic-panel-bundle.js").read_text(encoding="utf-8")
 
 
-def test_hero_accent_uses_canonical_density():
-    canonical = ".k100-hero-accent{position:absolute;right:-70px;top:-92px;width:205px;height:205px;border:0;border-radius:50%;background:color-mix(in srgb,var(--primary-color,#03a9d9) 12%,var(--card-background-color,#fff))"
+def test_hero_uses_the_same_warm_surface_as_the_title():
     for artifact in (HERO_SOURCE, BUNDLE):
-        assert canonical in artifact
-        assert "background:rgba(3,169,217,0.07)" not in artifact
+        assert ".k100-hero{grid-area:hero;padding:12px;background:var(--k100-warm)" in artifact
+        assert ".k100-title{" in artifact
+        assert "background:var(--k100-warm)" in artifact
 

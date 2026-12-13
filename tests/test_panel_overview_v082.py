@@ -117,15 +117,15 @@ class PanelOverviewV084Tests(unittest.TestCase):
         self.assertNotIn("_patchStableDomV075", self.tuning)
         self.assertNotIn("shadowRoot.innerHTML", self.tuning)
 
-    def test_delivery_version_is_v100_and_package_is_b052(self) -> None:
+    def test_delivery_version_is_v100(self) -> None:
         self.assertIn('FRONTEND / "keenetic-app-v100.js"', self.build)
         for old in ["v083", "v084", "v085", "v086", "v087", "v088", "v089", "v090"]:
             self.assertNotIn(f'FRONTEND / "keenetic-app-{old}.js"', self.build)
-        self.assertIn('PANEL_VERSION = "1.0.15"', self.build)
-        self.assertIn('FRONTEND_UI_VERSION = "1.0.15"', self.runtime)
+        self.assertIn('PANEL_VERSION = "1.0.16"', self.build)
+        self.assertIn('FRONTEND_UI_VERSION = "1.0.16"', self.runtime)
         self.assertIn('FRONTEND_COMPONENT_SLUG = "v100"', self.runtime)
         self.assertIn('customElements.define("keenetic-hero-app-panel-v100"', self.delivery)
-        self.assertIn('"version": "1.0.0-beta070"', self.manifest)
+        self.assertIn('"version": "1.0.0-beta071"', self.manifest)
 
 
 if __name__ == "__main__":

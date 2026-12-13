@@ -26,24 +26,20 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
         cls.shell = SHELL.read_text(encoding="utf-8")
 
     def test_release_metadata_is_coherent(self) -> None:
-        self.assertEqual(self.standard["ui_version"], "1.0.15")
-        self.assertEqual(self.contract["panel"]["version"], "1.0.15")
-        self.assertEqual(self.panel_manifest["panel_version"], "1.0.15")
-        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta070")
-        self.assertIn('const K100_VERSION = "1.0.15";', self.source)
+        self.assertEqual(self.standard["ui_version"], "1.0.16")
+        self.assertEqual(self.contract["panel"]["version"], "1.0.16")
+        self.assertEqual(self.panel_manifest["panel_version"], "1.0.16")
+        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta071")
+        self.assertIn('const K100_VERSION = "1.0.16";', self.source)
         self.assertIn('<small id="k100-version">UI v${K100_VERSION} / —</small>', self.source)
 
-    def test_short_overview_fills_the_complete_work_row(self) -> None:
+    def test_overview_uses_the_canonical_work_row_and_gutters(self) -> None:
         for marker in (
             ":host{height:100%!important;min-height:100%!important}",
             ".shell>main{display:flex!important;flex:1 1 auto;min-height:0!important}",
             ".v075-view-slot{width:100%;min-height:100%!important;flex:1 0 auto}",
-            "grid-template-rows:minmax(430px,1fr) auto auto auto",
-            "grid-template-rows:minmax(350px,1fr) auto auto auto",
-            ".k100-hero{min-height:350px}",
             ".k100-stage>keenetic-hero-panel{display:block;inline-size:100%;block-size:100%;min-block-size:100%",
             "width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important",
-            "grid-template-rows:minmax(350px,1fr) auto auto auto;gap:5px;padding:0",
         ):
             self.assertIn(marker, self.source)
         self.assertIn(".nikas-shell__canvas{inline-size:100%;min-block-size:100%", self.shell)
@@ -65,13 +61,10 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
             self.contract["app_shell"]["viewport_fit"]["overview_artwork_anchor"],
             "inset_scene_local_static",
         )
-        self.assertTrue(
-            self.contract["view_patterns"]["overview"]["hero_fills_available_work_row"]
-        )
         self.assertEqual(self.source.count('id="k100-work"'), 1)
         self.assertEqual(self.source.count('id="k100-stage"'), 1)
 
-    def test_header_copies_the_s8_omni_reference(self) -> None:
+    def test_shell_retains_the_s8_omni_reference_geometry(self) -> None:
         reference = self.standard["header_reference"]
         self.assertEqual(reference["implementation"], "S8 OMNI")
         self.assertEqual(reference["background_primary_mix_percent"], 97)
