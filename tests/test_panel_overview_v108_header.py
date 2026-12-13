@@ -28,7 +28,7 @@ class PanelOverviewV108HeaderTests(unittest.TestCase):
 
     def test_compact_scene_places_channel_states_below_artwork(self) -> None:
         overview = self.contract["view_patterns"]["overview"]
-        self.assertEqual(overview["hero_style"], "status_header_with_inset_room_scene")
+        self.assertEqual(overview["hero_style"], "internet_status_with_inset_room_scene")
         self.assertEqual(overview["compact_scene_max_width_px"], 499)
         self.assertEqual(overview["compact_scene_height_range_px"], [162, 220])
         self.assertEqual(
