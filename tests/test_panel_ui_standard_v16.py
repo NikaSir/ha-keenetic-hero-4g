@@ -89,11 +89,11 @@ class PanelUiStandardV22Tests(unittest.TestCase):
         self.assertIn(".k100-tabs ha-icon{--mdc-icon-size:20px", self.current_source)
         self.assertIn("line-height:14px", self.shell_source)
 
-    def test_overview_has_compact_connection_and_freshness_icons(self) -> None:
+    def test_persistent_header_has_compact_connection_and_freshness_icons(self) -> None:
         indicator = self.contract["app_shell"]["connection_indicator"]
-        self.assertEqual(indicator["layout"], "compact_icons_beside_overview_heading")
+        self.assertEqual(indicator["layout"], "compact_icons_beside_persistent_header_title")
         self.assertEqual(indicator["order"], ["connection", "freshness"])
-        self.assertEqual(indicator["glyph_px"], 24)
+        self.assertEqual(indicator["glyph_px"], 18)
         self.assertFalse(indicator["animations"])
 
     def test_typography_envelope_and_current_component(self) -> None:
@@ -103,9 +103,9 @@ class PanelUiStandardV22Tests(unittest.TestCase):
         self.assertIn("font-size:23px", self.shell_source)
         self.assertIn("font-size:12px", self.shell_source)
         self.assertIsNone(re.search(r"font-size:(?:[0-9]|1[01])px", self.shell_source))
-        self.assertEqual(self.manifest["panel_version"], "1.0.16")
+        self.assertEqual(self.manifest["panel_version"], "1.0.17")
         self.assertEqual(self.manifest["web_component"], "keenetic-hero-app-panel-v100")
-        self.assertIn('const K100_VERSION = "1.0.16";', self.current_source)
+        self.assertIn('const K100_VERSION = "1.0.17";', self.current_source)
         self.assertIn('customElements.define("keenetic-hero-app-panel-v100"', self.current_source)
         self.assertIn('<small id="k100-version">UI v${K100_VERSION} / —</small>', self.current_source)
 

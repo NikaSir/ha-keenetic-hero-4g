@@ -35,7 +35,7 @@
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v075.js",
     "custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js"
   ],
-  "ui_version": "1.0.16",
+  "ui_version": "1.0.17",
   "web_component": "keenetic-hero-app-panel-v100",
   "bundle_contract": {
     "autonomous": true,
@@ -124,7 +124,7 @@
     "preserves_tab_node_selection_and_focus": true
   },
   "panel_identity": {
-    "title": "Keenetic Hero 4G+"
+    "title": "Роутер"
   },
   "shell_scroll_guard": {
     "implementation_version": "2.1",

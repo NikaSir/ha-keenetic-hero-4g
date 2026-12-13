@@ -1,4 +1,4 @@
-const K100_VERSION = "1.0.16";
+const K100_VERSION = "1.0.17";
 const K100_SCALE_MIN = 0.75;
 const K100_SCALE_MAX = 2;
 const K100_SCALE_SNAP_MIN = 0.97;
@@ -44,7 +44,16 @@ function k100StatusIcon(kind, [tone, icon], label) {
   const question = kind === "freshness"
     ? '<ha-icon class="k100-status-question" icon="mdi:help" aria-hidden="true"></ha-icon>'
     : "";
-  return `<span class="k100-status-icon k100-status-${kind}" data-tone="${tone}" role="img" aria-label="${k100Esc(label)}" title="${k100Esc(label)}"><ha-icon icon="${icon}" aria-hidden="true"></ha-icon>${question}</span>`;
+  return `<span id="k100-status-${kind}" class="k100-status-icon k100-status-${kind}" data-tone="${tone}" role="img" aria-label="${k100Esc(label)}" title="${k100Esc(label)}"><ha-icon icon="${icon}" aria-hidden="true"></ha-icon>${question}</span>`;
+}
+function k100DispatchTelemetry(panel) {
+  const { reachability, connectionLabel, freshness, freshnessLabel } = panel._telemetry();
+  const key = `${reachability}:${freshness}`;
+  if (key === panel._k100TelemetryKey) return;
+  panel._k100TelemetryKey = key;
+  panel.dispatchEvent(new CustomEvent("keenetic-telemetry-status", {
+    detail: { reachability, connectionLabel, freshness, freshnessLabel },
+  }));
 }
 function k100Reserve(panel,active){
   if(active==="lte")return ["reserve","mdi:check-circle","Работа через резерв","Основной Ethernet недоступен."];
@@ -76,18 +85,12 @@ function k100Overview(panel){
   return `<section class="k100-overview">
     <article class="k100-hero">
       <div class="k100-copy">
-        <div class="k100-heading">
-          <h1>Роутер</h1>
-          <div class="k100-status-icons">
-            ${k100StatusIcon("connection", K100_CONNECTION_ICONS[telemetry.reachability], telemetry.connectionLabel)}
-            ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS[telemetry.freshness], telemetry.freshnessLabel)}
-          </div>
-        </div>
-        <p>${k100Esc(heroTitle)} · ${k100Esc(activeName)}</p>
+        <h1>${k100Esc(heroTitle)}</h1>
+        <p>Keenetic Hero 4G+ · ${k100Esc(activeName)}</p>
       </div>
       <div class="k100-scene">
         <div class="k100-scene-room">
-          <img class="k100-router" src="/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.16" alt="Keenetic Hero 4G+">
+          <img class="k100-router" src="/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.17" alt="Keenetic Hero 4G+">
         </div>
         <div class="k100-scene-channels">
           <div class="k100-channel k100-eth ${channelState("ethernet",eth)}"><ha-icon icon="mdi:ethernet" aria-hidden="true"></ha-icon><div><strong>Кабель</strong><span>${channelCaption("ethernet",eth)}</span></div></div>
@@ -120,13 +123,21 @@ function k100InstallCore(){
   const connect = K100_CORE.prototype.connectedCallback;
   K100_CORE.prototype.connectedCallback = function (...args) {
     connect.apply(this, args);
-    // Receipt time can advance even when no entity value has changed.
-    this._refreshTimer = window.setInterval(() => this._maybeRefreshIndicatorV075(), K100_STATUS_TICK_MS);
+    this._refreshTimer = window.setInterval(() => {
+      // Freshness can expire even if Home Assistant sends no new state.
+      k100DispatchTelemetry(this);
+      this._maybeRefreshIndicatorV075();
+    }, K100_STATUS_TICK_MS);
   };
   const oldMount=K100_CORE.prototype._mountStableDomV075;
   if(oldMount)K100_CORE.prototype._mountStableDomV075=function(...args){const r=oldMount.apply(this,args);k100InstallStyles(this.shadowRoot);return r;};
   const oldRender=K100_CORE.prototype._render;
-  K100_CORE.prototype._render=function(...args){const r=oldRender.apply(this,args);k100InstallStyles(this.shadowRoot);return r;};
+  K100_CORE.prototype._render = function (...args) {
+    const result = oldRender.apply(this, args);
+    k100InstallStyles(this.shadowRoot);
+    k100DispatchTelemetry(this);
+    return result;
+  };
 }
 function k100InstallStyles(root) {
   if (!root || root.querySelector("style[data-k100]")) return;
@@ -143,20 +154,11 @@ function k100InstallStyles(root) {
 .k100-hero,.k100-active-card,.k100-reserve,.k100-alert{min-width:0;border:1px solid var(--divider-color);border-radius:16px;background:var(--card-background-color)}
 .k100-hero{grid-area:hero;padding:12px;background:var(--k100-warm);border-color:var(--k100-warm-border)}
 .k100-copy{padding:2px 4px 12px}
-.k100-heading{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .k100-copy h1{margin:0;font-size:25px;line-height:1.15}
 .k100-copy p{margin:3px 0 0;font-size:14px;line-height:1.3;font-weight:600;color:var(--secondary-text-color)}
-.k100-status-icons{display:flex;gap:6px;align-items:center;flex:none}
-.k100-status-icon{position:relative;display:grid;place-items:center;inline-size:26px;block-size:26px}
-.k100-status-icon>ha-icon{--mdc-icon-size:24px}
-.k100-status-icon[data-tone="good"]{color:light-dark(#23763f,#66c78b)}
-.k100-status-icon[data-tone="warning"]{color:light-dark(#a55308,#f5ae53)}
-.k100-status-icon[data-tone="unknown"]{color:light-dark(#5b6874,#a6afb7)}
-.k100-status-icon>.k100-status-question{display:none;position:absolute;inset-inline-end:-2px;inset-block-end:0;--mdc-icon-size:12px;border-radius:50%;background:var(--k100-warm)}
-.k100-status-icon[data-tone="unknown"]>.k100-status-question{display:block}
 
 .k100-scene{position:relative;container:k100-scene / inline-size;border:1px solid var(--divider-color);border-radius:12px;overflow:hidden;background:var(--card-background-color)}
-.k100-scene-room{position:relative;block-size:300px;background:url('/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.16') center/cover no-repeat}
+.k100-scene-room{position:relative;block-size:300px;background:url('/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.17') center/cover no-repeat}
 .k100-router{position:absolute;inset-inline-start:50%;inset-block-end:8px;transform:translateX(-50%);inline-size:min(42%,270px);block-size:69%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 6px rgba(65,45,30,.18));pointer-events:none}
 .k100-scene-channels{display:contents}
 .k100-channel{position:absolute;display:flex;align-items:center;gap:8px;box-sizing:border-box;inline-size:132px;padding:8px 10px;border:1px solid var(--divider-color);border-radius:12px;background:var(--card-background-color);box-shadow:0 3px 12px rgba(23,45,76,.12)}
@@ -364,7 +366,7 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
   --k100-warm-border:light-dark(#d8d3cd,color-mix(in srgb,#8a7969 30%,var(--divider-color,#444)));
   --k100-selection:color-mix(in srgb,#f5c443 24%,var(--k100-surface));
   --k100-focus:light-dark(#886418,#efc35a);
-  --k100-frame-inset:12px;
+  --k100-frame-inset:16px;
   background:var(--k100-background);
   color:var(--k100-text)
 }
@@ -383,7 +385,7 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
   padding-inline:calc(var(--k100-frame-inset) + env(safe-area-inset-left,0px))
     calc(var(--k100-frame-inset) + env(safe-area-inset-right,0px));
   display:grid;
-  grid-template-columns:52px minmax(0,1fr) 52px;
+  grid-template-columns:48px minmax(0,1fr) 48px;
   align-items:center
 }
 .k100-title{
@@ -394,8 +396,18 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 }
 .k100-title strong{font-size:22px;font-weight:700;text-overflow:clip}
 .k100-title small{font-size:clamp(11px,calc(2.7273cqi + 2.2727px),14px);font-weight:500;white-space:nowrap;color:var(--k100-muted)}
+.k100-title-line,.k100-status-icons{display:flex;align-items:center;justify-content:center}
+.k100-title-line{gap:6px;min-inline-size:0}
+.k100-status-icons{gap:4px;flex:none}
+.k100-status-icon{position:relative;display:grid;place-items:center;inline-size:18px;block-size:18px}
+.k100-status-icon>ha-icon{--mdc-icon-size:18px}
+.k100-status-icon[data-tone="good"]{color:light-dark(#23763f,#66c78b)}
+.k100-status-icon[data-tone="warning"]{color:light-dark(#a55308,#f5ae53)}
+.k100-status-icon[data-tone="unknown"]{color:light-dark(#5b6874,#a6afb7)}
+.k100-status-icon>.k100-status-question{display:none;position:absolute;inset-inline-end:-2px;inset-block-end:0;--mdc-icon-size:9px;border-radius:50%;background:var(--k100-warm)}
+.k100-status-icon[data-tone="unknown"]>.k100-status-question{display:block}
 .k100-title:active{border-color:var(--k100-focus);background:var(--k100-selection)}
-.k100-side{color:var(--k100-text);background:var(--k100-surface);border-color:var(--k100-border)}
+.k100-side{color:var(--k100-text);background:var(--k100-surface);border-color:var(--k100-border);border-radius:8px}
 .k100-title:focus-visible,.k100-side:focus-visible,.k100-tabs button:focus-visible{outline:2px solid var(--k100-focus);outline-offset:2px}
 .k100-work{background:var(--k100-background)}
 .k100-stage>keenetic-hero-panel{
@@ -434,10 +446,9 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
   padding-block-end:calc(20px + env(safe-area-inset-bottom,0px))
 }
 .k100-shell--wide .k100-scale-status{inset-block-end:calc(12px + env(safe-area-inset-bottom,0px))}
-@container nikas-panel (min-width:600px){.k100-header-frame,.k100-stage{--k100-frame-inset:16px}}
 @container nikas-panel (min-width:1024px){.k100-header-frame,.k100-stage{--k100-frame-inset:24px}}
 @container nikas-panel (max-width:359px){
-  .k100-header-frame{grid-template-columns:48px minmax(0,1fr) 48px}
+  .k100-header-frame{--k100-frame-inset:12px}
   .k100-title strong{font-size:20px}
 }
 .k100-stage{position:relative;display:flex;will-change:transform}.k100-work.zoomed .k100-stage{position:absolute;inset-inline-start:0;inset-block-start:0}.k100-stage>keenetic-hero-panel{display:block;inline-size:100%;block-size:100%;min-block-size:100%;flex:1 0 100%}
@@ -453,7 +464,16 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
   <header class="k100-header nikas-shell__header">
     <div id="k100-header-frame" class="k100-header-frame">
       <button id="k100-menu" class="k100-side nikas-shell__side-action" type="button" aria-label="Открыть меню Home Assistant"><ha-icon icon="mdi:menu" aria-hidden="true"></ha-icon></button>
-      <button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Вернуться на главную панель" aria-describedby="k100-version"><strong>Keenetic Hero 4G+</strong><small id="k100-version">UI v${K100_VERSION} / —</small></button>
+      <button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Роутер · вернуться на главную панель" aria-describedby="k100-status-connection k100-status-freshness k100-version">
+        <span class="k100-title-line">
+          <strong>Роутер</strong>
+          <span class="k100-status-icons">
+            ${k100StatusIcon("connection", K100_CONNECTION_ICONS.unknown, "Связь с роутером неизвестна")}
+            ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS.unknown, "Нет данных")}
+          </span>
+        </span>
+        <small id="k100-version">UI v${K100_VERSION} / —</small>
+      </button>
       <button id="k100-refresh" class="k100-side k100-refresh nikas-shell__side-action nikas-shell__side-action--right" type="button" data-state="idle" aria-label="Обновить"><ha-icon icon="mdi:refresh" aria-hidden="true"></ha-icon></button>
     </div>
   </header>
@@ -479,6 +499,20 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     const installed = this._panel?.config?.integration_version || "—";
     const label = `UI v${K100_VERSION} / ${installed}`;
     if (version.textContent !== label) version.textContent = label;
+  }
+  _patchHeaderTelemetry({ reachability, connectionLabel, freshness, freshnessLabel }) {
+    const indicators = [
+      ["connection", K100_CONNECTION_ICONS[reachability], connectionLabel],
+      ["freshness", K100_FRESHNESS_ICONS[freshness], freshnessLabel],
+    ];
+    for (const [kind, [tone, icon], label] of indicators) {
+      const status = this.shadowRoot.getElementById(`k100-status-${kind}`);
+      if (status.dataset.tone !== tone) status.dataset.tone = tone;
+      const glyph = status.querySelector("ha-icon");
+      if (glyph.getAttribute("icon") !== icon) glyph.setAttribute("icon", icon);
+      if (status.getAttribute("aria-label") !== label) status.setAttribute("aria-label", label);
+      if (status.title !== label) status.title = label;
+    }
   }
   _bindHeaderLayout() {
     this._placeTabs(this.getBoundingClientRect().width);
@@ -507,7 +541,22 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     }
     if (focused && focused !== root.activeElement) focused.focus({preventScroll: true});
   }
-  _mountChild(){const stage=this.shadowRoot.getElementById("k100-stage");if(!this.isConnected||!stage)return;if(!this._child){this._child=document.createElement("keenetic-hero-panel");this._child.addEventListener("keenetic-view-request",event=>{const view=event.detail?.view;if(!K100_VIEW_IDS.has(view))return;event.preventDefault();this._setView(view);});stage.append(this._child);}this._syncChild();}
+  _mountChild() {
+    const stage = this.shadowRoot.getElementById("k100-stage");
+    if (!this.isConnected || !stage) return;
+    if (!this._child) {
+      this._child = document.createElement("keenetic-hero-panel");
+      this._child.addEventListener("keenetic-view-request", event => {
+        const view = event.detail?.view;
+        if (!K100_VIEW_IDS.has(view)) return;
+        event.preventDefault();
+        this._setView(view);
+      });
+      this._child.addEventListener("keenetic-telemetry-status", event => this._patchHeaderTelemetry(event.detail));
+      stage.append(this._child);
+    }
+    this._syncChild();
+  }
   _syncChild(){if(!this._child)return;if(this._panel&&this._sentPanel!==this._panel){this._child.panel=this._panel;this._sentPanel=this._panel;}if(this._route&&this._sentRoute!==this._route){this._child.route=this._route;this._sentRoute=this._route;}if(this._child._view!==this._view)this._child._view=this._view;if(this._hass&&this._sentHass!==this._hass){this._child.hass=this._hass;this._sentHass=this._hass;}}
   _renderTabs(){const nav=this.shadowRoot.getElementById("k100-tabs");if(!nav)return;if(nav.dataset.mounted!=="true"){for(const[v,icon,label]of K100_TABS){const button=document.createElement("button");button.className="nikas-shell__tab";button.dataset.view=v;button.type="button";const glyph=document.createElement("ha-icon");glyph.setAttribute("icon",icon);const text=document.createElement("small");text.textContent=label;button.append(glyph,text);button.addEventListener("click",()=>this._setView(v));nav.append(button);}nav.dataset.mounted="true";}this._updateTabs();}
   _updateTabs(){this.shadowRoot.querySelectorAll("#k100-tabs button").forEach(button=>{const active=button.dataset.view===this._view||(this._view==="system"&&button.dataset.view==="diagnostics");button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});}

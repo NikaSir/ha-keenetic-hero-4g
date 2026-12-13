@@ -26,11 +26,11 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
         cls.shell = SHELL.read_text(encoding="utf-8")
 
     def test_release_metadata_is_coherent(self) -> None:
-        self.assertEqual(self.standard["ui_version"], "1.0.16")
-        self.assertEqual(self.contract["panel"]["version"], "1.0.16")
-        self.assertEqual(self.panel_manifest["panel_version"], "1.0.16")
-        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta071")
-        self.assertIn('const K100_VERSION = "1.0.16";', self.source)
+        self.assertEqual(self.standard["ui_version"], "1.0.17")
+        self.assertEqual(self.contract["panel"]["version"], "1.0.17")
+        self.assertEqual(self.panel_manifest["panel_version"], "1.0.17")
+        self.assertEqual(self.integration_manifest["version"], "1.0.0-beta072")
+        self.assertIn('const K100_VERSION = "1.0.17";', self.source)
         self.assertIn('<small id="k100-version">UI v${K100_VERSION} / —</small>', self.source)
 
     def test_overview_uses_the_canonical_work_row_and_gutters(self) -> None:
@@ -85,7 +85,7 @@ class PanelFullHeightHeaderZoomV104Tests(unittest.TestCase):
             ".nikas-shell__title:focus-visible",
             ".nikas-shell__title:active",
             'type="button" aria-label="Открыть меню Home Assistant"',
-            'type="button" aria-label="Вернуться на главную панель"',
+            'type="button" aria-label="Роутер · вернуться на главную панель"',
         ):
             self.assertIn(marker, self.source if 'type="button"' in marker else self.shell)
 

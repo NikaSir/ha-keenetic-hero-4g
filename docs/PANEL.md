@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.16**
+Panel metadata version: **1.0.17**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -25,7 +25,7 @@ The current panel follows **NikaS Specialized Panel UI Standard v2.2**, **Naviga
 
 The shell and first work view are mounted once. Other views are created on first visit and retained in a stable DOM cache. Home Assistant state cycles are coalesced through `requestAnimationFrame` and patch only changed text, classes and attributes. The header, primary navigation, zoom viewport and visited tab containers keep their identity. View selection uses `hidden` and `inert`.
 
-Overview shows local router reachability first and data freshness second. Reachability uses a green filled cloud, an orange crossed-out cloud, or a gray cloud with a question mark. Freshness uses a green circled check, an orange clock with an alert mark, or a gray clock with a question mark. The same text statuses are available in Diagnostics. The RCI coordinator timestamps receipt of the core sample from the system, firmware and Ethernet responses. The age limit is 90 seconds or three polling intervals, whichever is longer. A confirmed failed poll marks retained data stale. A missing receipt gives the gray freshness icon.
+The fixed header shows local router reachability and data freshness on every tab. Reachability uses a green filled cloud, an orange crossed-out cloud, or a gray cloud with a question mark. Freshness uses a green circled check, an orange clock with an alert mark, or a gray clock with a question mark. The icons have accessible names and tooltips. Diagnostics shows the same states as text. The RCI coordinator timestamps receipt of the core sample from the system, firmware and Ethernet responses. The age limit is 90 seconds or three polling intervals, whichever is longer. A confirmed failed poll marks retained data stale. A missing receipt gives the gray freshness icon.
 
 The height-locked shell is bound to the Home Assistant panel host. Only `#k100-work` scrolls and only `#k100-stage` scales. The header and navigation stay outside this area. The runtime uses no viewport units or fixed-position host override. Panel labels and values use a semantic hierarchy within 12–25 px.
 
@@ -33,7 +33,7 @@ The production shell is mounted directly and does not inherit any earlier scroll
 
 ### Header
 
-- The title is a button that opens the declared parent `/home/overview`. It shows `Keenetic Hero 4G+` and `UI v1.0.16 / 1.0.0-beta071` for this candidate. The integration version comes from the loaded HA manifest.
+- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» beside the two status icons. The second line shows `UI v1.0.17 / 1.0.0-beta072` for this candidate. The integration version comes from the loaded HA manifest.
 - The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
 - The compact header keeps the menu, title and refresh controls in one row. The wide header has the title on the left, the navigation in the middle and the menu and refresh controls on the right. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 
@@ -51,7 +51,7 @@ The compact layout uses the full-width 64 px bottom bar with the iOS safe area. 
 
 ## Overview hierarchy
 
-The Overview starts with the router heading, status and active uplink. The two independent icons sit beside «Роутер». Next are the router topology, reserve readiness and active channel metrics.
+The Overview starts with the Internet status. The subheading shows the router model and the active uplink. Next are the router topology, reserve readiness and active channel metrics.
 
 The room and router artwork are local WebP assets. Ethernet, LTE and LAN have textual states alongside their colors. The Overview uses the same warm title surface and muted card palette as the House panel. [House panel reference](https://github.com/NikaSir/ha-nikas-house/pull/26).
 

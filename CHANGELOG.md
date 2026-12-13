@@ -1,3 +1,8 @@
+## 1.0.0-beta072 / UI 1.0.17 — 2026-12-13
+
+- Places the reachability and data freshness icons beside «Роутер» in the persistent header. The version line sits underneath.
+- Shows the Internet status, router model and active uplink above the Overview image.
+
 ## 1.0.0-beta071 / UI 1.0.16 — 2026-12-13
 
 - Adopts the NikaS light and dark palette and places the primary tabs in the header when the Home Assistant panel is wide enough.

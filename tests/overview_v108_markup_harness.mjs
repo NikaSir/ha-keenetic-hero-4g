@@ -8,14 +8,12 @@ const sourcePath = new URL(
 );
 const corePath = new URL("keenetic-panel.js", sourcePath);
 const source = fs.readFileSync(sourcePath, "utf8");
-const overviewOnly = source.slice(0, source.indexOf("class KeeneticHeroAppPanelV100"));
-let installedStyle = null;
+const components = new Map();
 const context = {
   HTMLElement: class {},
-  customElements: { get: () => class {} },
-  document: {
-    createElement: () => ({ dataset: {}, textContent: "" }),
-  },
+  CustomEvent,
+  customElements: { get: (name) => components.get(name), define: (name, type) => components.set(name, type) },
+  nikasShellV2Styles: () => "",
 };
 vm.createContext(context);
 vm.runInContext(
@@ -23,7 +21,7 @@ vm.runInContext(
   context,
 );
 vm.runInContext(
-  `${overviewOnly}\nglobalThis.renderOverview = k100Overview;globalThis.installStyles = k100InstallStyles;`,
+  `${source}\nglobalThis.renderOverview = k100Overview;globalThis.dispatchTelemetry = k100DispatchTelemetry;`,
   context,
 );
 
@@ -38,21 +36,6 @@ const panel = {
 };
 
 const markup = context.renderOverview(panel);
-context.installStyles({
-  querySelector: () => null,
-  append: (style) => { installedStyle = style.textContent; },
-});
-assert.ok(installedStyle, "Overview styles must be installed");
-
-function declarations(selector, css = installedStyle) {
-  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = css.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`));
-  assert.ok(match, `Missing CSS rule: ${selector}`);
-  return Object.fromEntries(match[1].split(";").filter(Boolean).map((entry) => {
-    const separator = entry.indexOf(":");
-    return [entry.slice(0, separator).trim(), entry.slice(separator + 1).trim()];
-  }));
-}
 
 function parseMarkup(html) {
   const root = { tag: "root", classes: [], children: [] };
@@ -99,13 +82,10 @@ assert.ok(hero, "Overview must render the hero surface");
 const directHeroClasses = hero.children.flatMap((node) => node.classes);
 assert.ok(directHeroClasses.includes("k100-copy"), "Status copy belongs on the hero background");
 const copy = findByClass(hero, "k100-copy");
-const heading = findByClass(copy, "k100-heading");
-assert.equal(heading.children[0].tag, "h1");
-assert.match(markup, /<h1>Роутер<\/h1>/);
-assert.match(markup, /Интернет работает · Ethernet/);
-const icons = findByClass(heading, "k100-status-icons");
-assert.ok(icons, "Compact indicators belong beside the hero heading");
-assert.deepEqual(icons.children.map((child) => child.classes[1]), ["k100-status-connection", "k100-status-freshness"]);
+assert.equal(copy.children[0].tag, "h1");
+assert.match(markup, /<h1>Интернет работает<\/h1>/);
+assert.match(markup, /Keenetic Hero 4G\+ · Ethernet/);
+assert.equal(findByClass(hero, "k100-status-icons"), null);
 assert.ok(directHeroClasses.includes("k100-scene"), "Photo must be an inset scene");
 assert.ok(!directHeroClasses.includes("k100-channel"), "Channel plaques must not sit on the hero background");
 assert.ok(!directHeroClasses.includes("k100-router"), "Router must stay inside the photo scene");
@@ -118,10 +98,34 @@ assert.deepEqual(channels.children.map((child) => child.classes.slice(1)), [
 assert.ok(findByClass(findByClass(scene, "k100-scene-room"), "k100-router"), "Router must stay inside the photo scene");
 assert.match(markup, /<button[^>]*data-view="wan" aria-label="Открыть каналы"/);
 
-const indicator = declarations(".k100-status-icon");
-assert.equal(indicator["inline-size"], "26px");
-assert.equal(indicator["block-size"], "26px");
-assert.equal(declarations(".k100-status-icon>ha-icon")["--mdc-icon-size"], "24px");
+function indicatorNode() {
+  const attributes = new Map();
+  const glyph = { getAttribute: name => attributes.get(name), setAttribute: (name, value) => attributes.set(name, value) };
+  return { ...glyph, dataset: {}, querySelector: () => glyph };
+}
+const headerNodes = new Map([
+  ["k100-menu", {}], ["k100-title", {}], ["k100-refresh", {}],
+  ["k100-status-connection", indicatorNode()], ["k100-status-freshness", indicatorNode()],
+]);
+const app = Object.assign(Object.create(components.get("keenetic-hero-app-panel-v100").prototype), {
+  shadowRoot: { getElementById: (id) => headerNodes.get(id) },
+  _renderTabs() {}, _syncHeader() {}, _mountChild() {},
+});
+app._mount();
+const plaque = app.shadowRoot.innerHTML.match(/<button id="k100-title"[\s\S]*?<\/button>/)[0];
+assert.match(plaque, /aria-describedby="k100-status-connection k100-status-freshness k100-version"/);
+const titleLine = findByClass(parseMarkup(plaque), "k100-title-line");
+assert.equal(titleLine.children[0].tag, "strong");
+assert.match(plaque, /<strong>Роутер<\/strong>/);
+const icons = findByClass(titleLine, "k100-status-icons");
+assert.deepEqual(icons.children.map((child) => child.classes[1]), ["k100-status-connection", "k100-status-freshness"]);
+
+let events = 0;
+panel.dispatchEvent = (event) => {
+  assert.equal(event.type, "keenetic-telemetry-status");
+  app._patchHeaderTelemetry(event.detail);
+  events++;
+};
 
 const states = [
   [true, 1, "good", "cloud", "Связь с роутером есть", "good", "check-circle-outline", "Данные актуальны"],
@@ -136,17 +140,24 @@ for (const [available, age, connectionTone, cloud, connectionLabel, freshnessTon
     connection_available: available,
     rci_telemetry_received_at: age === null ? null : new Date(Date.now() - age * 1000).toISOString(),
   };
-  const statuses = context.renderOverview(panel);
-  const expected = (kind, tone, icon, label) =>
-    `class="k100-status-icon k100-status-${kind}" data-tone="${tone}" role="img" aria-label="${label}" title="${label}"><ha-icon icon="mdi:${icon}"`;
-  assert.ok(statuses.includes(expected("connection", connectionTone, cloud, connectionLabel)));
-  assert.ok(statuses.includes(expected("freshness", freshnessTone, clock, freshnessLabel)));
+  context.dispatchTelemetry(panel);
+  context.dispatchTelemetry(panel);
+  const expectStatus = (kind, tone, icon, label) => {
+    const node = headerNodes.get(`k100-status-${kind}`);
+    assert.equal(node.dataset.tone, tone);
+    assert.equal(node.getAttribute("icon"), `mdi:${icon}`);
+    assert.equal(node.getAttribute("aria-label"), label);
+    assert.equal(node.title, label);
+  };
+  expectStatus("connection", connectionTone, cloud, connectionLabel);
+  expectStatus("freshness", freshnessTone, clock, freshnessLabel);
 }
+assert.equal(events, states.length, "An unchanged status should not notify the persistent header again");
 
 panel._activeWan = () => "lte";
 panel._connection = (role) => ({ state: role === "ethernet_connected" ? "down" : "up" });
 const failover = context.renderOverview(panel);
-assert.match(failover, /Интернет работает · 4G LTE/);
+assert.match(failover, /Keenetic Hero 4G\+ · 4G LTE/);
 assert.match(failover, /class="k100-channel k100-lte active"/);
 assert.match(failover, /class="k100-channel k100-eth down"/);
 assert.match(failover, /Работа через резерв/);
@@ -154,6 +165,7 @@ assert.match(failover, /Работа через резерв/);
 panel._activeWan = () => null;
 panel._internet = () => ({ online: null });
 const unknown = context.renderOverview(panel);
-assert.match(unknown, /Состояние неизвестно · Канал не определён/);
+assert.match(unknown, /<h1>Состояние неизвестно<\/h1>/);
+assert.match(unknown, /Keenetic Hero 4G\+ · Канал не определён/);
 assert.match(unknown, /Нет данных о резерве/);
 assert.doesNotMatch(unknown, /class="k100-channel k100-(?:eth|lte) active"/);
