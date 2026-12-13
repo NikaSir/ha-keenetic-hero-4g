@@ -1,3 +1,8 @@
+## 1.0.0-beta075 / UI 1.0.20 — 2026-12-13
+
+- Uses the Home Assistant glyph and wordmark in the wide header. The wordmark is black in the light theme and white in the dark theme.
+- Anchors the desktop menu and refresh to the right while the five tabs take equal shares of the available space.
+
 ## 1.0.0-beta074 / UI 1.0.19 — 2026-12-13
 
 - Centers the Phone and Desktop icons in the Overview controls. Accessible names and tooltips identify both views.

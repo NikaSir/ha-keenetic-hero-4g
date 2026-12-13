@@ -1,4 +1,4 @@
-const K100_VERSION = "1.0.19";
+const K100_VERSION = "1.0.20";
 const K100_ROUTER_ASSET = `/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=${K100_VERSION}`;
 const K100_RATE_FORMAT = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 const K100_RATE_TO_MBPS = new Map([
@@ -565,6 +565,8 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 }
 .k100-title strong{font-size:22px;font-weight:700;text-overflow:clip}
 .k100-title small{font-size:clamp(11px,calc(2.7273cqi + 2.2727px),14px);font-weight:500;white-space:nowrap;color:var(--k100-muted)}
+.k100-title-copy{min-inline-size:0}
+.k100-title .k100-brand-label,.k100-brand-icon{display:none}
 .k100-title-line,.k100-status-icons{display:flex;align-items:center;justify-content:center}
 .k100-title-line{gap:6px;min-inline-size:0}
 .k100-status-icons{gap:4px;flex:none}
@@ -592,8 +594,23 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
 .k100-tabs .nikas-shell__tab.active{color:var(--k100-text);background:var(--k100-selection)}
 .k100-tabs ha-icon{--mdc-icon-size:20px;flex-basis:20px}
 .k100-shell--wide{grid-template-areas:"header" "viewport";grid-template-rows:calc(60px + env(safe-area-inset-top,0px)) minmax(0,1fr)}
-.k100-shell--wide .k100-header-frame{grid-template-columns:232px minmax(0,1fr) 44px 44px;gap:12px}
-.k100-shell--wide .k100-title{grid-column:1;inline-size:100%}
+.k100-shell--wide .k100-header-frame{
+  max-inline-size:none;padding-inline-end:calc(24px + env(safe-area-inset-right,0px));
+  grid-template-columns:280px minmax(0,1fr) 44px 44px;gap:12px
+}
+.k100-shell--wide .k100-title{
+  grid-column:1;inline-size:100%;grid-template-columns:34px minmax(0,1fr);
+  align-items:center;gap:9px;padding-inline:0;border:0;background:transparent;box-shadow:none;text-align:start
+}
+.k100-shell--wide .k100-title:active{background:var(--k100-selection)}
+.k100-shell--wide .k100-title-line{justify-content:flex-start}
+.k100-shell--wide .k100-title small{font-size:12px}
+.k100-shell--wide .k100-mobile-title{display:none}
+.k100-shell--wide .k100-brand-label{display:block;color:light-dark(#000,#fff);font-size:16px;font-weight:750}
+.k100-shell--wide .k100-brand-icon{
+  display:grid;place-items:center;inline-size:34px;block-size:34px;border-radius:8px;
+  background:#4e606e;color:#fff;--mdc-icon-size:24px
+}
 .k100-shell--wide #k100-menu{grid-column:3}
 .k100-shell--wide #k100-refresh{grid-column:4}
 .k100-shell--wide .k100-header-frame>*{grid-row:1}
@@ -634,14 +651,18 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     <div id="k100-header-frame" class="k100-header-frame">
       <button id="k100-menu" class="k100-side nikas-shell__side-action" type="button" aria-label="Открыть меню Home Assistant"><ha-icon icon="mdi:menu" aria-hidden="true"></ha-icon></button>
       <button id="k100-title" class="k100-title nikas-shell__title" type="button" aria-label="Роутер · вернуться на главную панель" aria-describedby="k100-status-connection k100-status-freshness k100-version">
-        <span class="k100-title-line">
-          <strong>Роутер</strong>
-          <span class="k100-status-icons">
-            ${k100StatusIcon("connection", K100_CONNECTION_ICONS.unknown, "Связь с роутером неизвестна")}
-            ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS.unknown, "Нет данных")}
+        <span class="k100-brand-icon" aria-hidden="true"><ha-icon icon="mdi:home-assistant"></ha-icon></span>
+        <span class="k100-title-copy">
+          <span class="k100-title-line">
+            <strong class="k100-mobile-title">Роутер</strong>
+            <strong class="k100-brand-label">Home Assistant NikaS</strong>
+            <span class="k100-status-icons">
+              ${k100StatusIcon("connection", K100_CONNECTION_ICONS.unknown, "Связь с роутером неизвестна")}
+              ${k100StatusIcon("freshness", K100_FRESHNESS_ICONS.unknown, "Нет данных")}
+            </span>
           </span>
+          <small id="k100-version">UI v${K100_VERSION} / —</small>
         </span>
-        <small id="k100-version">UI v${K100_VERSION} / —</small>
       </button>
       <button id="k100-refresh" class="k100-side k100-refresh nikas-shell__side-action nikas-shell__side-action--right" type="button" data-state="idle" aria-label="Обновить"><ha-icon icon="mdi:refresh" aria-hidden="true"></ha-icon></button>
     </div>
@@ -701,6 +722,7 @@ class KeeneticHeroAppPanelV100 extends HTMLElement{
     if (shell.classList.contains("k100-shell--wide") === wide) return;
     const focused = root.activeElement;
     shell.classList.toggle("k100-shell--wide", wide);
+    title.setAttribute("aria-label", wide ? "Home Assistant NikaS · вернуться на главную панель" : "Роутер · вернуться на главную панель");
     if (wide) {
       frame.insertBefore(title, menu);
       frame.insertBefore(nav, menu);

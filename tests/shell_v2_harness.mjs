@@ -164,6 +164,7 @@ const app = Object.assign(Object.create(appClass.prototype), {
   getBoundingClientRect: () => ({ width: 943 }),
 });
 app._updateTabs();
+title.setAttribute("aria-label", "Роутер · вернуться на главную панель");
 shadowRoot.activeElement = traffic;
 app._bindHeaderLayout();
 assert.equal(observed, app, "layout responds to the Home Assistant panel width");
@@ -171,6 +172,9 @@ for (const [width, wide] of [[943, false], [944, true], [1440, true], [943, fals
   onResize([{ contentRect: { width } }]);
   assert.equal(nav.parent, wide ? frame : shell);
   assert.equal(shell.classList.contains("k100-shell--wide"), wide);
+  assert.equal(title.getAttribute("aria-label"), wide
+    ? "Home Assistant NikaS · вернуться на главную панель"
+    : "Роутер · вернуться на главную панель");
   assert.deepEqual(frame.children, wide ? [title, nav, menu, refresh] : [menu, title, refresh]);
   assert.deepEqual(nav.children, [overview, traffic], "moving tabs preserves their nodes");
   assert.equal(traffic.getAttribute("aria-current"), "page", "the selected destination is preserved");
