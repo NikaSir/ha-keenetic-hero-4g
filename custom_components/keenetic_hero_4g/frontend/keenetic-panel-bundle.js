@@ -321,6 +321,7 @@ function navigateNikasShell(path, { captureSource = false } = {}) {
 const BUNDLED_PANEL_CSS = ":host { display:block; min-height:100%; color:var(--primary-text-color); --kp-green:#36b37e; --kp-yellow:#d8a400; --kp-red:#d94b4b; --kp-grey:#7f8c99; --kp-blue:var(--primary-color,#03a9f4); --kp-surface:var(--ha-card-background,var(--card-background-color,#fff)); --kp-border:color-mix(in srgb,var(--primary-text-color) 11%,transparent); --kp-muted:var(--secondary-text-color,#6b7280); }\n* { box-sizing:border-box; }\nbutton { font:inherit; }\n.shell { width:min(100%,1100px); margin:0 auto; padding:12px max(12px,env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }\n.app-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin:2px 2px 12px; }\n.eyebrow { font-size:11px; color:var(--kp-muted); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }\nh1 { font-size:23px; margin:3px 0 1px; line-height:1.15; }\n.subline { font-size:12px; color:var(--kp-muted); }\n.telemetry-chip { max-width:145px; display:flex; gap:6px; align-items:center; padding:7px 9px; border-radius:14px; font-size:11px; font-weight:700; background:color-mix(in srgb,var(--kp-grey) 10%,var(--kp-surface)); border:1px solid var(--kp-border); }\n.telemetry-chip ha-icon { --mdc-icon-size:17px; }\n.telemetry-chip.ok { color:var(--kp-green); background:color-mix(in srgb,var(--kp-green) 10%,var(--kp-surface)); }\n.telemetry-chip.warn { color:var(--kp-yellow); background:color-mix(in srgb,var(--kp-yellow) 10%,var(--kp-surface)); }\n.telemetry-chip.bad { color:var(--kp-red); background:color-mix(in srgb,var(--kp-red) 10%,var(--kp-surface)); }\n.view { display:grid; gap:10px; }\n.card { background:var(--kp-surface); border:1px solid var(--kp-border); border-radius:20px; box-shadow:0 3px 18px color-mix(in srgb,#000 7%,transparent); }\n.hero-card { padding:14px; }\n.hero-top { display:grid; grid-template-columns:1.15fr .85fr; gap:12px; align-items:end; }\n.label { display:block; color:var(--kp-muted); font-size:12px; font-weight:650; margin-bottom:2px; }\n.hero-value { display:flex; align-items:center; gap:7px; font-size:28px; font-weight:800; letter-spacing:-.02em; }\n.hero-value.ok { color:var(--kp-green); }\n.hero-value.bad { color:var(--kp-red); }\n.hero-value.unknown { color:var(--kp-grey); }\n.status-dot { width:10px; height:10px; border-radius:50%; background:currentColor; box-shadow:0 0 0 4px color-mix(in srgb,currentColor 12%,transparent); }\n.hero-top small { display:block; color:var(--kp-muted); font-size:10px; margin-top:2px; }\n.active-channel { text-align:right; }\n.active-channel > strong { font-size:24px; display:block; }\n.unknown-text { color:var(--kp-grey); }\n.rate-row { display:flex; justify-content:flex-end; gap:7px; font-size:10px; color:var(--kp-muted); margin-top:2px; }\n.network-map { margin-top:12px; padding:8px 8px 6px; border-radius:16px; background:color-mix(in srgb,var(--primary-text-color) 3%,transparent); display:grid; justify-items:center; }\n.node { display:flex; align-items:center; gap:5px; font-size:11px; font-weight:700; }\n.node ha-icon { --mdc-icon-size:16px; }\n.internet-node.ok { color:var(--kp-green); }\n.internet-node.bad { color:var(--kp-red); }\n.internet-node.unknown { color:var(--kp-grey); }\n.trunk { width:2px; height:8px; background:var(--kp-border); }\n.branches { position:relative; width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; }\n.branches:before { content:\"\"; position:absolute; top:0; left:25%; right:25%; height:2px; background:var(--kp-border); }\n.branch { padding-top:8px; display:grid; justify-items:center; gap:1px; color:var(--kp-grey); position:relative; }\n.branch .branch-line { position:absolute; top:0; width:2px; height:8px; background:var(--kp-border); }\n.branch ha-icon { --mdc-icon-size:17px; }\n.branch b { font-size:11px; }\n.branch small { font-size:9px; }\n.branch.active.ok { color:var(--kp-green); }\n.branch.active.warn { color:var(--kp-yellow); }\n.branch.active.bad { color:var(--kp-red); }\n.router-node { margin-top:5px; display:flex; align-items:center; gap:4px; color:var(--kp-muted); font-size:10px; }\n.router-node ha-icon { --mdc-icon-size:15px; }\n.integrity-banner { display:flex; gap:9px; align-items:center; padding:10px 12px; border-radius:16px; border:1px solid var(--kp-border); background:var(--kp-surface); }\n.integrity-banner ha-icon { --mdc-icon-size:22px; }\n.integrity-banner strong,.integrity-banner span { display:block; }\n.integrity-banner strong { font-size:13px; }\n.integrity-banner span { font-size:10px; color:var(--kp-muted); }\n.integrity-banner.bad ha-icon { color:var(--kp-red); }\n.integrity-banner.warn ha-icon { color:var(--kp-yellow); }\n.integrity-banner.unknown ha-icon { color:var(--kp-grey); }\n.wan-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }\n.channel-card { padding:12px; min-width:0; }\n.channel-card.selected { border-color:color-mix(in srgb,var(--kp-blue) 65%,var(--kp-border)); box-shadow:0 0 0 1px color-mix(in srgb,var(--kp-blue) 30%,transparent),0 4px 20px color-mix(in srgb,var(--kp-blue) 10%,transparent); }\n.card-title,.section-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; }\n.card-title > div,.section-heading > div { display:flex; align-items:center; gap:6px; min-width:0; }\n.card-title ha-icon,.section-heading ha-icon { --mdc-icon-size:19px; color:var(--kp-blue); }\n.card-title strong { font-size:13px; }\n.section-heading h2 { margin:0; font-size:17px; }\n.pill { display:inline-flex; align-items:center; gap:2px; white-space:nowrap; font-size:9px; border-radius:999px; padding:3px 6px; background:color-mix(in srgb,var(--kp-grey) 9%,transparent); color:var(--kp-grey); }\n.pill ha-icon { --mdc-icon-size:12px; color:currentColor; }\n.pill.ok { color:var(--kp-green); background:color-mix(in srgb,var(--kp-green) 10%,transparent); }\n.pill.warn { color:var(--kp-yellow); background:color-mix(in srgb,var(--kp-yellow) 10%,transparent); }\n.pill.bad { color:var(--kp-red); background:color-mix(in srgb,var(--kp-red) 10%,transparent); }\n.big-rates { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:10px 0 8px; }\n.big-rates span { min-width:0; font-size:12px; font-weight:750; }\n.big-rates small { display:block; font-size:8px; color:var(--kp-muted); }\n.mini-grid,.radio-grid,.detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }\n.radio-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin:7px 0; }\n.metric { min-width:0; border-radius:11px; padding:6px 7px; background:color-mix(in srgb,var(--primary-text-color) 3.5%,transparent); cursor:default; outline:none; }\n.metric:focus { box-shadow:0 0 0 2px var(--kp-blue); }\n.metric span,.metric strong,.metric small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }\n.metric span { font-size:8px; color:var(--kp-muted); }\n.metric strong { font-size:10.5px; margin-top:1px; }\n.metric small { font-size:8px; color:var(--kp-muted); }\n.metric-unknown strong { color:var(--kp-grey); font-weight:600; }\n.signal-summary { display:grid; grid-template-columns:auto 1fr; gap:0 5px; align-items:baseline; margin:8px 0 5px; }\n.signal-summary span { font-size:8px; color:var(--kp-muted); }\n.signal-summary strong { font-size:12px; }\n.signal-summary small { grid-column:1 / -1; font-size:9px; color:var(--kp-muted); }\n.signal-summary .ok,.signal-banner.ok strong { color:var(--kp-green); }\n.signal-summary .warn,.signal-banner.warn strong { color:var(--kp-yellow); }\n.signal-summary .bad,.signal-banner.bad strong { color:var(--kp-red); }\n.signal-summary .unknown,.signal-banner.unknown strong { color:var(--kp-grey); }\n.failover-strip { padding:12px; }\n.failover-main { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }\n.failover-main div,.reason { min-width:0; }\n.failover-main span,.reason span { display:block; font-size:9px; color:var(--kp-muted); }\n.failover-main strong,.reason strong { font-size:12px; display:block; }\n.failover-main small { color:var(--kp-muted); font-size:8px; }\n.reason { margin-top:7px; padding-top:7px; border-top:1px solid var(--kp-border); }\n.detail-card,.traffic-summary,.chart-card,.failover-hero,.event-card,.system-hero,.diagnostics-card,.diagnostic-actions { padding:14px; }\n.detail-grid { margin-top:10px; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }\n.detail-grid .metric { padding:9px; }\n.detail-grid .metric span { font-size:10px; }\n.detail-grid .metric strong { font-size:12px; }\n.signal-banner { margin-top:10px; border-radius:14px; padding:9px 10px; background:color-mix(in srgb,var(--kp-grey) 6%,transparent); }\n.signal-banner span,.signal-banner strong,.signal-banner small { display:block; }\n.signal-banner span { font-size:9px; color:var(--kp-muted); }\n.signal-banner strong { font-size:16px; }\n.signal-banner small { font-size:9px; color:var(--kp-muted); }\n.hint { margin:0 5px; color:var(--kp-muted); font-size:10px; }\n.period-switch { display:flex; gap:3px; }\n.period { border:1px solid var(--kp-border); background:transparent; color:var(--kp-muted); border-radius:999px; padding:4px 8px; font-size:10px; }\n.period.selected { background:color-mix(in srgb,var(--kp-blue) 14%,transparent); color:var(--kp-blue); border-color:color-mix(in srgb,var(--kp-blue) 40%,var(--kp-border)); }\n.traffic-totals { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }\n.traffic-totals > div { padding:10px; border-radius:14px; background:color-mix(in srgb,var(--primary-text-color) 3.5%,transparent); }\n.traffic-totals span,.traffic-totals strong,.traffic-totals small { display:block; }\n.traffic-totals span { font-size:9px; color:var(--kp-muted); }\n.traffic-totals strong { font-size:15px; margin:2px 0; }\n.traffic-totals small { font-size:9px; color:var(--kp-muted); }\n.live-rate { color:var(--kp-muted); font-size:10px; text-align:right; }\n.chart-wrap { margin-top:8px; }\n.chart-wrap svg { width:100%; height:auto; max-height:180px; }\n.axis { stroke:var(--kp-border); stroke-width:1; }\n.series { fill:none; stroke-width:3; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; }\n.series-0 { stroke:var(--kp-blue); }\n.series-1 { stroke:var(--kp-green); }\n.chart-legend { display:flex; gap:12px; align-items:center; font-size:9px; color:var(--kp-muted); }\n.chart-legend span { display:flex; align-items:center; gap:4px; }\n.chart-legend i { width:12px; height:3px; border-radius:3px; }\n.legend-0 { background:var(--kp-blue); }\n.legend-1 { background:var(--kp-green); }\n.chart-legend .scale { margin-left:auto; }\n.chart-empty { min-height:110px; display:flex; align-items:center; justify-content:center; gap:6px; color:var(--kp-muted); font-size:12px; }\n.failover-kpis { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }\n.failover-kpis > div { padding:10px; border-radius:14px; background:color-mix(in srgb,var(--primary-text-color) 3.5%,transparent); }\n.failover-kpis span,.failover-kpis strong,.failover-kpis small { display:block; }\n.failover-kpis span { color:var(--kp-muted); font-size:9px; }\n.failover-kpis strong { font-size:13px; }\n.failover-kpis small { color:var(--kp-muted); font-size:9px; }\n.event-list { margin-top:8px; }\n.event { display:grid; grid-template-columns:48px 1fr; gap:7px; padding:9px 0; border-top:1px solid var(--kp-border); }\n.event:first-child { border-top:0; }\n.event-time { font-weight:800; color:var(--kp-blue); font-size:12px; }\n.event strong,.event span { display:block; }\n.event strong { font-size:12px; }\n.event span { color:var(--kp-muted); font-size:9px; margin-top:2px; }\n.system-meta { display:flex; gap:8px; color:var(--kp-muted); font-size:10px; margin-top:5px; }\n.integrity-card { padding:13px; }\n.integrity-card > div { display:flex; gap:8px; align-items:center; }\n.integrity-card ha-icon { --mdc-icon-size:24px; }\n.integrity-card strong,.integrity-card span { display:block; }\n.integrity-card strong { font-size:14px; }\n.integrity-card span,.integrity-card > small { color:var(--kp-muted); font-size:9px; }\n.integrity-card.ok ha-icon { color:var(--kp-green); }\n.integrity-card.warn ha-icon { color:var(--kp-yellow); }\n.integrity-card.bad ha-icon { color:var(--kp-red); }\n.diag-list { margin-top:8px; }\n.diag-row { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:8px; padding:8px 0; border-top:1px solid var(--kp-border); outline:none; }\n.diag-row:first-child { border-top:0; }\n.diag-row > div:last-child { text-align:right; }\n.diag-row strong,.diag-row small,.diag-row span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }\n.diag-row strong { font-size:11px; }\n.diag-row small { font-size:8px; color:var(--kp-muted); }\n.source-tag { display:inline-block !important; width:max-content; margin-left:auto; padding:1px 5px; border-radius:999px; background:color-mix(in srgb,var(--kp-blue) 10%,transparent); color:var(--kp-blue); font-size:8px; }\n.diag-row.warn > div:last-child strong { color:var(--kp-yellow); }\n.diag-row.bad > div:last-child strong { color:var(--kp-red); }\n.diag-row.neutral > div:last-child strong { color:var(--kp-grey); }\n.diagnostic-actions { display:flex; justify-content:space-between; gap:10px; align-items:center; }\n.diagnostic-actions > div { display:flex; gap:8px; align-items:center; }\n.diagnostic-actions ha-icon { color:var(--kp-blue); }\n.diagnostic-actions strong,.diagnostic-actions span { display:block; }\n.diagnostic-actions strong { font-size:12px; }\n.diagnostic-actions span { font-size:9px; color:var(--kp-muted); }\n.diagnostic-actions button { border:1px solid var(--kp-border); background:color-mix(in srgb,var(--kp-blue) 10%,transparent); color:var(--kp-blue); border-radius:12px; padding:8px 10px; }\n.bottom-nav { position:fixed; left:50%; transform:translateX(-50%); bottom:max(8px,env(safe-area-inset-bottom)); width:min(calc(100% - 20px),520px); display:grid; grid-template-columns:repeat(5,1fr); padding:6px; gap:2px; background:color-mix(in srgb,var(--kp-surface) 92%,transparent); backdrop-filter:blur(18px); border:1px solid var(--kp-border); border-radius:20px; box-shadow:0 8px 28px color-mix(in srgb,#000 18%,transparent); z-index:10; }\n.bottom-nav button { border:0; background:transparent; color:var(--kp-muted); border-radius:14px; min-height:48px; display:grid; place-items:center; align-content:center; gap:1px; padding:4px 2px; }\n.bottom-nav button.active { color:var(--kp-blue); background:color-mix(in srgb,var(--kp-blue) 10%,transparent); }\n.bottom-nav ha-icon { --mdc-icon-size:21px; }\n.bottom-nav span { font-size:9px; font-weight:700; }\n.loading,.fatal { min-height:60vh; display:flex; align-items:center; justify-content:center; gap:8px; flex-direction:column; text-align:center; color:var(--kp-muted); }\n.fatal ha-icon { color:var(--kp-red); --mdc-icon-size:40px; }\n.fatal strong { color:var(--primary-text-color); }\n.fatal button { border:0; border-radius:12px; padding:8px 12px; background:var(--kp-blue); color:var(--text-primary-color,#fff); }\n.spin { animation:spin 1s linear infinite; }\n@keyframes spin { to { transform:rotate(360deg); } }\n.bad-text { color:var(--kp-red); }\n@media (min-width:760px) {\n  .view { grid-template-columns:repeat(2,minmax(0,1fr)); }\n  .overview .hero-card,.overview .integrity-banner,.overview .wan-pair,.overview .failover-strip,.traffic-summary,.failover-hero,.system-hero,.integrity-card,.diagnostic-actions,.hint { grid-column:1 / -1; }\n  .wan-pair { grid-template-columns:1fr 1fr; }\n  .detail-card,.chart-card,.event-card,.diagnostics-card { align-self:start; }\n  .detail-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }\n}\n@media (max-width:390px) {\n  .shell { padding-left:8px; padding-right:8px; }\n  .app-header { align-items:center; }\n  .telemetry-chip { max-width:118px; padding:6px 7px; }\n  .telemetry-chip span { font-size:9px; }\n  h1 { font-size:20px; }\n  .hero-value { font-size:24px; }\n  .wan-pair { gap:7px; }\n  .channel-card { padding:9px; }\n  .pill { max-width:76px; overflow:hidden; text-overflow:ellipsis; }\n}\n@media (max-width:340px) { .wan-pair { grid-template-columns:1fr; } }\n@media (prefers-reduced-motion:reduce) { .spin { animation:none; } }\n";
 const PANEL_VERSION = "1.0.2";
 const UNKNOWN = new Set(["unknown", "unavailable", "none", "null", ""]);
+const INTERNET_PROBE_MAX_AGE_MS = 90_000;
 
 const ROLE_LABELS = {
   internet_connectivity: "Интернет",
@@ -404,6 +405,10 @@ function numberOrNull(value) {
   if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
+}
+
+function rciStaleAfter(scanInterval) {
+  return Math.max(90, (Number(scanInterval) || 30) * 3);
 }
 
 function formatAgo(dateValue) {
@@ -580,18 +585,61 @@ class KeeneticHeroPanel extends HTMLElement {
   }
 
   _internet() {
-    const value = this._raw("internet_connectivity");
-    if (this._isUnknownState(value)) {
-      return { label: "Неизвестно", tone: "unknown", online: null };
+    if (!this._hass || this._hass.connected === false) {
+      return { reason: "ha_disconnected", label: "Нет связи с Home Assistant", tone: "unknown", online: null };
     }
-    const normalized = String(value).toLowerCase();
+    if (this._bootstrap && this._bootstrap === this._bootstrapBeforeReconnect) {
+      return { reason: "unknown", label: "Ожидается обновление", tone: "unknown", online: null };
+    }
+
+    const primary = this._internetEvidence(this._bootstrap?.internet_connectivity);
+    if (primary.online !== null || !this._bootstrap?.internet_connectivity_fallback) return primary;
+    const fallback = this._internetEvidence(this._bootstrap.internet_connectivity_fallback);
+    return fallback.online !== null || primary.reason === "unknown" ? fallback : primary;
+  }
+
+  _internetEvidence(sample) {
+    const unknown = { reason: "unknown", label: "Неизвестно", tone: "unknown", online: null };
+    if (!sample) return unknown;
+
+    let { state, reported_at: reportedAt } = sample;
+    // The entity feed carries changes but omits unchanged HA state reports.
+    // A newer change provides its own value and timestamp as a pair.
+    const live = this._hass.states?.[sample.entity_id];
+    if (Date.parse(live?.last_changed) > Date.parse(reportedAt)) {
+      state = live.state;
+      reportedAt = live.last_changed;
+    }
+    const result = { ...unknown, entityId: sample.entity_id, source: sample.source, reportedAt };
+    let maxAge = INTERNET_PROBE_MAX_AGE_MS;
+    if (sample.source === "rci") {
+      const telemetry = this._telemetry();
+      if (telemetry.reachability === "down") {
+        return { ...result, reason: "router_unreachable", label: telemetry.connectionLabel };
+      }
+      if (telemetry.stale) {
+        return { ...result, reason: "stale", label: "Данные устарели", tone: "warn" };
+      }
+      if (!telemetry.trusted) return result;
+      maxAge = rciStaleAfter(this._bootstrap?.telemetry?.scan_interval_seconds) * 1000;
+    } else if (sample.source !== "external_probe") {
+      return result;
+    }
+    if (this._isUnknownState(state)) return result;
+    const age = Date.now() - Date.parse(reportedAt);
+    if (!Number.isFinite(age) || age < 0) return result;
+    if (age > maxAge) {
+      return { ...result, reason: "stale", label: "Данные устарели", tone: "warn" };
+    }
+
+    const normalized = String(state).trim().toLowerCase();
     if (["on", "up", "true", "1", "connected"].includes(normalized)) {
-      return { label: "Онлайн", tone: "ok", online: true };
+      return { ...result, reason: "online", label: "Онлайн", tone: "ok", online: true };
     }
     if (["off", "down", "false", "0", "disconnected"].includes(normalized)) {
-      return { label: "Нет доступа", tone: "bad", online: false };
+      return { ...result, reason: "offline", label: "Нет доступа", tone: "bad", online: false };
     }
-    return { label: "Неизвестно", tone: "unknown", online: null };
+    return result;
   }
 
   _activeWan() {
@@ -605,7 +653,9 @@ class KeeneticHeroPanel extends HTMLElement {
 
   _telemetry() {
     const t = this._bootstrap?.telemetry || {};
-    const reportedConnection = this._bootstrapBackgroundError || this._hass?.connected === false
+    const disconnected = this._hass?.connected === false;
+    const awaitingReconnect = this._bootstrap && this._bootstrap === this._bootstrapBeforeReconnect;
+    const reportedConnection = this._bootstrapBackgroundError || disconnected || awaitingReconnect
       ? null
       : t.connection_available;
     const reachability = reportedConnection === true ? "up" : reportedConnection === false ? "down" : "unknown";
@@ -618,11 +668,19 @@ class KeeneticHeroPanel extends HTMLElement {
     const age = Number.isFinite(receivedAt)
       ? Math.max(0, (Date.now() - receivedAt) / 1000)
       : null;
-    const staleAfter = Math.max(90, (Number(t.scan_interval_seconds) || 30) * 3);
-    const stale = age !== null && (reachability === "down" || age > staleAfter);
+    const stale = age !== null && (reachability === "down" || age > rciStaleAfter(t.scan_interval_seconds));
     const freshness = age === null ? "unknown" : stale ? "stale" : "current";
     const freshnessLabel = { current: "Данные актуальны", stale: "Данные устарели", unknown: "Нет данных" }[freshness];
     const status = { reachability, connectionLabel, freshness, freshnessLabel, stale, age };
+    if (disconnected) {
+      return {
+        ...status,
+        trusted: false,
+        tone: "unknown",
+        label: "Нет связи с Home Assistant",
+        detail: age === null ? "Нет данных RCI" : `Последние данные получены ${formatAgo(receivedAt)}`,
+      };
+    }
     if (reachability === "down") {
       return {
         ...status,
@@ -1065,14 +1123,18 @@ class KeeneticHeroPanel extends HTMLElement {
   }
 
   _diagnosticRow(role) {
-    const entityId = this._entityId(role);
-    const state = this._stateObj(role);
+    const internet = role === "internet_connectivity" ? this._internet() : null;
+    const entityId = internet?.entityId || this._entityId(role);
+    const state = internet ? null : this._stateObj(role);
     const raw = state?.state;
     const status = !entityId ? "missing" : raw === "unavailable" ? "unavailable" : raw === "unknown" ? "unknown" : "ok";
-    const tone = status === "ok" ? "ok" : status === "missing" ? "neutral" : status === "unknown" ? "warn" : "bad";
+    const tone = internet?.tone || (status === "ok" ? "ok" : status === "missing" ? "neutral" : status === "unknown" ? "warn" : "bad");
+    const source = SOURCE_LABELS[internet?.source] || this._source(role);
+    const value = internet?.label || (state ? this._display(role) : "Нет источника");
+    const timestamp = internet ? internet.reportedAt : state?.last_updated;
     return `<div class="diag-row ${tone}" ${entityId ? `data-entity="${esc(entityId)}" tabindex="0"` : ""}>
       <div><strong>${esc(ROLE_LABELS[role] || role)}</strong><small>${esc(entityId || "Источник не найден")}</small></div>
-      <div><span class="source-tag">${esc(this._source(role))}</span><strong>${esc(state ? this._display(role) : "Нет источника")}</strong><small>${state ? esc(formatAgo(state.last_updated)) : ""}</small></div>
+      <div><span class="source-tag">${esc(source)}</span><strong>${esc(value)}</strong><small>${timestamp ? esc(formatAgo(timestamp)) : ""}</small></div>
     </div>`;
   }
 
@@ -3012,7 +3074,9 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
   };
 
   CORE_COMPONENT_V075.prototype._maybeRefreshIndicatorV075 = function () {
-    const interval = Math.max(1, Number(this._bootstrap?.telemetry?.scan_interval_seconds || 30)) * 1000;
+    if (this._hass?.connected === false) return;
+    const scanInterval = Math.max(1, Number(this._bootstrap?.telemetry?.scan_interval_seconds || 30));
+    const interval = (this._entityId("internet_connectivity") ? Math.min(scanInterval, 30) : scanInterval) * 1000;
     const now = Date.now();
     if (this._bootstrapLoading || now < Number(this._nextIndicatorRefreshV075 || 0)) return;
     this._nextIndicatorRefreshV075 = now + interval;
@@ -3037,6 +3101,10 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
       configurable: true,
       enumerable: hassDescriptorV075.enumerable,
       set(value) {
+        if (this._hass?.connected === false && value?.connected === true) {
+          this._bootstrapBeforeReconnect = this._bootstrap;
+          this._nextIndicatorRefreshV075 = 0;
+        }
         if (!this._stableMountedV075) {
           hassDescriptorV075.set.call(this, value);
           return;
@@ -3239,7 +3307,11 @@ function k100Metric(panel,role,icon,label,value,wide=""){const id=role?panel._en
 function k100Overview(panel){
   const internet=panel._internet();const telemetry=panel._telemetry();const active=panel._activeWan();
   const activeName=active==="ethernet"?"Ethernet":active==="lte"?"4G LTE":"Канал не определён";
-  const heroTitle=internet.online===true?"Интернет работает":internet.online===false?"Нет подключения":"Состояние неизвестно";
+  const heroTitle = {
+    ha_disconnected: "Нет связи с HA",
+    stale: "Данные устарели",
+  }[internet.reason] ?? (internet.online === true ? "Интернет работает" : internet.online === false ? "Нет подключения" : "Состояние неизвестно");
+  const alertLabel = telemetry.reachability === "down" ? telemetry.connectionLabel : telemetry.label;
   const ping=active==="lte"?"lte_ping":active==="ethernet"?"ethernet_ping":null;
   const loss=active==="lte"?"lte_packet_loss":active==="ethernet"?"ethernet_packet_loss":null;
   const rx=active==="lte"?"lte_rx_mbps":active==="ethernet"?"ethernet_rx_mbps":null;
@@ -3265,7 +3337,7 @@ function k100Overview(panel){
         ${k100Metric(panel,uptime,"mdi:clock-outline","Uptime",active?panel._display(uptime,"—"):"—")}
       </div>
     </article>
-    <div class="k100-alert ${telemetry.trusted?"hidden":telemetry.tone}"><ha-icon icon="mdi:alert-circle-outline"></ha-icon><div><strong>${k100Esc(telemetry.label)}</strong><span>${k100Esc(telemetry.detail)}</span></div></div>
+    <div class="k100-alert ${telemetry.trusted?"hidden":telemetry.tone}"><ha-icon icon="mdi:alert-circle-outline"></ha-icon><div><strong>${k100Esc(alertLabel)}</strong><span>${k100Esc(telemetry.detail)}</span></div></div>
   </section>`;
 }
 
@@ -3277,7 +3349,8 @@ function k100InstallCore(){
     connect.apply(this, args);
     this._refreshTimer = window.setInterval(() => {
       // Freshness can expire even if Home Assistant sends no new state.
-      if (k100DispatchTelemetry(this)) this._scheduleRender();
+      const telemetryChanged = k100DispatchTelemetry(this);
+      if (telemetryChanged || this._internet().reason !== this._k100InternetReason) this._scheduleRender();
       this._maybeRefreshIndicatorV075();
     }, K100_STATUS_TICK_MS);
   };
@@ -3288,6 +3361,7 @@ function k100InstallCore(){
     const result = oldRender.apply(this, args);
     k100InstallStyles(this.shadowRoot);
     k100DispatchTelemetry(this);
+    this._k100InternetReason = this._internet().reason;
     k100PulseFlow(this);
     return result;
   };

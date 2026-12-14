@@ -365,7 +365,9 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
   };
 
   CORE_COMPONENT_V075.prototype._maybeRefreshIndicatorV075 = function () {
-    const interval = Math.max(1, Number(this._bootstrap?.telemetry?.scan_interval_seconds || 30)) * 1000;
+    if (this._hass?.connected === false) return;
+    const scanInterval = Math.max(1, Number(this._bootstrap?.telemetry?.scan_interval_seconds || 30));
+    const interval = (this._entityId("internet_connectivity") ? Math.min(scanInterval, 30) : scanInterval) * 1000;
     const now = Date.now();
     if (this._bootstrapLoading || now < Number(this._nextIndicatorRefreshV075 || 0)) return;
     this._nextIndicatorRefreshV075 = now + interval;
@@ -390,6 +392,10 @@ if (CORE_COMPONENT_V075 && !CORE_COMPONENT_V075.prototype.__nikaStableDomV075) {
       configurable: true,
       enumerable: hassDescriptorV075.enumerable,
       set(value) {
+        if (this._hass?.connected === false && value?.connected === true) {
+          this._bootstrapBeforeReconnect = this._bootstrap;
+          this._nextIndicatorRefreshV075 = 0;
+        }
         if (!this._stableMountedV075) {
           hassDescriptorV075.set.call(this, value);
           return;

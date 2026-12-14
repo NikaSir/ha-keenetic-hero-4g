@@ -85,3 +85,10 @@ These are not manufactured by the panel. They are optional compatibility inputs 
 There is no fallback from missing data to `0`, `off`, `down`, or another apparently normal/abnormal value.
 
 The independent Internet probe and router telemetry intentionally remain separate facts. A failed router telemetry update does not prove that Internet is down, and an Internet probe failure does not by itself prove that a specific WAN interface is down.
+
+## Internet connectivity in the native panel
+
+- On NikaS, `binary_sensor.1_1_1_1` comes from Home Assistant's Ping (ICMP) integration and checks `1.1.1.1` from the Home Assistant host. The default probe interval is 30 seconds. A current `off` means the target did not answer the latest check.
+- Authenticated WebSocket bootstrap and refresh return the state with its server-side `last_reported`, including reports that repeat the previous value. While the role is mapped, the background refresh interval is capped at 30 seconds. The panel accepts external reports up to 90 seconds old. A newer entity state change can take effect immediately with its own `last_changed` timestamp. Missing, invalid and unavailable readings leave the status unknown. The registration fallback and the browser cache carry no Internet probe evidence.
+- If an integration-owned Internet sensor is introduced, its own report and the core RCI telemetry must both be current. The RCI freshness limit is the greater of 90 seconds and three scan intervals. A current independent probe can establish Internet connectivity when the primary RCI status is unconfirmed. NDMS2 reachability, WAN link state and per-WAN diagnostics do not establish this status.
+- When the Home Assistant connection drops, the panel stops confirming the Internet status and waits for a new bootstrap after reconnecting.

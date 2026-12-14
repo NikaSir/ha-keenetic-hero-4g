@@ -1,5 +1,6 @@
 const PANEL_VERSION = "1.0.2";
 const UNKNOWN = new Set(["unknown", "unavailable", "none", "null", ""]);
+const INTERNET_PROBE_MAX_AGE_MS = 90_000;
 
 const ROLE_LABELS = {
   internet_connectivity: "Интернет",
@@ -83,6 +84,10 @@ function numberOrNull(value) {
   if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
+}
+
+function rciStaleAfter(scanInterval) {
+  return Math.max(90, (Number(scanInterval) || 30) * 3);
 }
 
 function formatAgo(dateValue) {
@@ -259,18 +264,61 @@ class KeeneticHeroPanel extends HTMLElement {
   }
 
   _internet() {
-    const value = this._raw("internet_connectivity");
-    if (this._isUnknownState(value)) {
-      return { label: "Неизвестно", tone: "unknown", online: null };
+    if (!this._hass || this._hass.connected === false) {
+      return { reason: "ha_disconnected", label: "Нет связи с Home Assistant", tone: "unknown", online: null };
     }
-    const normalized = String(value).toLowerCase();
+    if (this._bootstrap && this._bootstrap === this._bootstrapBeforeReconnect) {
+      return { reason: "unknown", label: "Ожидается обновление", tone: "unknown", online: null };
+    }
+
+    const primary = this._internetEvidence(this._bootstrap?.internet_connectivity);
+    if (primary.online !== null || !this._bootstrap?.internet_connectivity_fallback) return primary;
+    const fallback = this._internetEvidence(this._bootstrap.internet_connectivity_fallback);
+    return fallback.online !== null || primary.reason === "unknown" ? fallback : primary;
+  }
+
+  _internetEvidence(sample) {
+    const unknown = { reason: "unknown", label: "Неизвестно", tone: "unknown", online: null };
+    if (!sample) return unknown;
+
+    let { state, reported_at: reportedAt } = sample;
+    // The entity feed carries changes but omits unchanged HA state reports.
+    // A newer change provides its own value and timestamp as a pair.
+    const live = this._hass.states?.[sample.entity_id];
+    if (Date.parse(live?.last_changed) > Date.parse(reportedAt)) {
+      state = live.state;
+      reportedAt = live.last_changed;
+    }
+    const result = { ...unknown, entityId: sample.entity_id, source: sample.source, reportedAt };
+    let maxAge = INTERNET_PROBE_MAX_AGE_MS;
+    if (sample.source === "rci") {
+      const telemetry = this._telemetry();
+      if (telemetry.reachability === "down") {
+        return { ...result, reason: "router_unreachable", label: telemetry.connectionLabel };
+      }
+      if (telemetry.stale) {
+        return { ...result, reason: "stale", label: "Данные устарели", tone: "warn" };
+      }
+      if (!telemetry.trusted) return result;
+      maxAge = rciStaleAfter(this._bootstrap?.telemetry?.scan_interval_seconds) * 1000;
+    } else if (sample.source !== "external_probe") {
+      return result;
+    }
+    if (this._isUnknownState(state)) return result;
+    const age = Date.now() - Date.parse(reportedAt);
+    if (!Number.isFinite(age) || age < 0) return result;
+    if (age > maxAge) {
+      return { ...result, reason: "stale", label: "Данные устарели", tone: "warn" };
+    }
+
+    const normalized = String(state).trim().toLowerCase();
     if (["on", "up", "true", "1", "connected"].includes(normalized)) {
-      return { label: "Онлайн", tone: "ok", online: true };
+      return { ...result, reason: "online", label: "Онлайн", tone: "ok", online: true };
     }
     if (["off", "down", "false", "0", "disconnected"].includes(normalized)) {
-      return { label: "Нет доступа", tone: "bad", online: false };
+      return { ...result, reason: "offline", label: "Нет доступа", tone: "bad", online: false };
     }
-    return { label: "Неизвестно", tone: "unknown", online: null };
+    return result;
   }
 
   _activeWan() {
@@ -284,7 +332,9 @@ class KeeneticHeroPanel extends HTMLElement {
 
   _telemetry() {
     const t = this._bootstrap?.telemetry || {};
-    const reportedConnection = this._bootstrapBackgroundError || this._hass?.connected === false
+    const disconnected = this._hass?.connected === false;
+    const awaitingReconnect = this._bootstrap && this._bootstrap === this._bootstrapBeforeReconnect;
+    const reportedConnection = this._bootstrapBackgroundError || disconnected || awaitingReconnect
       ? null
       : t.connection_available;
     const reachability = reportedConnection === true ? "up" : reportedConnection === false ? "down" : "unknown";
@@ -297,11 +347,19 @@ class KeeneticHeroPanel extends HTMLElement {
     const age = Number.isFinite(receivedAt)
       ? Math.max(0, (Date.now() - receivedAt) / 1000)
       : null;
-    const staleAfter = Math.max(90, (Number(t.scan_interval_seconds) || 30) * 3);
-    const stale = age !== null && (reachability === "down" || age > staleAfter);
+    const stale = age !== null && (reachability === "down" || age > rciStaleAfter(t.scan_interval_seconds));
     const freshness = age === null ? "unknown" : stale ? "stale" : "current";
     const freshnessLabel = { current: "Данные актуальны", stale: "Данные устарели", unknown: "Нет данных" }[freshness];
     const status = { reachability, connectionLabel, freshness, freshnessLabel, stale, age };
+    if (disconnected) {
+      return {
+        ...status,
+        trusted: false,
+        tone: "unknown",
+        label: "Нет связи с Home Assistant",
+        detail: age === null ? "Нет данных RCI" : `Последние данные получены ${formatAgo(receivedAt)}`,
+      };
+    }
     if (reachability === "down") {
       return {
         ...status,
@@ -744,14 +802,18 @@ class KeeneticHeroPanel extends HTMLElement {
   }
 
   _diagnosticRow(role) {
-    const entityId = this._entityId(role);
-    const state = this._stateObj(role);
+    const internet = role === "internet_connectivity" ? this._internet() : null;
+    const entityId = internet?.entityId || this._entityId(role);
+    const state = internet ? null : this._stateObj(role);
     const raw = state?.state;
     const status = !entityId ? "missing" : raw === "unavailable" ? "unavailable" : raw === "unknown" ? "unknown" : "ok";
-    const tone = status === "ok" ? "ok" : status === "missing" ? "neutral" : status === "unknown" ? "warn" : "bad";
+    const tone = internet?.tone || (status === "ok" ? "ok" : status === "missing" ? "neutral" : status === "unknown" ? "warn" : "bad");
+    const source = SOURCE_LABELS[internet?.source] || this._source(role);
+    const value = internet?.label || (state ? this._display(role) : "Нет источника");
+    const timestamp = internet ? internet.reportedAt : state?.last_updated;
     return `<div class="diag-row ${tone}" ${entityId ? `data-entity="${esc(entityId)}" tabindex="0"` : ""}>
       <div><strong>${esc(ROLE_LABELS[role] || role)}</strong><small>${esc(entityId || "Источник не найден")}</small></div>
-      <div><span class="source-tag">${esc(this._source(role))}</span><strong>${esc(state ? this._display(role) : "Нет источника")}</strong><small>${state ? esc(formatAgo(state.last_updated)) : ""}</small></div>
+      <div><span class="source-tag">${esc(source)}</span><strong>${esc(value)}</strong><small>${timestamp ? esc(formatAgo(timestamp)) : ""}</small></div>
     </div>`;
   }
 
