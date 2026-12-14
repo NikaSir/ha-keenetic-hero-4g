@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from . import panel as _panel
 
 FRONTEND_UI_VERSION = "1.0.20"
-FRONTEND_CACHE_KEY = "1.0.20"
+FRONTEND_CACHE_KEY = "1.0.20-internet-freshness"
 FRONTEND_COMPONENT_SLUG = "v100"
 
 

@@ -184,7 +184,11 @@ function k100Metric(panel,role,icon,label,value,wide=""){const id=role?panel._en
 function k100Overview(panel){
   const internet=panel._internet();const telemetry=panel._telemetry();const active=panel._activeWan();
   const activeName=active==="ethernet"?"Ethernet":active==="lte"?"4G LTE":"Канал не определён";
-  const heroTitle=internet.online===true?"Интернет работает":internet.online===false?"Нет подключения":"Состояние неизвестно";
+  const heroTitle = {
+    ha_disconnected: "Нет связи с HA",
+    stale: "Данные устарели",
+  }[internet.reason] ?? (internet.online === true ? "Интернет работает" : internet.online === false ? "Нет подключения" : "Состояние неизвестно");
+  const alertLabel = telemetry.reachability === "down" ? telemetry.connectionLabel : telemetry.label;
   const ping=active==="lte"?"lte_ping":active==="ethernet"?"ethernet_ping":null;
   const loss=active==="lte"?"lte_packet_loss":active==="ethernet"?"ethernet_packet_loss":null;
   const rx=active==="lte"?"lte_rx_mbps":active==="ethernet"?"ethernet_rx_mbps":null;
@@ -210,7 +214,7 @@ function k100Overview(panel){
         ${k100Metric(panel,uptime,"mdi:clock-outline","Uptime",active?panel._display(uptime,"—"):"—")}
       </div>
     </article>
-    <div class="k100-alert ${telemetry.trusted?"hidden":telemetry.tone}"><ha-icon icon="mdi:alert-circle-outline"></ha-icon><div><strong>${k100Esc(telemetry.label)}</strong><span>${k100Esc(telemetry.detail)}</span></div></div>
+    <div class="k100-alert ${telemetry.trusted?"hidden":telemetry.tone}"><ha-icon icon="mdi:alert-circle-outline"></ha-icon><div><strong>${k100Esc(alertLabel)}</strong><span>${k100Esc(telemetry.detail)}</span></div></div>
   </section>`;
 }
 
@@ -222,7 +226,8 @@ function k100InstallCore(){
     connect.apply(this, args);
     this._refreshTimer = window.setInterval(() => {
       // Freshness can expire even if Home Assistant sends no new state.
-      if (k100DispatchTelemetry(this)) this._scheduleRender();
+      const telemetryChanged = k100DispatchTelemetry(this);
+      if (telemetryChanged || this._internet().reason !== this._k100InternetReason) this._scheduleRender();
       this._maybeRefreshIndicatorV075();
     }, K100_STATUS_TICK_MS);
   };
@@ -233,6 +238,7 @@ function k100InstallCore(){
     const result = oldRender.apply(this, args);
     k100InstallStyles(this.shadowRoot);
     k100DispatchTelemetry(this);
+    this._k100InternetReason = this._internet().reason;
     k100PulseFlow(this);
     return result;
   };

@@ -58,11 +58,16 @@ def _load_refresh_handler(events: list[str]):
         events.append("payload")
         return {"telemetry": {"last_update_success": True}}
 
+    def add_internet_connectivity(_hass, _connection, bootstrap):
+        events.append("internet_connectivity")
+        bootstrap["internet_connectivity"] = {"state": "on"}
+
     namespace = {
         "Any": object,
         "HomeAssistant": object,
         "KeeneticCoordinator": _Coordinator,
         "_bootstrap_payload": payload,
+        "_add_internet_connectivity": add_internet_connectivity,
     }
     exec(compile(module, str(PANEL_SOURCE), "exec"), namespace)
     return namespace["websocket_panel_refresh"]
@@ -103,10 +108,16 @@ class PanelManualRefreshTests(unittest.TestCase):
             )
         )
 
-        self.assertEqual(events, ["refresh", "payload"])
+        self.assertEqual(events, ["refresh", "payload", "internet_connectivity"])
         self.assertEqual(
             connection.result,
-            (17, {"telemetry": {"last_update_success": True}}),
+            (
+                17,
+                {
+                    "telemetry": {"last_update_success": True},
+                    "internet_connectivity": {"state": "on"},
+                },
+            ),
         )
         self.assertIsNone(connection.error)
 

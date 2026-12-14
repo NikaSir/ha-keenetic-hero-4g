@@ -6,6 +6,7 @@ from typing import Any
 
 import voluptuous as vol
 
+from homeassistant.auth.permissions.const import POLICY_READ
 from homeassistant.components import frontend, panel_custom, websocket_api
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
@@ -205,6 +206,44 @@ def _latest_rci_state_update(
     return latest.isoformat() if latest is not None else None
 
 
+def _internet_connectivity_snapshot(
+    hass: HomeAssistant, entity_id: str, source: str
+) -> dict[str, Any]:
+    """Keep the probe value and report time from the same HA state object."""
+    state = hass.states.get(entity_id)
+    reported_at = getattr(state, "last_reported", None)
+    return {
+        "entity_id": entity_id,
+        "source": source,
+        "state": state.state if state is not None else None,
+        "reported_at": reported_at.isoformat() if reported_at is not None else None,
+    }
+
+
+def _add_internet_connectivity(
+    hass: HomeAssistant,
+    connection: websocket_api.ActiveConnection,
+    payload: dict[str, Any],
+) -> None:
+    """Include live evidence only for users who can read the source entity."""
+    role = "internet_connectivity"
+    entity_id = payload["entities"].get(role)
+    source = payload["sources"].get(role)
+    can_read = connection.user.permissions.check_entity
+    payload[role] = (
+        _internet_connectivity_snapshot(hass, entity_id, source)
+        if entity_id and source in ("external_probe", "rci") and can_read(entity_id, POLICY_READ)
+        else None
+    )
+    if source == "rci":
+        for fallback_id, fallback_source in LEGACY_ENTITY_CANDIDATES[role]:
+            if can_read(fallback_id, POLICY_READ):
+                fallback = _internet_connectivity_snapshot(hass, fallback_id, fallback_source)
+                if fallback["state"] is not None:
+                    payload["internet_connectivity_fallback"] = fallback
+                    break
+
+
 def _bootstrap_payload(hass: HomeAssistant, entry: ConfigEntry) -> dict[str, Any]:
     coordinator: KeeneticCoordinator = entry.runtime_data
     entity_map, source_map = _resolve_integration_entities(hass, entry)
@@ -302,7 +341,9 @@ def websocket_panel_bootstrap(
         )
         return
 
-    connection.send_result(msg["id"], _bootstrap_payload(hass, entry))
+    payload = _bootstrap_payload(hass, entry)
+    _add_internet_connectivity(hass, connection, payload)
+    connection.send_result(msg["id"], payload)
 
 
 @websocket_api.websocket_command(
@@ -332,7 +373,9 @@ async def websocket_panel_refresh(
 
     coordinator: KeeneticCoordinator = entry.runtime_data
     await coordinator.async_refresh()
-    connection.send_result(msg["id"], _bootstrap_payload(hass, entry))
+    payload = _bootstrap_payload(hass, entry)
+    _add_internet_connectivity(hass, connection, payload)
+    connection.send_result(msg["id"], payload)
 
 
 async def async_register_native_panel(

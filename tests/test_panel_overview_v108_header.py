@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "tests/overview_v108_markup_harness.mjs"
+INTERNET_STATUS_HARNESS = ROOT / "tests/internet_status_harness.mjs"
 CONTRACT = ROOT / "custom_components/keenetic_hero_4g/panel_contract.json"
 
 
@@ -16,15 +17,21 @@ class PanelOverviewV108HeaderTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
 
-    def test_overview_controls_and_flow_use_the_persistent_header(self) -> None:
+    def run_harness(self, harness: Path) -> None:
         result = subprocess.run(
-            ["node", str(HARNESS)],
+            ["node", str(harness)],
             cwd=ROOT,
             capture_output=True,
             text=True,
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_overview_controls_and_flow_use_the_persistent_header(self) -> None:
+        self.run_harness(HARNESS)
+
+    def test_overview_internet_status_uses_current_evidence(self) -> None:
+        self.run_harness(INTERNET_STATUS_HARNESS)
 
     def test_overview_declares_traffic_action_and_view_preferences(self) -> None:
         overview = self.contract["view_patterns"]["overview"]
