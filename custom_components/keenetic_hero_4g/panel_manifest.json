@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "panel": "keenetic",
-  "panel_version": "1.0.20",
+  "panel_version": "1.0.21",
   "route": "/dashboard-keenetic",
   "entry_module": "keenetic-panel-bundle.js",
   "web_component": "keenetic-hero-app-panel-v100",
@@ -60,13 +60,13 @@
   "assets": [
     {
       "path": "frontend/assets/keenetic-hero-room-v064.webp",
-      "url": "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.20",
+      "url": "/keenetic_hero_4g_static/assets/keenetic-hero-room-v064.webp?v=1.0.21",
       "role": "legacy_overview_background",
       "format": "webp"
     },
     {
       "path": "frontend/assets/keenetic-hero-router-v086.webp",
-      "url": "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.20",
+      "url": "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.21",
       "role": "overview_router_thumbnail",
       "format": "webp"
     }

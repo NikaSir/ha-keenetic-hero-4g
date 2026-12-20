@@ -31,7 +31,7 @@ class PanelRouterBaselineV100Tests(unittest.TestCase):
         self.assertEqual(router["path"], "frontend/assets/keenetic-hero-router-v086.webp")
         self.assertEqual(
             router["url"],
-            "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.20",
+            "/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=1.0.21",
         )
 
     def test_thumbnail_keeps_the_complete_router_in_view(self) -> None:
@@ -43,7 +43,7 @@ class PanelRouterBaselineV100Tests(unittest.TestCase):
         self.assertNotIn("router.src =", self.source)
 
     def test_delivery_component_is_current(self) -> None:
-        self.assertIn('const K100_VERSION = "1.0.20";', self.source)
+        self.assertIn('const K100_VERSION = "1.0.21";', self.source)
         self.assertIn('customElements.define("keenetic-hero-app-panel-v100"', self.source)
         self.assertIn(
             "// BEGIN custom_components/keenetic_hero_4g/frontend/keenetic-app-v100.js",

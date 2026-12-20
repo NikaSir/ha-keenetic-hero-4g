@@ -1,3 +1,10 @@
+## 1.0.0-beta076 / UI 1.0.21 — 2026-12-20
+
+- Packages the Internet-status freshness correction already accepted in PR #117. Cached online/offline states no longer represent current connectivity when the Home Assistant connection or evidence is stale.
+- Distinguishes loss of Home Assistant connectivity, stale evidence, and unavailable router telemetry. Independent authorized Ping evidence can remain valid when RCI is unavailable.
+- Synchronizes the integration/UI versions and asset cache keys; preserves the panel layout and the read-only router behavior.
+- Candidate only: GitHub prerelease publication and target-device acceptance remain separate explicit steps.
+
 ## 1.0.0-beta075 / UI 1.0.20 — 2026-12-13
 
 - Uses the Home Assistant glyph and wordmark in the wide header. The wordmark is black in the light theme and white in the dark theme.

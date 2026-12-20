@@ -58,10 +58,17 @@ See `docs/HACS_MIGRATION.md` for the one-time transition from the current manual
 - Delivery uses the standard GitHub source archive. `hacs.json` does not require a separately uploaded ZIP asset.
 - **Target Home Assistant installation and device acceptance remain unverified.** A published beta and green CI are not evidence of a successful installed update.
 
+## Current release candidate — 2026-12-20
+
+- Last published prerelease: [`1.0.0-beta075`](https://github.com/NikaSir/ha-keenetic-hero-4g/releases/tag/1.0.0-beta075), source `c611460382773d3918edc213ac73b2b1998e61d9`.
+- PR [#117](https://github.com/NikaSir/ha-keenetic-hero-4g/pull/117) was merged to `main` at `e1628f4c78518f1054dd765d6f92a5d466950d8c` after that tag. It corrects Internet status freshness; the published tag remains unchanged.
+- Prepared candidate: `1.0.0-beta076` / UI `1.0.21`. Publication requires approval, a reviewed merge commit, green CI on that commit and version-consistent source. No claim of publication or installation is made here.
+- Acceptance includes fresh online/offline evidence, stale/unknown evidence, HA disconnect/reconnect, independent Ping during RCI failure, and unchanged geometry in both themes. Use synthetic fixtures for disruptive connectivity scenarios; do not interrupt the household network for acceptance without separate authorization.
+
 ## Beta acceptance in Home Assistant
 
 1. Open this custom Integration repository in HACS and enable beta/prerelease versions in its version selection.
-2. Confirm the selected version is `1.0.0-b067`, install it, and restart Home Assistant as required.
+2. Confirm that the selected version is the explicitly approved, published candidate; install it and restart Home Assistant as required.
 3. Confirm the loaded integration version and panel UI version against the selected release; reopen the panel from a cold client/cache.
 4. Verify the fixed header and bottom menu, device selectors, black Refresh button and completion feedback, scrolling, pinch zoom and reset. Verify telemetry updates without a full panel redraw.
 5. Record the installed version, Home Assistant/HACS versions, device/client, checks performed and any errors. Do not mark acceptance complete without this evidence.
