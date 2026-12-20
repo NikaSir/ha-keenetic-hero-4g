@@ -1,0 +1,484 @@
+{
+  "schema": "nikas-branch-archive-v1",
+  "repository": "NikaSir/ha-keenetic-hero-4g",
+  "created_date": "2026-12-20",
+  "group": "B",
+  "archive_branch": "archive/group-b-2026-12-20",
+  "warning": "Архив исходных Git-коммитов. Не сливать с main. Не удалять без независимого git bundle.",
+  "branches": [
+    {
+      "name": "chore/immutable-release-tags-v4",
+      "sha": "369583983095d7ff1c4f11ad9b6c53f17f416da2",
+      "merged_pr": 25,
+      "squash_merge_sha": "45a3279808c5cff1ef93a3bcdde00b38ac57ecc2"
+    },
+    {
+      "name": "chore/mit-license",
+      "sha": "081e913cac744c6fa755e91eefbba69d9a80b26a",
+      "merged_pr": 4,
+      "squash_merge_sha": "3dfc5a2a12e13f5d53088ec4259337d577e600a6"
+    },
+    {
+      "name": "chore/nikas-brand-refresh-20260902",
+      "sha": "ad4cc1db0c1de4d44116aea2bfe7d76b649db1b7",
+      "merged_pr": 90,
+      "squash_merge_sha": "43639e0f9a91ba2eccc8998059e2945f2285314c"
+    },
+    {
+      "name": "ci/enforce-self-contained-frontend",
+      "sha": "d51c5d84c624bc49b76d49f29889818dea50c255",
+      "merged_pr": 16,
+      "squash_merge_sha": "a634ec2ded7c3ca5a9fb03465e179aeca14d70da"
+    },
+    {
+      "name": "codex/beta-unified-header-20260914",
+      "sha": "13bbad267549b8c39b7e62b17e4f52e214160b1b",
+      "merged_pr": 102,
+      "squash_merge_sha": "5058a8e2c233109aca06117f14b0af5e50c0b5ea"
+    },
+    {
+      "name": "codex/hierarchical-title-navigation",
+      "sha": "19950d35194f27c0ced134e3aa8fb15b89c22ae9",
+      "merged_pr": 96,
+      "squash_merge_sha": "a7549e4dc1429a84849defbdf69d936cc8dc5195"
+    },
+    {
+      "name": "codex/overview-v108-vacuum-header",
+      "sha": "dd30be751ad3e0ba39c41943b6fb14faa53a092a",
+      "merged_pr": 97,
+      "squash_merge_sha": "ad62c4f2549bb62991bde9698138db86e69021f9"
+    },
+    {
+      "name": "codex/overview-v109-header-contract",
+      "sha": "c5e3f3b7707cbcd3426b99981c5e83ee2b08e71f",
+      "merged_pr": 98,
+      "squash_merge_sha": "7370ec764a8a1d84e70583b7daca82322cc919d8"
+    },
+    {
+      "name": "codex/overview-v110-dark-status-surfaces",
+      "sha": "7a7d97ef4e2fa8666427d431b7d482cd9ffaf94b",
+      "merged_pr": 99,
+      "squash_merge_sha": "99ea9ec2dff881c21a2f88244e45bb460c8805f6"
+    },
+    {
+      "name": "codex/pin-standard-documents-20260913",
+      "sha": "81de826621a299978d4ccba38ad57ef89b52b7a6",
+      "merged_pr": 95,
+      "squash_merge_sha": "f5c2cb7a74d58559004c5056b51974eb2c5a1c2d"
+    },
+    {
+      "name": "codex/refresh-success-check",
+      "sha": "c5f4b0dd90e75e3045d022e3241b5e6a5e19e13a",
+      "merged_pr": 100,
+      "squash_merge_sha": "40668e90b71484baba2dd2279aa1281e2be3cd8c"
+    },
+    {
+      "name": "codex/unified-header-v23-20260914",
+      "sha": "6bc9b5c24913d4b4b49a9ab2a7238404e40050db",
+      "merged_pr": 101,
+      "squash_merge_sha": "1070910581042fb2e4fbbd19b238fa1820d47dd0"
+    },
+    {
+      "name": "docs/nikas-ui-standard-v1.5",
+      "sha": "fbc97e0b0971dafd65054a76d68fc38399ece035",
+      "merged_pr": 63,
+      "squash_merge_sha": "ebb998bc86f921087cdc346d9d59b41ee46c335e"
+    },
+    {
+      "name": "docs/specialized-panel-shell-v1",
+      "sha": "919f43ce7972b4f5f757d34e75cfb8f7c7158db2",
+      "merged_pr": 50,
+      "squash_merge_sha": "9a1685737464a26363cee4bfc44922dff81a98fa"
+    },
+    {
+      "name": "docs/specialized-panel-shell-v1-1",
+      "sha": "9f92edf4b241d794a0138ee9b0dce2c03cec6f57",
+      "merged_pr": 51,
+      "squash_merge_sha": "039d605016e8772878c4abaf43ad5bcb6a3cefba"
+    },
+    {
+      "name": "docs/specialized-panel-standard-v12",
+      "sha": "2f4ae9615526d5f84104b9701001bc22aec12cc9",
+      "merged_pr": 52,
+      "squash_merge_sha": "045b485f68409f72ab6ace4295f86dd210fbe59a"
+    },
+    {
+      "name": "feat/nikas-ui-standard-v1.5-runtime",
+      "sha": "d4a8f53b48f228252dadcb24f071e608111a4da2",
+      "merged_pr": 64,
+      "squash_merge_sha": "9cbd154fc081b0f0d6213b0d92299c7f9461f606"
+    },
+    {
+      "name": "feat/nikas-ui-v2.2-shell",
+      "sha": "e5676bee6c5f763bd175902ee853a116053d0140",
+      "merged_pr": 91,
+      "squash_merge_sha": "99d096e0bcee7613904e21f9f04a08b587dc6288"
+    },
+    {
+      "name": "feat/unified-integration-icon-20260902",
+      "sha": "593fc256399856c64290665472b67d3c5c2c831f",
+      "merged_pr": 89,
+      "squash_merge_sha": "087981f0c29114a94fde35f8ca0e44c0b713a16a"
+    },
+    {
+      "name": "feature/native-panel-mainline",
+      "sha": "f366282f8823ac39d860e49364fc66cf9703d0df",
+      "merged_pr": 11,
+      "squash_merge_sha": "b3222a151092538846db37f184d8dab39502162a"
+    },
+    {
+      "name": "feature/panel-bootstrap-resilience-v028",
+      "sha": "3d66bb85a2cb7cd807586be6fafe4d877c9bb481",
+      "merged_pr": 12,
+      "squash_merge_sha": "df19638f4d2b651caa44bbdf4402ff9ab51d2a9c"
+    },
+    {
+      "name": "feature/persistent-rci-traffic-accounting-b011",
+      "sha": "8a8c309c522c4789ad75bbdba11f859ce5f970bf",
+      "merged_pr": 30,
+      "squash_merge_sha": "3bdf36ac340579a82fc2bb16da2c150b406ea0c9"
+    },
+    {
+      "name": "feature/rci-traffic-b009",
+      "sha": "f5d1bed47204f955798b0cb3849230cc9c317bf3",
+      "merged_pr": 27,
+      "squash_merge_sha": "87ef2f3777415c9760a0f99805eec78c25f75860"
+    },
+    {
+      "name": "feature/rci-v1.00-b001",
+      "sha": "93d2bcc8a9d95c5748e08112e2a9e28c25e6ebb1",
+      "merged_pr": 5,
+      "squash_merge_sha": "01a367cbd66744acaafd1f15cb9f1f31d4a8e700"
+    },
+    {
+      "name": "feature/rci-v1.00-b002",
+      "sha": "5535c8f061a7d7998ca32f509929d6058b287d3f",
+      "merged_pr": 6,
+      "squash_merge_sha": "231b632f5f333db2645a36369e3913f924c6767b"
+    },
+    {
+      "name": "feature/ui-v040-live-topology",
+      "sha": "edce8d6ef25f4b5a4fb5158605fd24db7cebad54",
+      "merged_pr": 31,
+      "squash_merge_sha": "104e173d66cc2d8c82f46f6f1090edf24cb2130c"
+    },
+    {
+      "name": "fix/a15-wan-tracking",
+      "sha": "cfbf6d857dae192d37592805995b35905c201bf3",
+      "merged_pr": 93,
+      "squash_merge_sha": "b47abe85e7c1ecd9c26219f39f897c1493a6d048"
+    },
+    {
+      "name": "fix/b014-panel-startup-wiring",
+      "sha": "12ecd04fd3c25be6bce8ba2c0dbea7da7654912b",
+      "merged_pr": 33,
+      "squash_merge_sha": "6016105a429faec0a309b9416548e89e4800b89f"
+    },
+    {
+      "name": "fix/b016-loading-timeouts",
+      "sha": "b5170746ccb3db2a4fbcdbb29b9fdfdaad0a888d",
+      "merged_pr": 35,
+      "squash_merge_sha": "2b482d8b14a9af15a7abdfaaf6b670405a6e2d4f"
+    },
+    {
+      "name": "fix/b017-recorder-timeout-core",
+      "sha": "e41e8db94cddb6ff38444eb2ac2d91684d7b7843",
+      "merged_pr": 36,
+      "squash_merge_sha": "29bc6a9cbd6b71f4cd205f7498b80cf7e88c3fd9"
+    },
+    {
+      "name": "fix/b019-fast-bootstrap-shell",
+      "sha": "3fff13c07ac89c26e96851dcfcaac883b78d6fd5",
+      "merged_pr": 39,
+      "squash_merge_sha": "5c8d389f0ed42fa5d923907bbd0174a7ae53de5f"
+    },
+    {
+      "name": "fix/b021-v051-static-hero",
+      "sha": "500f4b25ac49b7f2c14c8a76e425689a826db9a7",
+      "merged_pr": 41,
+      "squash_merge_sha": "81ff399f7638db4ac1b8e96dfb1db15fab03fb4e"
+    },
+    {
+      "name": "fix/b033-tab-transition",
+      "sha": "8fa30e862b2247bee0aa0c84c38f8fe206e62e90",
+      "merged_pr": 58,
+      "squash_merge_sha": "bace8c6febe9ce3024de6c5d4b38acb427b57ef1"
+    },
+    {
+      "name": "fix/b034-disable-transform-canvas",
+      "sha": "c8975f9984625135db7276a10dceacaa2285c8b3",
+      "merged_pr": 59,
+      "squash_merge_sha": "d1c33595a06cd83acc10a08654fe132791da3ac6"
+    },
+    {
+      "name": "fix/b035-isolated-safe-zoom",
+      "sha": "89cfef605886d6810086b90c002de62cc9c7ccf5",
+      "merged_pr": 60,
+      "squash_merge_sha": "a7c420fd11f703eb3876c7678742e2ca11496037"
+    },
+    {
+      "name": "fix/b036-idempotent-failover",
+      "sha": "197f508156e24c1aed45a0c77faa92b9aae50b18",
+      "merged_pr": 61,
+      "squash_merge_sha": "a1c02ec1d889593cb6bf39e20ab73f448ac80991"
+    },
+    {
+      "name": "fix/b040-v16-scroll-zoom-header",
+      "sha": "cebd73b08b2c5744ad54f25841c7a64946f2915a",
+      "merged_pr": 67,
+      "squash_merge_sha": "735a1a369ae9fdafdb6c08b3af61df24a41a7e33"
+    },
+    {
+      "name": "fix/b041-viewport-composition",
+      "sha": "78da633980f9143dd2f6f10c1b26bf97dbb2a79f",
+      "merged_pr": 68,
+      "squash_merge_sha": "a982f407a361538cc2088cc3a4235241515a94f0"
+    },
+    {
+      "name": "fix/b045-overview-runtime",
+      "sha": "599e3ca432bfe7b05df63a60f883e5f50780a3aa",
+      "merged_pr": 72,
+      "squash_merge_sha": "c93440791923ccccb8eea0c11bc6ad32642f49e7"
+    },
+    {
+      "name": "fix/b048-approved-router-baseline",
+      "sha": "6dfd750cc4aae52d9a00da3088252710c5192265",
+      "merged_pr": 74,
+      "squash_merge_sha": "f5338ea38a8fc717c39f1326dd3692bfbd63051e"
+    },
+    {
+      "name": "fix/b050-target-composition",
+      "sha": "dc29d7cfeaabcba36f319a9a98d658cbbd446b8c",
+      "merged_pr": 75,
+      "squash_merge_sha": "427352636c28f701dd6a001581ecff750a4c832e"
+    },
+    {
+      "name": "fix/b051-fixed-chrome",
+      "sha": "43c6969abee47f09f07c4b5477f1058838239f9e",
+      "merged_pr": 76,
+      "squash_merge_sha": "eaf067c8e26bcd48339d742a28ebf4300f7c9f81"
+    },
+    {
+      "name": "fix/b052-overview-readability",
+      "sha": "8ac87db906e2662aac93463db997b57cb07aa488",
+      "merged_pr": 77,
+      "squash_merge_sha": "6f5fd2c30d35113629c33cd3562e3156e6688e77"
+    },
+    {
+      "name": "fix/b053-lte-indicator-clearance",
+      "sha": "3cac18badb9db518930041e84fc1901ff1c2b5ae",
+      "merged_pr": 79,
+      "squash_merge_sha": "ebfcddc4dc061cadeeca459bf2b76d1798c7e28e"
+    },
+    {
+      "name": "fix/b054-overview-fit-system",
+      "sha": "793d1487e00f243762ad28641ac3eb22ab7c11a2",
+      "merged_pr": 85,
+      "squash_merge_sha": "7920e4d6d57901a399a4da9206a16bd2de76bbbd"
+    },
+    {
+      "name": "fix/b055-scroll-chain",
+      "sha": "1ea9170a9cd20203133826c914fd94fb00695832",
+      "merged_pr": 86,
+      "squash_merge_sha": "e69edd14377ac98a893543edefc063f7f4408227"
+    },
+    {
+      "name": "fix/b056-full-height-header-zoom",
+      "sha": "895ba7239d99d4977b32319e9669ef781217ff5d",
+      "merged_pr": 87,
+      "squash_merge_sha": "98a5c7cd6eb055faaab4a10d80d23157d3f8d4cf"
+    },
+    {
+      "name": "fix/b057-channel-status-fills",
+      "sha": "98bb6630f90372dd6da850918c167ed7fdc131b7",
+      "merged_pr": 88,
+      "squash_merge_sha": "0c0ea3508dbc1053f241438ad9b8d975fd062d92"
+    },
+    {
+      "name": "fix/binary-sensor-import-b008",
+      "sha": "da7db3b3e8ad410507c0bf303b61e4927d9b0f62",
+      "merged_pr": 23,
+      "squash_merge_sha": "e3971001afc9192a9331aac37c1b8969d3f6abc7"
+    },
+    {
+      "name": "fix/bootstrap-rci-role-priority-b010",
+      "sha": "2f035f875bd4df2f2b56f867d08aad9b743dd682",
+      "merged_pr": 28,
+      "squash_merge_sha": "afa39ce9af6d01eba98b1e213d24ad24529c993a"
+    },
+    {
+      "name": "fix/overview-canvas-fit-b060",
+      "sha": "523fcb4494fdf5526b003af06387effad0f8c3f7",
+      "merged_pr": 92,
+      "squash_merge_sha": "d2a35c9aba36a1021834ecb481ecb71e76d23879"
+    },
+    {
+      "name": "fix/panel-safe-mode-v030",
+      "sha": "37d7c0369023f982268704cccc8963ce29e31389",
+      "merged_pr": 15,
+      "squash_merge_sha": "925c6ee1b16bb0606c03d303f38b70b6eaf66779"
+    },
+    {
+      "name": "fix/panel-safe-mode-v031",
+      "sha": "f7fba195194e9b4ef4553b2d7eeeb5b10c23fc2f",
+      "merged_pr": 17,
+      "squash_merge_sha": "8b75418352fe07c5c6f2824f6cb2781ef82240d1"
+    },
+    {
+      "name": "fix/panel-v031-registration",
+      "sha": "a715b3806842aa942f774c4089aa41cc4af1802e",
+      "merged_pr": 20,
+      "squash_merge_sha": "248d56f8acc7b7bf80a5ee4e5339b98e5bc90a3a"
+    },
+    {
+      "name": "fix/required-frontend-delivery",
+      "sha": "a437059a4eccbdf4e9062c417b67573e2770eac8",
+      "merged_pr": 94,
+      "squash_merge_sha": "f9ac6cb382c175df1f3c07a60cf4172954babd02"
+    },
+    {
+      "name": "fix/ui-1.0.1-tabs-viewport",
+      "sha": "7038ea084627228ef59ac0ce3cb7f0518217ad17",
+      "merged_pr": 84,
+      "squash_merge_sha": "aab56fa3bc34f73eeeba322fd42b6a486f9ef625"
+    },
+    {
+      "name": "hardening/self-contained-frontend-b003",
+      "sha": "e092d7c39f341bbd35b4c96507730a4b9f2f2b1e",
+      "merged_pr": 14,
+      "squash_merge_sha": "6f03ae2b086435439a198773f14c0067a211b648"
+    },
+    {
+      "name": "rebuild/b042-clean-shell",
+      "sha": "a3bddf7947db6017c54dabae755033edfad9e70a",
+      "merged_pr": 69,
+      "squash_merge_sha": "1182bb32c7d9717d69f1e285738b33cbee7eb0f5"
+    },
+    {
+      "name": "rebuild/b054-current-delivery",
+      "sha": "8240377a01ff1aeb34eeefbcec540cedb3efb4c0",
+      "merged_pr": 80,
+      "squash_merge_sha": "d0a575b358095a9256ee748369d20b0d8da622f6"
+    },
+    {
+      "name": "rebuild/b055-approved-overview",
+      "sha": "dc3fc2fd9d9040eaf2cd512cf7dca2d6f060b0c0",
+      "merged_pr": 81,
+      "squash_merge_sha": "cf424ead2c94ffdfcd0ac73ae903dd62af110ec5"
+    },
+    {
+      "name": "rebuild/b056-scene-alert",
+      "sha": "a416aae67f02f9ca9d001a33f91fb1a2d83754df",
+      "merged_pr": 82,
+      "squash_merge_sha": "570a06048eaa1345dd90eabefc96c4f510dd16ed"
+    },
+    {
+      "name": "refactor/b022-assets-standard",
+      "sha": "605343cbfdd2f13c33c76a116d8dc45d5fb018ac",
+      "merged_pr": 42,
+      "squash_merge_sha": "66e0c50f8a30c1882746c6452397fcd3424f19d2"
+    },
+    {
+      "name": "ui/b020-v050-immersive-overview",
+      "sha": "9a5ce73a75b7cd378e5b16a6c3d2d2fd012fe1b4",
+      "merged_pr": 40,
+      "squash_merge_sha": "f60501f9d69370109b6b7eecc35da1cef47dbe8e"
+    },
+    {
+      "name": "ui/b023-v060-layered-hero",
+      "sha": "18e7ce6eab58433cca4598c73f34d2a4e4299afa",
+      "merged_pr": 43,
+      "squash_merge_sha": "be5af214b46bdc6307ddf78a4e1802535dca5252"
+    },
+    {
+      "name": "ui/b024-v061-topology",
+      "sha": "a4d967806327e4405b7cc2216c8b8be6d7a8ca2e",
+      "merged_pr": 44,
+      "squash_merge_sha": "27e230219725c28fd5a856d9e38573009382a680"
+    },
+    {
+      "name": "ui/b025-v062-hero-composition",
+      "sha": "830d74f8ef3dd9f8417ff06d9a6b249803034a97",
+      "merged_pr": 45,
+      "squash_merge_sha": "dca3589e97229612b23b3fc118e70413985800bd"
+    },
+    {
+      "name": "ui/b026-target-mobile-geometry",
+      "sha": "1b508491897830731b1ff37fd231eb4bc81bc061",
+      "merged_pr": 46,
+      "squash_merge_sha": "437df788345112ca39fdb8d01d2b2fd9950b9190"
+    },
+    {
+      "name": "ui/b027-photorealistic-room",
+      "sha": "94a569e997023bb6691c0e1c4292742e9a61c454",
+      "merged_pr": 47,
+      "squash_merge_sha": "aba218a1ff6e412f3b17297f3d32c8aabd888e89"
+    },
+    {
+      "name": "ui/b028-content-zoom",
+      "sha": "4a97edfc71f66895c1079e379f500a6e3ac778ea",
+      "merged_pr": 48,
+      "squash_merge_sha": "eeb3fa8f35f490bd184c1b02b88af26e139b017b"
+    },
+    {
+      "name": "ui/b029-header-safe-area",
+      "sha": "1e86e90aba46e825c6a3b98a2e74ab10d04d65fb",
+      "merged_pr": 49,
+      "squash_merge_sha": "eec4a8bac15d885813f8c0e1deafd2c3f828d310"
+    },
+    {
+      "name": "ui/b030-canvas-zoom",
+      "sha": "797a5defd3fd86b72b0365ccd1a09baf361336a1",
+      "merged_pr": 55,
+      "squash_merge_sha": "42780ad921fca8730148ef2db680c03a54bd381e"
+    },
+    {
+      "name": "ui/b031-router-path-occlusion",
+      "sha": "62e40a0e27770d2408d9a588526dadd61837ffd6",
+      "merged_pr": 56,
+      "squash_merge_sha": "4f3d9685112537cf647a543d7d338b1e79c0029a"
+    },
+    {
+      "name": "ui/b032-bottom-safe-area",
+      "sha": "76a5ff10938a0226989b1cacc173c81afa8f17b9",
+      "merged_pr": 57,
+      "squash_merge_sha": "fa022c4c5a1e132c2f5b81f74c23603a83f913f8"
+    },
+    {
+      "name": "ui/b039-standard-v16",
+      "sha": "0860416e0a35f4130aa3be3bdfbaeb04b124a8e3",
+      "merged_pr": 66,
+      "squash_merge_sha": "1a98506f86fe5e29267b97cdf2b6a80a1c66cf8e"
+    },
+    {
+      "name": "ui/b043-header-return",
+      "sha": "785a1d5a9223aadd61ec545dc641b0cbe05e7a95",
+      "merged_pr": 70,
+      "squash_merge_sha": "56ca736a17c9a979bd2a35c118ad9cd110005e54"
+    },
+    {
+      "name": "ui/b044-overview-recompose-2",
+      "sha": "3a1dc6641b5540fc23b6b09888fbf1df2a8e1977",
+      "merged_pr": 71,
+      "squash_merge_sha": "866bada1abc2b43ae124aea87fb4436e8433e311"
+    },
+    {
+      "name": "ui/header-tabbar-fit-v031",
+      "sha": "b4f1421aa1ab8ae0cfee711eef8bf597b657f8cc",
+      "merged_pr": 37,
+      "squash_merge_sha": "9196dd911b1d2668147b00a1ad385048d85d55cc"
+    },
+    {
+      "name": "ui/lider-title-plaque-v1.8",
+      "sha": "d4749876361890d9a61b0a8930035488de4522e2",
+      "merged_pr": 73,
+      "squash_merge_sha": "f0f8cf30d4dfa3e88a2229e9215a49ea9e5c016b"
+    },
+    {
+      "name": "ui/v041-ha-menu-button",
+      "sha": "84751dd09aa3fffad5097a8d7a7433f07b77274f",
+      "merged_pr": 34,
+      "squash_merge_sha": "b1ebd9cf21744b0eb6ff8431e302bcf474573ea4"
+    }
+  ]
+}
