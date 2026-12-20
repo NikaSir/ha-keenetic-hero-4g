@@ -1,4 +1,4 @@
-const K100_VERSION = "1.0.20";
+const K100_VERSION = "1.0.21";
 const K100_ROUTER_ASSET = `/keenetic_hero_4g_static/assets/keenetic-hero-router-v086.webp?v=${K100_VERSION}`;
 const K100_RATE_FORMAT = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
 const K100_RATE_TO_MBPS = new Map([

@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ native panel
 
-Panel metadata version: **1.0.20**
+Panel metadata version: **1.0.21**
 
 Owner: **ha-keenetic-hero-4g**  
 Stable route: **`/dashboard-keenetic`**  
@@ -33,7 +33,7 @@ The production shell is mounted directly. At 100% its surface remains in normal 
 
 ### Header
 
-- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» in the compact layout and the HA glyph with `Home Assistant NikaS` in the wide layout. The status icons sit next to the name. The second line shows `UI v1.0.20 / 1.0.0-beta075` for this candidate. The integration version comes from the loaded HA manifest.
+- The title is a button that opens the declared parent `/home/overview`. The first line shows «Роутер» in the compact layout and the HA glyph with `Home Assistant NikaS` in the wide layout. The status icons sit next to the name. The second line shows `UI v1.0.21 / 1.0.0-beta076` for this candidate. The integration version comes from the loaded HA manifest.
 - The Home Assistant menu dispatches `hass-toggle-menu`. The Refresh action starts an immediate RCI poll, shows at least 900 ms of busy feedback and displays the result for 1400 ms.
 - The compact header keeps the menu, title and refresh controls in one row. The wide header places the Home Assistant wordmark on the left, navigation in the middle, and the menu and refresh group in a fixed 24 px gutter plus any right safe area. Sidebar changes in the wide layout resize the tabs while keeping those two actions anchored. [Heating panel reference](https://github.com/NikaSir/ha-zont/pull/74).
 

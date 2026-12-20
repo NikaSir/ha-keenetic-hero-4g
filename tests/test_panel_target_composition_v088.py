@@ -36,10 +36,10 @@ class TargetCompositionV088Tests(unittest.TestCase):
         self.assertIn("v083-reserve-state warn", self.source)
 
     def test_current_delivery_keeps_the_registered_component(self) -> None:
-        self.assertEqual(self.manifest["panel_version"], "1.0.20")
+        self.assertEqual(self.manifest["panel_version"], "1.0.21")
         self.assertEqual(self.manifest["web_component"], "keenetic-hero-app-panel-v100")
         integration_manifest = json.loads((INTEGRATION / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual(integration_manifest["version"], "1.0.0-beta075")
+        self.assertEqual(integration_manifest["version"], "1.0.0-beta076")
 
 
 if __name__ == "__main__":
