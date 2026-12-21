@@ -75,3 +75,8 @@ See `docs/HACS_MIGRATION.md` for the one-time transition from the current manual
 6. Publish stable only after user acceptance and version-consistent checks. Preserve existing published beta/stable tags and releases; use a new reviewed version for corrections.
 
 This repository-specific beta policy reflects the approved publication decision and takes precedence over older blanket no-Releases wording in shared documentation. Shared pinned standards are not modified here.
+
+## Backend authentication candidate — 2026-12-21
+
+- Prepared candidate: `1.0.0-beta077` / unchanged UI `1.0.21`.
+- Acceptance: one RCI login on HA startup; no duplicate authentication when a session expires; telemetry and ping/loss continue to update. Validate on KN-2311 and preserve existing beta076 for rollback.

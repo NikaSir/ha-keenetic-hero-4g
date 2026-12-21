@@ -1,6 +1,6 @@
 # Keenetic Hero 4G+ for Home Assistant
 
-> Beta candidate: **1.0.0-beta076** / UI **1.0.21**. The candidate packages the Internet-status freshness correction from PR #117. The Overview has a compact router card with icon-only Phone and Desktop layout controls and a live Ethernet, LTE and LAN diagram.
+> Beta candidate: **1.0.0-beta077** / UI **1.0.21**. This backend-only candidate serializes RCI authentication and reuses a renewed session during concurrent requests. The Overview has a compact router card with icon-only Phone and Desktop layout controls and a live Ethernet, LTE and LAN diagram.
 
 ![Keenetic Hero 4G+ integration icon](docs/icon.svg)
 
@@ -8,7 +8,7 @@ Custom Home Assistant integration for **Keenetic Hero 4G+ (KN-2311)**. The integ
 
 ## Status
 
-- integration candidate: `1.0.0-beta076`;
+- integration candidate: `1.0.0-beta077`;
 - native panel candidate: `UI v1.0.21`;
 - delivery: reviewed PR and separate manual prerelease publication.
 

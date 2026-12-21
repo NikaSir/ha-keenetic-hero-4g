@@ -63,6 +63,8 @@ class KeeneticRCIClient:
         self._timeout = aiohttp.ClientTimeout(total=timeout)
         self._cookies: dict[str, str] = {}
         self._authenticated = False
+        self._auth_lock = asyncio.Lock()
+        self._auth_generation = 0
 
     @property
     def configuration_url(self) -> str:
@@ -89,14 +91,28 @@ class KeeneticRCIClient:
         return headers
 
     async def async_authenticate(self) -> None:
-        """Perform Keenetic x-ndw2-interactive challenge-response auth."""
+        """Ensure one shared authenticated session for this client."""
+        await self._ensure_authenticated()
+
+    async def _ensure_authenticated(self, rejected_generation: int | None = None) -> int:
+        """Serialize authentication and reuse a session renewed by another request."""
+        async with self._auth_lock:
+            if self._authenticated and rejected_generation != self._auth_generation:
+                return self._auth_generation
+            self._authenticated = False
+            await self._async_authenticate_locked()
+            self._auth_generation += 1
+            self._authenticated = True
+            return self._auth_generation
+
+    async def _async_authenticate_locked(self) -> None:
+        """Perform the challenge-response exchange under the authentication lock."""
         try:
             async with self._session.get(
                 f"{self._base_url}/auth", timeout=self._timeout
             ) as response:
                 self._remember_cookies(response)
                 if response.status == 200:
-                    self._authenticated = True
                     return
                 realm = response.headers.get("X-NDM-Realm")
                 challenge = response.headers.get("X-NDM-Challenge")
@@ -127,31 +143,33 @@ class KeeneticRCIClient:
                     raise KeeneticAuthError(
                         f"Authentication failed with HTTP {response.status}"
                     )
-                self._authenticated = True
         except (aiohttp.ClientError, TimeoutError) as err:
             raise KeeneticConnectionError(str(err)) from err
 
     async def async_get_json(self, path: str) -> Any:
         """Read one RCI endpoint as JSON, re-authenticating once on HTTP 401."""
-        if not self._authenticated:
-            await self.async_authenticate()
-
         for attempt in range(2):
+            generation = await self._ensure_authenticated()
             try:
                 async with self._session.get(
                     f"{self._base_url}{path}",
                     headers=self._request_headers(),
                     timeout=self._timeout,
                 ) as response:
-                    self._remember_cookies(response)
-                    if response.status == 401 and attempt == 0:
-                        self._authenticated = False
-                        await self.async_authenticate()
-                        continue
                     if response.status == 401:
+                        if attempt == 0:
+                            response.release()
+                            await self._ensure_authenticated(generation)
+                            continue
+                        if generation == self._auth_generation:
+                            self._authenticated = False
                         raise KeeneticAuthError(
                             "Router rejected the authenticated session"
                         )
+                    # Responses from an obsolete session must not overwrite
+                    # the cookies established by a concurrent reauthentication.
+                    if self._authenticated and generation == self._auth_generation:
+                        self._remember_cookies(response)
                     if response.status >= 400:
                         raise KeeneticConnectionError(
                             f"HTTP {response.status} while reading {path}"
@@ -163,10 +181,8 @@ class KeeneticRCIClient:
 
     async def async_post_json(self, path: str, payload: Any) -> Any:
         """POST JSON to an RCI endpoint, re-authenticating once on HTTP 401."""
-        if not self._authenticated:
-            await self.async_authenticate()
-
         for attempt in range(2):
+            generation = await self._ensure_authenticated()
             headers = self._request_headers()
             headers["Content-Type"] = "application/json"
             try:
@@ -176,15 +192,20 @@ class KeeneticRCIClient:
                     headers=headers,
                     timeout=self._timeout,
                 ) as response:
-                    self._remember_cookies(response)
-                    if response.status == 401 and attempt == 0:
-                        self._authenticated = False
-                        await self.async_authenticate()
-                        continue
                     if response.status == 401:
+                        if attempt == 0:
+                            response.release()
+                            await self._ensure_authenticated(generation)
+                            continue
+                        if generation == self._auth_generation:
+                            self._authenticated = False
                         raise KeeneticAuthError(
                             "Router rejected the authenticated session"
                         )
+                    # Responses from an obsolete session must not overwrite
+                    # the cookies established by a concurrent reauthentication.
+                    if self._authenticated and generation == self._auth_generation:
+                        self._remember_cookies(response)
                     if response.status >= 400:
                         raise KeeneticConnectionError(
                             f"HTTP {response.status} while posting {path}"
@@ -196,25 +217,28 @@ class KeeneticRCIClient:
 
     async def async_delete(self, path: str) -> None:
         """Stop one session-bound RCI background process."""
-        if not self._authenticated:
-            await self.async_authenticate()
-
         for attempt in range(2):
+            generation = await self._ensure_authenticated()
             try:
                 async with self._session.delete(
                     f"{self._base_url}{path}",
                     headers=self._request_headers(),
                     timeout=self._timeout,
                 ) as response:
-                    self._remember_cookies(response)
-                    if response.status == 401 and attempt == 0:
-                        self._authenticated = False
-                        await self.async_authenticate()
-                        continue
                     if response.status == 401:
+                        if attempt == 0:
+                            response.release()
+                            await self._ensure_authenticated(generation)
+                            continue
+                        if generation == self._auth_generation:
+                            self._authenticated = False
                         raise KeeneticAuthError(
                             "Router rejected the authenticated session"
                         )
+                    # Responses from an obsolete session must not overwrite
+                    # the cookies established by a concurrent reauthentication.
+                    if self._authenticated and generation == self._auth_generation:
+                        self._remember_cookies(response)
                     if response.status >= 400 and response.status != 404:
                         raise KeeneticConnectionError(
                             f"HTTP {response.status} while deleting {path}"
