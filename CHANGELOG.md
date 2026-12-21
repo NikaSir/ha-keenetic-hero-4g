@@ -1,3 +1,10 @@
+## 1.0.0-beta077 / UI 1.0.21 — 2026-12-21
+
+- Serialize the shared RCI authentication exchange so seven concurrent startup reads use one login.
+- Coalesce reauthentication after simultaneous HTTP 401 responses and protect new session cookies against delayed responses.
+- Limit a rejected request to one retry; preserve the existing telemetry, diagnostics, and unchanged UI.
+- Add local HTTP regression tests. Target-router acceptance and publication are separate steps.
+
 ## 1.0.0-beta076 / UI 1.0.21 — 2026-12-20
 
 - Packages the Internet-status freshness correction already accepted in PR #117. Cached online/offline states no longer represent current connectivity when the Home Assistant connection or evidence is stale.
